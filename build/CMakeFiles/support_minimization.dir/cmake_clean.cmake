@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/support_minimization.dir/link.d"
+  "CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o"
+  "CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o.d"
   "CMakeFiles/support_minimization.dir/main.cpp.o"
   "CMakeFiles/support_minimization.dir/main.cpp.o.d"
   "support_minimization"

@@ -192,6 +192,30 @@ CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/CGAL_Qt6_moc_and_resources.dir/build.make CMakeFiles/CGAL_Qt6_moc_and_resources.dir/CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s
 .PHONY : CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s
 
+SupportsCalc.o: SupportsCalc.cpp.o
+.PHONY : SupportsCalc.o
+
+# target to build an object file
+SupportsCalc.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o
+.PHONY : SupportsCalc.cpp.o
+
+SupportsCalc.i: SupportsCalc.cpp.i
+.PHONY : SupportsCalc.i
+
+# target to preprocess a source file
+SupportsCalc.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/SupportsCalc.cpp.i
+.PHONY : SupportsCalc.cpp.i
+
+SupportsCalc.s: SupportsCalc.cpp.s
+.PHONY : SupportsCalc.s
+
+# target to generate assembly for a file
+SupportsCalc.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/SupportsCalc.cpp.s
+.PHONY : SupportsCalc.cpp.s
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -327,6 +351,9 @@ help:
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.o"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.i"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.s"
+	@echo "... SupportsCalc.o"
+	@echo "... SupportsCalc.i"
+	@echo "... SupportsCalc.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
