@@ -39,23 +39,22 @@ bool SupportsCalc::needsSupport(const Face &f, const Mesh& sm)
 Mesh SupportsCalc::supports(const Face &f, const Mesh& sm)
 {
     Mesh support;
-    std::unordered_map<Mesh::Vertex_index, Mesh::Vertex_index> originalToNew;
-    std::unordered_map<Mesh::Vertex_index, Mesh::Vertex_index> faceToBed;
-
+    Mesh::Vertex_index supportedFace[3], bedFace[3];
+    int i = 0;
     for (Mesh::Vertex_index v : sm.vertices_around_face(sm.halfedge(f)))
     {
-        originalToNew[v] = support.add_vertex(sm.point(v));
+        supportedFace[i] = support.add_vertex(sm.point(v));
         Point_3 onBed(sm.point(v).x(), sm.point(v).y(), 0);
-        faceToBed[originalToNew[v]] = support.add_vertex(onBed);
+        bedFace[i] = support.add_vertex(onBed);
+        i++;
     }
 
-    std::vector<Mesh::Vertex_index> bedVerts;
-    for (std::unordered_map<Mesh::Vertex_index, Mesh::Vertex_index>::iterator vitr = faceToBed.begin(); vitr != faceToBed.end(); ++vitr)
-    {
-        bedVerts.push_back(faceToBed[vitr->first]);
-    }
+    support.add_face(supportedFace[0], supportedFace[1], supportedFace[2]);
+    support.add_face(bedFace[0], bedFace[1], bedFace[2]);
 
-    support.add_face(CGAL::Iterator_range(faceToBed))
+    for (i = 0; i < 3; i++) {
+        support.add_face(supportedFace[i], supportedFace[(i+1)%3], bedFace[(i+1)%3], bedFace[i]);
+    }
 
     return support;
 }
