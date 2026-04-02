@@ -75,4 +75,13 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
 
 Mesh SupportsCalc::totalSupports(const Mesh &sm)
 {
+    Mesh supportsMesh;
+    for (Face f : sm.faces())
+    {
+        if (needsSupport(f, sm))
+        {
+            supportsMesh.join(supports(f, sm));
+        }
+    }
+    return supportsMesh;
 }

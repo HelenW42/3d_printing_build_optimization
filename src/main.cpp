@@ -62,16 +62,12 @@ int main(int argc, char* argv[]){
     
     CGAL::Graphics_scene gs;
     Colored_faces_given_angle gso_mesh(sm);
+    Mesh_Scene_Options printbed_gso;
+    printbed_gso.ignore_all_edges(true);
     gso_mesh.ignore_all_edges(true);
-    // CGAL::add_to_graphics_scene(sm, gs, gso_mesh);
-    for (Mesh::Face_index f : sm.faces())
-    {
-        if (SupportsCalc::needsSupport(f, sm))
-        {
-            CGAL::add_to_graphics_scene(SupportsCalc::supports(f, sm), gs, gso_mesh);
-            break;
-        }
-    }
+    CGAL::add_to_graphics_scene(sm, gs, gso_mesh);
+    
+    CGAL::add_to_graphics_scene(SupportsCalc::totalSupports(sm), gs, printbed_gso);
 
     Mesh printBed;
     std::vector<Mesh::Vertex_index> verts;
@@ -79,9 +75,7 @@ int main(int argc, char* argv[]){
     verts.push_back(printBed.add_vertex(Point_3(50, 0, 0)));
     verts.push_back(printBed.add_vertex(Point_3(50, 50, 0)));
     verts.push_back(printBed.add_vertex(Point_3(0, 50, 0)));
-    Mesh_Scene_Options printbed_gso;
-    printbed_gso.ignore_all_edges(true);
     printBed.add_face(CGAL::Iterator_range(verts.begin(), verts.end()));
-    // CGAL::add_to_graphics_scene(printBed, gs, printbed_gso);
+    CGAL::add_to_graphics_scene(printBed, gs, printbed_gso);
     CGAL::draw_graphics_scene(gs);
 }
