@@ -59,10 +59,20 @@ int main(int argc, char* argv[]){
     CGAL::IO::read_polygon_mesh(stlFile, sm);
     
     
+    
+    CGAL::Graphics_scene gs;
     Colored_faces_given_angle gso_mesh(sm);
     gso_mesh.ignore_all_edges(true);
-    CGAL::Graphics_scene gs;
-    CGAL::add_to_graphics_scene(sm, gs, gso_mesh);
+    // CGAL::add_to_graphics_scene(sm, gs, gso_mesh);
+    for (Mesh::Face_index f : sm.faces())
+    {
+        if (SupportsCalc::needsSupport(f, sm))
+        {
+            CGAL::add_to_graphics_scene(SupportsCalc::supports(f, sm), gs, gso_mesh);
+            break;
+        }
+    }
+
     Mesh printBed;
     std::vector<Mesh::Vertex_index> verts;
     verts.push_back(printBed.add_vertex(Point_3(0, 0, 0)));
@@ -72,6 +82,6 @@ int main(int argc, char* argv[]){
     Mesh_Scene_Options printbed_gso;
     printbed_gso.ignore_all_edges(true);
     printBed.add_face(CGAL::Iterator_range(verts.begin(), verts.end()));
-    CGAL::add_to_graphics_scene(printBed, gs, printbed_gso);
+    // CGAL::add_to_graphics_scene(printBed, gs, printbed_gso);
     CGAL::draw_graphics_scene(gs);
 }
