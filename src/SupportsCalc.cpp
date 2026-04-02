@@ -67,15 +67,7 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
 
     for (i = 0; i < newFaces.size(); i++)
     {
-        if (support.add_face(CGAL::Iterator_range(newFaces[i].rbegin(), newFaces[i].rend())) == Mesh::null_face())
-        {
-            std::cout << "Failed" << std::endl;
-        }
-        else {
-            std::cout << "Succeeded" << std::endl;
-        }
-        for (Mesh::Vertex_index v : newFaces[i]) std::cout << v << ": " << support.point(v) << " ";
-        std::cout << std::endl;
+        support.add_face(CGAL::Iterator_range(newFaces[i].rbegin(), newFaces[i].rend()));
     }
 
     return support;
