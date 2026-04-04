@@ -1,5 +1,4 @@
 #include "SupportsCalc.h"
-#include <CGAL/Polygon_mesh_processing/compute_normal.h>
 
 void SupportsCalc::rotate(Mesh &sm, double theta, double phi)
 {
@@ -7,11 +6,34 @@ void SupportsCalc::rotate(Mesh &sm, double theta, double phi)
 
 void SupportsCalc::translate(Mesh &sm, double x, double y, double z)
 {
+    Vector_3 translation(x, y, z);
+    translate(sm, translation);
 }
 
-void SupportsCalc::translate(const Kernel::Vector_3 &vec)
+void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
 {
+    Transform translation(CGAL::TRANSLATION, vec);
+    for (Mesh::Vertex_index v : sm.vertices())
+    {
+        sm.point(v) += vec;
+    }
+    // CGAL::Polygon_mesh_processing::transform(translation, sm);
 }
+
+void tare(Mesh& sm)
+{
+    double lowestZ = INFINITY;
+
+    for (Mesh::Vertex_index v : sm.vertices())
+    {
+        if(sm.point(v).z() < lowestZ) lowestZ = sm.point(v).z();
+    }
+
+    std::cerr << lowestZ << std::endl;
+
+    SupportsCalc::translate(sm, 0, 0, -lowestZ);
+}
+
 
 double SupportsCalc::faceAngle(const Face &f, const Mesh &sm)
 {

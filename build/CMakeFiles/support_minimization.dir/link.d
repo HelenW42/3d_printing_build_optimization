@@ -4,6 +4,7 @@ support_minimization: \
   /usr/lib/gcc/x86_64-redhat-linux/15/crtbegin.o \
   CMakeFiles/support_minimization.dir/main.cpp.o \
   CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o \
+  CMakeFiles/support_minimization.dir/Presentation.cpp.o \
   libCGAL_Qt6_moc_and_resources.a \
   /usr/lib64/libgmpxx.so \
   /lib64/libmpfr.so \
@@ -85,6 +86,8 @@ support_minimization: \
 CMakeFiles/support_minimization.dir/main.cpp.o:
 
 CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o:
+
+CMakeFiles/support_minimization.dir/Presentation.cpp.o:
 
 libCGAL_Qt6_moc_and_resources.a:
 

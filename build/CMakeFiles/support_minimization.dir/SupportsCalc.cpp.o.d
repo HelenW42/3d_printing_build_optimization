@@ -1638,21 +1638,60 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: \
  /usr/include/boost/intrusive/detail/minimal_less_equal_header.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Type_equality_wrapper.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/interface_macros.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Surface_mesh/Surface_mesh_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/3MF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/read_3mf.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/write_3mf.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/helpers.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h \
- /usr/include/boost/mpl/logical.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/iterator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/compute_normal.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/Compute_normal.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Named_function_parameters.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_option_classes.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/Has_features.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Default.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/tuple_like_helpers.h \
+ /usr/include/boost/iterator/function_output_iterator.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/parameters_interface.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_parameters_interface.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/named_params_helper.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/initialized_index_maps_helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/properties.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/property_map.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/value_type_traits.h \
+ /usr/include/boost/property_map/property_map.hpp \
+ /usr/include/boost/concept_archetype.hpp \
+ /usr/include/boost/property_map/vector_property_map.hpp \
+ /usr/include/boost/smart_ptr/shared_ptr.hpp \
+ /usr/include/boost/smart_ptr/detail/requires_cxx11.hpp \
+ /usr/include/boost/smart_ptr/detail/shared_count.hpp \
+ /usr/include/boost/smart_ptr/bad_weak_ptr.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_counted_base.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_has_gcc_intrinsics.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_has_sync_intrinsics.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_counted_base_gcc_atomic.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_typeinfo_.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_noexcept.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_disable_deprecated.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_convertible.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_nullptr_t.hpp \
+ /usr/include/boost/smart_ptr/detail/spinlock_pool.hpp \
+ /usr/include/boost/smart_ptr/detail/spinlock.hpp \
+ /usr/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp \
+ /usr/include/boost/smart_ptr/detail/yield_k.hpp \
+ /usr/include/boost/core/yield_primitives.hpp \
+ /usr/include/boost/core/detail/sp_thread_pause.hpp \
+ /usr/include/boost/core/detail/sp_thread_yield.hpp \
+ /usr/include/boost/core/detail/sp_thread_sleep.hpp \
+ /usr/include/boost/smart_ptr/detail/operator_bool.hpp \
+ /usr/include/boost/smart_ptr/detail/local_sp_deleter.hpp \
+ /usr/include/boost/smart_ptr/detail/local_counted_base.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/boost/iterator/counting_iterator.hpp \
+ /usr/include/boost/iterator/counting_iterator.hpp \
+ /usr/include/boost/detail/numeric_traits.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Iterator_range.h \
+ /usr/include/boost/foreach.hpp /usr/include/boost/mpl/logical.hpp \
+ /usr/include/boost/noncopyable.hpp \
+ /usr/include/boost/utility/addressof.hpp \
+ /usr/include/boost/foreach_fwd.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Cartesian_converter_fwd.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/Dynamic_property_map.h \
  /usr/include/boost/graph/graph_traits.hpp \
  /usr/include/boost/pending/property.hpp \
  /usr/include/boost/type_traits.hpp \
@@ -1744,57 +1783,33 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: \
  /usr/include/boost/type_traits/promote.hpp \
  /usr/include/boost/pending/detail/property.hpp \
  /usr/include/boost/type_traits/same_traits.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Iterator_range.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h \
- /usr/include/boost/foreach.hpp /usr/include/boost/noncopyable.hpp \
- /usr/include/boost/utility/addressof.hpp \
- /usr/include/boost/foreach_fwd.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator_bases.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/helpers.h \
+ /usr/include/boost/graph/properties.hpp \
+ /usr/include/boost/graph/property_maps/constant_property_map.hpp \
+ /usr/include/boost/graph/property_maps/null_property_map.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/iterator.h \
  /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator.h \
- /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/property_map.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/value_type_traits.h \
- /usr/include/boost/property_map/property_map.hpp \
- /usr/include/boost/concept_archetype.hpp \
- /usr/include/boost/property_map/vector_property_map.hpp \
- /usr/include/boost/smart_ptr/shared_ptr.hpp \
- /usr/include/boost/smart_ptr/detail/requires_cxx11.hpp \
- /usr/include/boost/smart_ptr/detail/shared_count.hpp \
- /usr/include/boost/smart_ptr/bad_weak_ptr.hpp \
- /usr/include/boost/smart_ptr/detail/sp_counted_base.hpp \
- /usr/include/boost/smart_ptr/detail/sp_has_gcc_intrinsics.hpp \
- /usr/include/boost/smart_ptr/detail/sp_has_sync_intrinsics.hpp \
- /usr/include/boost/smart_ptr/detail/sp_counted_base_gcc_atomic.hpp \
- /usr/include/boost/smart_ptr/detail/sp_typeinfo_.hpp \
- /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp \
- /usr/include/boost/smart_ptr/detail/sp_noexcept.hpp \
- /usr/include/boost/smart_ptr/detail/sp_disable_deprecated.hpp \
- /usr/include/boost/smart_ptr/detail/sp_convertible.hpp \
- /usr/include/boost/smart_ptr/detail/sp_nullptr_t.hpp \
- /usr/include/boost/smart_ptr/detail/spinlock_pool.hpp \
- /usr/include/boost/smart_ptr/detail/spinlock.hpp \
- /usr/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp \
- /usr/include/boost/smart_ptr/detail/yield_k.hpp \
- /usr/include/boost/core/yield_primitives.hpp \
- /usr/include/boost/core/detail/sp_thread_pause.hpp \
- /usr/include/boost/core/detail/sp_thread_yield.hpp \
- /usr/include/boost/core/detail/sp_thread_sleep.hpp \
- /usr/include/boost/smart_ptr/detail/operator_bool.hpp \
- /usr/include/boost/smart_ptr/detail/local_sp_deleter.hpp \
- /usr/include/boost/smart_ptr/detail/local_counted_base.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/boost/iterator/counting_iterator.hpp \
- /usr/include/boost/iterator/counting_iterator.hpp \
- /usr/include/boost/detail/numeric_traits.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Cartesian_converter_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Default.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Named_function_parameters.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_option_classes.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/Has_features.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/tuple_like_helpers.h \
- /usr/include/boost/iterator/function_output_iterator.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/parameters_interface.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_parameters_interface.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator_bases.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/iterator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/Has_member_clear.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/function_objects.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Verbose_ostream.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/transform.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/core.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Surface_mesh/Surface_mesh_fwd.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/3MF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/read_3mf.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/write_3mf.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h \
  /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/OFF.h \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OFF.h \
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF.h \
@@ -1808,13 +1823,6 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_writer_OFF.h \
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/generic_copy_OFF.h \
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Generic_writer.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/named_params_helper.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/initialized_index_maps_helpers.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/properties.h \
- /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/Dynamic_property_map.h \
- /usr/include/boost/graph/properties.hpp \
- /usr/include/boost/graph/property_maps/constant_property_map.hpp \
- /usr/include/boost/graph/property_maps/null_property_map.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian_converter.h \
  /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/NT_converter.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Enum_converter.h \
@@ -1911,10 +1919,6 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: \
  /usr/include/boost/mpl/aux_/lambda_spec.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_builder.h \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/Euler_operations.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/helpers.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/Has_member_clear.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/function_objects.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Verbose_ostream.h \
  /usr/include/boost/container/small_vector.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_printer.h \
  /usr/include/boost/container/flat_map.hpp \
@@ -2980,6 +2984,4 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/init_ogl_context.h \
  /usr/include/qt6/QtGui/QSurfaceFormat \
  /usr/include/qt6/QtCore/QCoreApplication \
- /usr/include/qt6/QtCore/qcoreapplication.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/compute_normal.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/Compute_normal.h
+ /usr/include/qt6/QtCore/qcoreapplication.h
