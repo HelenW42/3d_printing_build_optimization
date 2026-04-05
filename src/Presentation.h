@@ -25,7 +25,7 @@ typedef CGAL::Graphics_scene Graphics_scene;
 class Presentation
 {
 public:
-    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs);
+    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports);
     void static addPrintBed(Graphics_scene &gs, const Mesh &shape);
     void static addSupports(const Mesh &supports, Graphics_scene &gs);
 };

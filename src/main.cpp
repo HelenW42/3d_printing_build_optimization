@@ -1,5 +1,7 @@
 #include "SupportsCalc.h"
 #include "Presentation.h"
+#include <CGAL/Polygon_mesh_processing/merge_border_vertices.h>
+#include <CGAL/Polygon_mesh_processing/stitch_borders.h>
 #include <fstream>
 #include <string>
 
@@ -18,10 +20,28 @@ int main(int argc, char* argv[]){
     }
 
     Mesh sm;
-    CGAL::IO::read_polygon_mesh(stlFile, sm);
+    std::cerr << "Reading STL file" << std::endl;
+    if (!CGAL::IO::read_polygon_mesh(stlFile, sm))
+    {
+        std::cerr << "Error reading input STL" << std::endl;
+        return EXIT_FAILURE;
+    }
+    std::cerr << "Finished reading STL file" << std::endl;
+
     
     SupportsCalc::tare(sm);
     
     CGAL::Graphics_scene gs;
-    Presentation::present(sm, SupportsCalc::totalSupports(sm), gs);
+    int numSupported = 0;
+    Mesh supports = SupportsCalc::totalSupports(sm, numSupported);
+    double supportVolume = SupportsCalc::volume(supports), meshVolume = SupportsCalc::volume(sm);
+    std::cout << "Supports volume: " << supportVolume << std::endl;
+    std::cout << "Mesh volume: " << meshVolume << std::endl;
+    std::cout << "Mesh size: " << sm.number_of_faces() << std::endl;
+    std::cout << "Number of faces supported: " << numSupported << std::endl;
+    std::cout << "Percentage supported: " << (float)numSupported / sm.number_of_faces() << std::endl;
+    std::cout << "Mesh volume to support volume ratio: " << supportVolume/meshVolume << std::endl;
+    if (numSupported) std::cout << "Average support volume per face: " << supportVolume/numSupported << std::endl;
+
+    Presentation::present(sm, supports, gs, false, false);
 }

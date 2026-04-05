@@ -13,6 +13,7 @@ typedef Kernel::Point_3 Point_3;
 typedef CGAL::Vector_3<Kernel> Vector_3;
 typedef CGAL::Surface_mesh<Point_3> Mesh;
 typedef Mesh::Face_index Face;
+typedef Mesh::Vertex_index Vertex;
 typedef CGAL::Aff_transformation_3<Kernel> Transform;
 
 #define tol 0.0000001
@@ -35,6 +36,12 @@ public:
     // calculates the angle of the face from the vertical
     static double faceAngle(const Face& f, const Mesh& sm);
 
+    // calculates the volume of a surface mesh
+    static double volume(const Mesh& sm);
+
+    // determines whether the face is resting on the print bed
+    static bool onPrintBed(const Face& f, const Mesh& sm);
+
     // determines whether the face needs supports
     static bool needsSupport(const Face& f, const Mesh& sm);
 
@@ -42,7 +49,7 @@ public:
     static Mesh supports(const Face& f, const Mesh& sm);
 
     // calculates the total supports required by the entire structure
-    static Mesh totalSupports(const Mesh& sm);
+    static Mesh totalSupports(const Mesh& sm, int& numSupported);
 };
 
 #endif

@@ -1,15 +1,16 @@
 #include "Presentation.h"
 
-void Presentation::present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs)
+void Presentation::present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports)
 {
     Colored_faces_given_angle gso_mesh(shape);
     gso_mesh.ignore_all_edges(true);
 
     CGAL::add_to_graphics_scene(shape, gs, gso_mesh);
     
-    addSupports(supports, gs);
+    if (showSupports) addSupports(supports, gs);
 
-    addPrintBed(gs, shape);
+    if (showPrintBed) addPrintBed(gs, shape);
+
     CGAL::draw_graphics_scene(gs);
 }
 
@@ -42,6 +43,7 @@ void Presentation::addPrintBed(Graphics_scene &gs, const Mesh &shape)
                       printBed.add_vertex(Point_3(maxX, minY, 0)),
                       printBed.add_vertex(Point_3(maxX, maxY, 0)),
                       printBed.add_vertex(Point_3(minX, maxY, 0)));
+    
 
     CGAL::add_to_graphics_scene(printBed, gs, printbed_gso);
 }

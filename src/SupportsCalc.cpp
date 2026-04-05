@@ -10,7 +10,7 @@ void SupportsCalc::translate(Mesh &sm, double x, double y, double z)
     translate(sm, translation);
 }
 
-void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
+void SupportsCalc::translate(Mesh &sm, const Vector_3 &vec)
 {
     Transform translation(CGAL::TRANSLATION, vec);
     for (Mesh::Vertex_index v : sm.vertices())
@@ -20,23 +20,33 @@ void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
     // CGAL::Polygon_mesh_processing::transform(translation, sm);
 }
 
-void SupportsCalc::tare(Mesh& sm)
+void SupportsCalc::tare(Mesh &sm)
 {
     double lowestZ = INFINITY;
 
     for (Mesh::Vertex_index v : sm.vertices())
     {
-        if(sm.point(v).z() < lowestZ) lowestZ = sm.point(v).z();
+        if (sm.point(v).z() < lowestZ)
+            lowestZ = sm.point(v).z();
     }
 
     SupportsCalc::translate(sm, 0, 0, -lowestZ);
 }
 
-
 double SupportsCalc::faceAngle(const Face &f, const Mesh &sm)
 {
     Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
     return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
+}
+
+bool SupportsCalc::onPrintBed(const Face &f, const Mesh &sm)
+{
+    for (Mesh::Vertex_index v : sm.vertices_around_face(sm.halfedge(f)))
+    {
+        if (sm.point(v).z() > tol)
+            return false;
+    }
+    return true;
 }
 
 /**
@@ -45,17 +55,13 @@ double SupportsCalc::faceAngle(const Face &f, const Mesh &sm)
  */
 bool SupportsCalc::needsSupport(const Face &f, const Mesh &sm)
 {
+    if (onPrintBed(f, sm)) return false;
     double angle = faceAngle(f, sm);
     if (angle < 135)
         return false;
     if (fabs(angle - 180) > tol)
         return true;
 
-    for (Mesh::Vertex_index v : sm.vertices_around_face(sm.halfedge(f)))
-    {
-        if (sm.point(v).z() < tol)
-            return false;
-    }
     return true;
 }
 
@@ -93,15 +99,37 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
     return support;
 }
 
-Mesh SupportsCalc::totalSupports(const Mesh &sm)
+Mesh SupportsCalc::totalSupports(const Mesh &sm, int &numSupported)
 {
     Mesh supportsMesh;
     for (Face f : sm.faces())
     {
         if (needsSupport(f, sm))
         {
+            numSupported++;
             supportsMesh.join(supports(f, sm));
         }
     }
+
+    volume(supportsMesh);
+
     return supportsMesh;
+}
+
+double SupportsCalc::volume(const Mesh &sm)
+{
+    double volume = 0;
+    for (Face f : sm.faces())
+    {
+        std::vector<Vector_3> points;
+        for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+        {
+            points.push_back(Vector_3(sm.point(v).x(), sm.point(v).y(), sm.point(v).z()));
+        }
+        assert(points.size() == 3);
+
+        volume += CGAL::scalar_product(points[0], CGAL::cross_product(points[1], points[2])) / 6.0;
+    }
+
+    return fabs(volume);
 }
