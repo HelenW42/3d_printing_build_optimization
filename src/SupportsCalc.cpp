@@ -20,7 +20,7 @@ void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
     // CGAL::Polygon_mesh_processing::transform(translation, sm);
 }
 
-void tare(Mesh& sm)
+void SupportsCalc::tare(Mesh& sm)
 {
     double lowestZ = INFINITY;
 
@@ -28,8 +28,6 @@ void tare(Mesh& sm)
     {
         if(sm.point(v).z() < lowestZ) lowestZ = sm.point(v).z();
     }
-
-    std::cerr << lowestZ << std::endl;
 
     SupportsCalc::translate(sm, 0, 0, -lowestZ);
 }
