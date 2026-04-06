@@ -26,6 +26,7 @@ public:
         Point_3 pointInt;
         if (CGAL::assign(segInt, obj))
             return s;
+        
         if (CGAL::assign(pointInt, obj))
         {
             if (contains(s.source()))

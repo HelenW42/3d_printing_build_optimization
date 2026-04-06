@@ -66,6 +66,19 @@ bool SupportsCalc::needsSupport(const Face &f, const Mesh &sm)
     return true;
 }
 
+bool intersect(const Triangle_2& t1, const Triangle_2& t2)
+{
+    CGAL::Object obj = CGAL::intersection(t1, t2);
+    Triangle_2 triInt;
+    std::vector<Point_2> pointsInt;
+    if (CGAL::assign(triInt, obj))
+        return true;
+    if (CGAL::assign(pointsInt, obj))
+        return true;
+
+    return false;
+}
+
 bool SupportsCalc::doesOverhang(const Mesh& sm, const Face& face1, const Face& face2)
 {
     std::vector<Point_3> face1Verts, face2Verts;
@@ -79,6 +92,15 @@ bool SupportsCalc::doesOverhang(const Mesh& sm, const Face& face1, const Face& f
         face2Verts.push_back(sm.point(v));
     }
 
+    Plane_3 plane(*std::min_element(face1Verts.begin(), face1Verts.end()), Vector_3(0, 0, -1));
+    for (int i = 0; i < face2Verts.size(); i++)
+    {
+        if (!plane.has_on_positive_side(face2Verts[i])) 
+        {
+            return false;
+        }
+    }
+
     std::vector<Point_2> flatFace1, flatFace2;
 
     for (int i = 0; i < face1Verts.size(); i++)
@@ -87,7 +109,7 @@ bool SupportsCalc::doesOverhang(const Mesh& sm, const Face& face1, const Face& f
         flatFace2.emplace_back(face2Verts[i].x(), face2Verts[i].y());
     }
 
-    return CGAL::do_intersect(Triangle_2(flatFace1[0],flatFace1[1],flatFace1[2]), Triangle_2(flatFace2[0],flatFace2[1],flatFace2[2]));
+    return intersect(Triangle_2(flatFace1[0],flatFace1[1],flatFace1[2]), Triangle_2(flatFace2[0],flatFace2[1],flatFace2[2]));
 }
 
 
@@ -103,21 +125,15 @@ std::vector<Point_3> SupportsCalc::lowerFace(const Mesh& sm, const Face& upper, 
     std::vector<Point_3> lowerFace;
     std::vector<Segment_3> lowerFaceSegments;
 
-    int i = 0;
     for (Vertex upperVert : sm.vertices_around_face(sm.halfedge(upper)))
     {
-        i++;
         upperVerts.push_back(sm.point(upperVert));
     }
-    std::cout << "Number of vertices on upper face: " << i << std::endl;
     
-    i = 0;
     for (Vertex lowerVert : sm.vertices_around_face(sm.halfedge(lower)))
     {
-        i++;
         lowerVerts.push_back(sm.point(lowerVert));
     }
-    std::cout << "Number of vertices on lower face: " << i << std::endl;
     
     for (int i = 0; i < upperVerts.size(); i++)
     {

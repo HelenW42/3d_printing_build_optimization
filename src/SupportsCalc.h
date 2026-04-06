@@ -10,6 +10,7 @@
 
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point_3;
+typedef Kernel::Segment_2 Segment_2;
 typedef Kernel::Point_2 Point_2;
 typedef Kernel::Triangle_2 Triangle_2;
 typedef CGAL::Vector_3<Kernel> Vector_3;
