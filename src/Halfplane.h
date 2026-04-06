@@ -1,0 +1,44 @@
+#ifndef HALFPLANE_H
+#define HALFPLANE_H
+
+#include <CGAL/Simple_cartesian.h>
+
+typedef CGAL::Simple_cartesian<double> Kernel;
+typedef Kernel::Segment_3 Segment_3;
+typedef Kernel::Plane_3 Plane_3;
+typedef Kernel::Point_3 Point_3;
+typedef CGAL::Oriented_side Oriented_side;
+
+class Halfplane {
+public:
+    Halfplane(const Plane_3 &_p, const Oriented_side &_o) : plane(_p), side(_o) {};
+    Halfplane(const Plane_3 &_p, const Point_3 &_o) : plane(_p), side(plane.oriented_side(_o)) {};
+
+    inline bool contains(const Point_3& p) const {return plane.oriented_side(p) == side || plane.oriented_side(p) == CGAL::ON_ORIENTED_BOUNDARY; }
+    inline bool contains(const Segment_3& seg) const { return contains(seg.source()) && contains(seg.end()); }
+
+    inline Segment_3 intersection(const Segment_3& s) const
+    {
+        if (contains(s)) return s;
+
+        CGAL::Object obj = CGAL::intersection(plane, s);
+        Segment_3 segInt;
+        Point_3 pointInt;
+        if (CGAL::assign(segInt, obj))
+            return s;
+        if (CGAL::assign(pointInt, obj))
+        {
+            if (contains(s.source()))
+                return Segment_3(s.source(), pointInt);
+            return Segment_3(pointInt, s.end());
+        }
+        assert(false);
+        return Segment_3();
+    }
+private:
+    Plane_3 plane;
+    Oriented_side side;
+
+};
+
+#endif

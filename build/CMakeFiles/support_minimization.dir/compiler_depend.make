@@ -3996,6 +3996,7 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: /home/helen-s-wilson/Sch
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_vertex_base_with_info_2.h \
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/boost/graph/internal/graph_traits_2D_triangulation_helper.h \
   ui_ImageInterface.h \
+  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.h \
   /usr/include/GL/gl.h \
   /usr/include/alloca.h \
@@ -14511,6 +14512,8 @@ libCGAL_Qt6_moc_and_resources.a:
 /usr/include/boost/math/ccmath/abs.hpp:
 
 /usr/include/boost/math/ccmath/isnan.hpp:
+
+/home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h:
 
 /usr/include/boost/math/ccmath/ldexp.hpp:
 

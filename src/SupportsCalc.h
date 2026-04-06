@@ -10,6 +10,8 @@
 
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point_3;
+typedef Kernel::Point_2 Point_2;
+typedef Kernel::Triangle_2 Triangle_2;
 typedef CGAL::Vector_3<Kernel> Vector_3;
 typedef CGAL::Surface_mesh<Point_3> Mesh;
 typedef Mesh::Face_index Face;
@@ -42,6 +44,15 @@ public:
     // determines whether the face is resting on the print bed
     static bool onPrintBed(const Face& f, const Mesh& sm);
 
+    // calculates the upper face of a support pillar
+    static std::vector<Point_3> upperFace(const Mesh& sm, const Face& upper, const Face& lower);
+
+    // calculates the lower face of a support pillar
+    static std::vector<Point_3> lowerFace(const Mesh& sm, const Face& upper, const Face& lower);
+
+    // returns true if face1 hangs over face2
+    static bool doesOverhang(const Mesh& sm, const Face& face1, const Face& face2);
+
     // determines whether the face needs supports
     static bool needsSupport(const Face& f, const Mesh& sm);
 
@@ -50,6 +61,8 @@ public:
 
     // calculates the total supports required by the entire structure
     static Mesh totalSupports(const Mesh& sm, int& numSupported);
+private:
+    static void formPrism(Mesh& mesh, const std::vector<Vertex>& upperFace, const std::vector<Vertex>& lowerFace);
 };
 
 #endif

@@ -2984,4 +2984,5 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/init_ogl_context.h \
  /usr/include/qt6/QtGui/QSurfaceFormat \
  /usr/include/qt6/QtCore/QCoreApplication \
- /usr/include/qt6/QtCore/qcoreapplication.h
+ /usr/include/qt6/QtCore/qcoreapplication.h \
+ /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h

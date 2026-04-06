@@ -6,7 +6,7 @@
 #include <string>
 
 int main(int argc, char* argv[]){
-    if (argc != 2)
+    if (argc < 2 || argc > 5)
     {
         std::cerr << "Incorrect number of command line arguments!" << std::endl;
         return EXIT_FAILURE;
@@ -28,12 +28,22 @@ int main(int argc, char* argv[]){
     }
     std::cerr << "Finished reading STL file" << std::endl;
 
-    
+    bool showPrintBed = false, showSupports = false, showMesh = false;
+    if (argc >= 3)
+    {
+        for (int i = 2; i < argc; i++)
+        {
+            if (std::string(argv[i]) == "--show_print_bed") showPrintBed = true;
+            if (std::string(argv[i]) == "--show_supports") showSupports = true;
+            if (std::string(argv[i]) == "--show_mesh") showMesh = true;
+        }
+    }
+
     SupportsCalc::tare(sm);
     
     CGAL::Graphics_scene gs;
     int numSupported = 0;
-    Mesh supports = SupportsCalc::totalSupports(sm, numSupported);
+    Mesh supports;// = SupportsCalc::totalSupports(sm, numSupported);
     double supportVolume = SupportsCalc::volume(supports), meshVolume = SupportsCalc::volume(sm);
     std::cout << "Supports volume: " << supportVolume << std::endl;
     std::cout << "Mesh volume: " << meshVolume << std::endl;
@@ -43,5 +53,5 @@ int main(int argc, char* argv[]){
     std::cout << "Mesh volume to support volume ratio: " << supportVolume/meshVolume << std::endl;
     if (numSupported) std::cout << "Average support volume per face: " << supportVolume/numSupported << std::endl;
 
-    Presentation::present(sm, supports, gs, false, false);
+    Presentation::present(sm, supports, gs, showPrintBed, showSupports, showMesh);
 }
