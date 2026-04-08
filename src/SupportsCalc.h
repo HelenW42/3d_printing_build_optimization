@@ -8,6 +8,8 @@
 #include <CGAL/Surface_mesh.h>
 #include <CGAL/draw_surface_mesh.h>
 
+#include "Halfplane.h"
+
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point_3;
 typedef Kernel::Segment_2 Segment_2;
@@ -45,6 +47,9 @@ public:
     // determines whether the face is resting on the print bed
     static bool onPrintBed(const Face& f, const Mesh& sm);
 
+    // adds a triangulated face to sm from the list of vertices
+    static void addFace(Mesh& sm, const std::vector<Vertex>& face);
+
     // calculates the upper face of a support pillar
     static std::vector<Point_3> upperFace(const Mesh& sm, const Face& upper, const Face& lower);
 
@@ -64,6 +69,10 @@ public:
     static Mesh totalSupports(const Mesh& sm, int& numSupported);
 private:
     static void formPrism(Mesh& mesh, const std::vector<Vertex>& upperFace, const std::vector<Vertex>& lowerFace);
+    static std::vector<Point_3> getVertsOfFace(const Mesh& sm, const Face& f);
+    static std::vector<Halfplane> getHalfplanesOfFaceEdges(const Mesh& sm, const std::vector<Point_3>& faceVerts);
+    static std::vector<Segment_3> getSegmentsOfFaceEdges(const Mesh& sm, const std::vector<Point_3>& faceVerts);
+    static inline double getPlaneZ(const Plane_3& p, double x, double y);
 };
 
 #endif

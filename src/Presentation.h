@@ -43,7 +43,13 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
             if (SupportsCalc::needsSupport(fi, sm))
+            {
+                // for (Face f : sm.faces())
+                // {
+                //     if (SupportsCalc::doesOverhang(sm, fi, f)) return CGAL::IO::Color(0xFF, 0xFF, 0xFF);
+                // }
                 return CGAL::IO::Color(0xFF, 0x74, 0x44);
+            }
             return CGAL::IO::Color(0x7E, 0x8B, 0x9E);
         };
     }

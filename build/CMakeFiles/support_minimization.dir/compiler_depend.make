@@ -783,6 +783,7 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o: /home/helen-s-wilson/Sch
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_vertex_base_with_info_2.h \
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/boost/graph/internal/graph_traits_2D_triangulation_helper.h \
   ui_ImageInterface.h \
+  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/Presentation.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.h \
   /usr/include/GL/gl.h \
@@ -7221,6 +7222,7 @@ CMakeFiles/support_minimization.dir/main.cpp.o: /home/helen-s-wilson/School/Comp
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/boost/graph/internal/graph_traits_2D_triangulation_helper.h \
   /home/helen-s-wilson/CGAL-6.1.1/Union_find/include/CGAL/Union_find.h \
   ui_ImageInterface.h \
+  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/Presentation.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.h \
   /usr/include/GL/gl.h \
@@ -10897,6 +10899,8 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o:
 
 /usr/include/boost/type_traits/has_left_shift.hpp:
 
+/usr/include/boost/type_traits/has_greater.hpp:
+
 /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Line_2_Segment_2.h:
 
 /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Ray_2.h:
@@ -12255,12 +12259,6 @@ ui_ImageInterface.h:
 
 /home/helen-s-wilson/CGAL-6.1.1/Distance_3/include/CGAL/Distance_3/Point_3_Line_3.h:
 
-/usr/include/boost/fusion/iterator/iterator_facade.hpp:
-
-/home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/graph_traits_Surface_mesh.h:
-
-/home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/Tetrahedron_3_Tetrahedron_3.h:
-
 /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/STL.h:
 
 /usr/include/boost/fusion/iterator/detail/adapt_deref_traits.hpp:
@@ -13468,6 +13466,12 @@ libCGAL_Qt6_moc_and_resources.a:
 /usr/include/boost/intrusive/detail/node_holder.hpp:
 
 /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Coercion_traits.h:
+
+/home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/graph_traits_Surface_mesh.h:
+
+/home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/Tetrahedron_3_Tetrahedron_3.h:
+
+/usr/include/boost/fusion/iterator/iterator_facade.hpp:
 
 /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmp_coercion_traits.h:
 
@@ -15858,8 +15862,6 @@ libCGAL_Qt6_moc_and_resources.a:
 /usr/include/boost/predef/os/bsd/free.h:
 
 /usr/include/boost/predef/os/bsd/net.h:
-
-/usr/include/boost/type_traits/has_greater.hpp:
 
 /usr/include/c++/15/bits/fs_dir.h:
 

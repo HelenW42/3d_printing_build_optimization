@@ -1,6 +1,6 @@
 #include "SupportsCalc.h"
-#include "Halfplane.h"
 
+typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
 void SupportsCalc::rotate(Mesh &sm, double theta, double phi)
 {
@@ -56,7 +56,8 @@ bool SupportsCalc::onPrintBed(const Face &f, const Mesh &sm)
  */
 bool SupportsCalc::needsSupport(const Face &f, const Mesh &sm)
 {
-    if (onPrintBed(f, sm)) return false;
+    if (onPrintBed(f, sm))
+        return false;
     double angle = faceAngle(f, sm);
     if (angle < 135)
         return false;
@@ -66,7 +67,7 @@ bool SupportsCalc::needsSupport(const Face &f, const Mesh &sm)
     return true;
 }
 
-bool intersect(const Triangle_2& t1, const Triangle_2& t2)
+bool intersect(const Triangle_2 &t1, const Triangle_2 &t2)
 {
     CGAL::Object obj = CGAL::intersection(t1, t2);
     Triangle_2 triInt;
@@ -79,7 +80,7 @@ bool intersect(const Triangle_2& t1, const Triangle_2& t2)
     return false;
 }
 
-bool SupportsCalc::doesOverhang(const Mesh& sm, const Face& face1, const Face& face2)
+bool SupportsCalc::doesOverhang(const Mesh &sm, const Face &face1, const Face &face2)
 {
     std::vector<Point_3> face1Verts, face2Verts;
     for (Vertex v : sm.vertices_around_face(sm.halfedge(face1)))
@@ -95,12 +96,13 @@ bool SupportsCalc::doesOverhang(const Mesh& sm, const Face& face1, const Face& f
     Plane_3 plane(*std::min_element(face1Verts.begin(), face1Verts.end()), Vector_3(0, 0, -1));
     for (int i = 0; i < face2Verts.size(); i++)
     {
-        if (!plane.has_on_positive_side(face2Verts[i])) 
+        if (!plane.has_on_positive_side(face2Verts[i]))
         {
             return false;
         }
     }
 
+    assert(face1Verts.size() == face2Verts.size());
     std::vector<Point_2> flatFace1, flatFace2;
 
     for (int i = 0; i < face1Verts.size(); i++)
@@ -109,43 +111,37 @@ bool SupportsCalc::doesOverhang(const Mesh& sm, const Face& face1, const Face& f
         flatFace2.emplace_back(face2Verts[i].x(), face2Verts[i].y());
     }
 
-    return intersect(Triangle_2(flatFace1[0],flatFace1[1],flatFace1[2]), Triangle_2(flatFace2[0],flatFace2[1],flatFace2[2]));
+    return intersect(Triangle_2(flatFace1[0], flatFace1[1], flatFace1[2]), Triangle_2(flatFace2[0], flatFace2[1], flatFace2[2]));
 }
 
-
-std::vector<Point_3> SupportsCalc::upperFace(const Mesh& sm, const Face& upper, const Face& lower)
+void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face)
 {
-    return lowerFace(sm, lower, upper);
+    if (face.size() <= 1)
+        return;
+    for (int i = 1; i < face.size() - 1; i++)
+    {
+        sm.add_face(face[0], face[i], face[i + 1]);
+    }
 }
 
-std::vector<Point_3> SupportsCalc::lowerFace(const Mesh& sm, const Face& upper, const Face& lower)
+std::vector<Point_3> SupportsCalc::upperFace(const Mesh &sm, const Face &upper, const Face &lower)
 {
-    std::vector<Point_3> lowerVerts, upperVerts;
-    std::vector<Halfplane> upperFaceHalfplanes;
-    std::vector<Point_3> lowerFace;
-    std::vector<Segment_3> lowerFaceSegments;
+    Plane_3 upperPlane(sm.point(sm.source(sm.halfedge(upper))), CGAL::Polygon_mesh_processing::compute_face_normal(upper, sm));
+    std::vector<Point_3> upperVerts;
+    for (Point_3 p : lowerFace(sm, upper, lower))
+    {
+        upperVerts.push_back(Point_3(p.x(), p.y(), getPlaneZ(upperPlane, p.x(), p.y())));
+    }
+    return upperVerts;
+}
 
-    for (Vertex upperVert : sm.vertices_around_face(sm.halfedge(upper)))
-    {
-        upperVerts.push_back(sm.point(upperVert));
-    }
-    
-    for (Vertex lowerVert : sm.vertices_around_face(sm.halfedge(lower)))
-    {
-        lowerVerts.push_back(sm.point(lowerVert));
-    }
-    
-    for (int i = 0; i < upperVerts.size(); i++)
-    {
-        Plane_3 plane(upperVerts[i], upperVerts[(i+1)%upperVerts.size()],
-                Point_3(upperVerts[i].x(), upperVerts[i].y(), 0));
-        upperFaceHalfplanes.emplace_back(plane, upperVerts[(i+2)%upperVerts.size()]);
-    }
+std::vector<Point_3> SupportsCalc::lowerFace(const Mesh &sm, const Face &upper, const Face &lower)
+{
+    std::vector<Point_3> lowerVerts = getVertsOfFace(sm, lower), upperVerts = getVertsOfFace(sm, upper);
+    std::vector<Halfplane> upperFaceHalfplanes = getHalfplanesOfFaceEdges(sm, upperVerts);
+    std::vector<Point_3> lowerFace, upperFace;
+    std::vector<Segment_3> lowerFaceSegments = getSegmentsOfFaceEdges(sm, lowerVerts);
 
-    for (int i = 0; i < lowerVerts.size(); i++)
-    {
-        lowerFaceSegments.emplace_back(lowerVerts[i], lowerVerts[(i+1)%lowerVerts.size()]);
-    }
 
     for (int i = 0; i < upperFaceHalfplanes.size(); i++)
     {
@@ -159,11 +155,24 @@ std::vector<Point_3> SupportsCalc::lowerFace(const Mesh& sm, const Face& upper, 
 
     for (int i = 0; i < lowerFaceSegments.size(); i++)
     {
-        if (CGAL::squared_distance(lowerFace.back(), lowerFaceSegments[i].source()) > tol)
-            lowerFace.push_back(lowerFaceSegments[i].source());
-        if (CGAL::squared_distance(lowerFace.back(), lowerFaceSegments[i].end()) > tol)
-            lowerFace.push_back(lowerFaceSegments[i].end());
+        if (lowerFaceSegments[i] == Segment_3())
+            continue;
+
+        bool containsSource = false, containsEnd = false;
+        for (int j = 0; j < lowerFace.size(); j++)
+        {
+            if (CGAL::squared_distance(lowerFaceSegments[i].source(), lowerFace[j]) < tol) containsSource = true;
+            if (CGAL::squared_distance(lowerFaceSegments[i].end(), lowerFace[j]) < tol) containsEnd = true;
+        }
+        if (!containsSource) lowerFace.push_back(lowerFaceSegments[i].source());
+        if (!containsEnd) lowerFace.push_back(lowerFaceSegments[i].end());
     }
+
+    for (Point_3 p : lowerFace)
+        std::cerr << "(" << p << ")" << " ";
+    std::cerr << std::endl;
+
+    std::cout << "Face size: " << lowerFace.size() << std::endl;
 
     return lowerFace;
 }
@@ -172,31 +181,54 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
 {
     Mesh support;
 
-    for (Face f2: sm.faces())
+    for (Face f2 : sm.faces())
     {
-        if (f2 == f) continue;
-        if (!doesOverhang(sm, f, f2)) continue;
+        if (f2 == f)
+            continue;
+        if (!doesOverhang(sm, f, f2))
+            continue;
 
         Mesh tmpSupport;
         std::vector<Vertex> lower, upper;
-
+        int i = 0;
+        std::cerr << "Calculating upper face" << std::endl;
         for (Point_3 p : upperFace(sm, f, f2))
         {
+            i++;
             upper.push_back(tmpSupport.add_vertex(p));
         }
+        std::cerr << "Finished calculating upper face, upper face size: " << i << std::endl;
 
+        i = 0;
+        std::cerr << "Calculating lower face" << std::endl;
         for (Point_3 p : lowerFace(sm, f, f2))
         {
+            i++;
             lower.push_back(tmpSupport.add_vertex(p));
         }
+        std::cerr << "Finished calculating lower face, lower face size: " << i << std::endl;
 
-        tmpSupport.add_face(CGAL::Iterator_range(upper.rbegin(), upper.rend()));
-        tmpSupport.add_face(CGAL::Iterator_range(lower.begin(), lower.end()));
-        formPrism(tmpSupport, upper, lower);
+        // std::reverse(upper.begin(), upper.end());
+        std::reverse(lower.begin(), lower.end());
+        addFace(tmpSupport, upper);
+        addFace(tmpSupport, lower);
+
+        std::cout << upper.size() << " " << lower.size() << std::endl;
+
+        // if (upper.size() == lower.size())
+        // {
+        //     std::cerr << "Generating prism" << std::endl;
+        //     formPrism(tmpSupport, upper, lower);
+        //     std::cerr << "Finished generating prism" << std::endl;
+        // }
+        Mesh_Scene_Options mso;
+        mso.ignore_all_edges(true);
+        CGAL::draw(tmpSupport, mso);
         support.join(tmpSupport);
     }
 
-    if (!support.is_empty()) return support;
+    if (!support.is_empty())
+        return support;
 
     std::vector<Vertex> supportedFace, bedFace;
     for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
@@ -247,11 +279,11 @@ double SupportsCalc::volume(const Mesh &sm)
     return fabs(volume);
 }
 
-void SupportsCalc::formPrism(Mesh& mesh, const std::vector<Vertex>& upperFace, const std::vector<Vertex>& lowerFace)
+void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace)
 {
     std::vector<std::vector<Vertex>> newFaces;
-    int i;
-    for (i = 0; i < upperFace.size(); i++)
+
+    for (int i = 0; i < std::min(upperFace.size(), lowerFace.size()); i++)
     {
         std::vector<Vertex> face = {lowerFace[(i + 1) % lowerFace.size()], upperFace[i], lowerFace[i]};
         newFaces.push_back(face);
@@ -259,8 +291,52 @@ void SupportsCalc::formPrism(Mesh& mesh, const std::vector<Vertex>& upperFace, c
         newFaces.push_back(face);
     }
 
-    for (i = 0; i < newFaces.size(); i++)
+    for (int i = 0; i < newFaces.size(); i++)
     {
         mesh.add_face(CGAL::Iterator_range(newFaces[i].rbegin(), newFaces[i].rend()));
     }
+}
+
+std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh& sm, const Face& f)
+{
+    std::vector<Point_3> verts;
+
+
+    for (Vertex vert : sm.vertices_around_face(sm.halfedge(f)))
+    {
+        verts.push_back(sm.point(vert));
+    }
+
+    return verts;
+}
+
+std::vector<Halfplane> SupportsCalc::getHalfplanesOfFaceEdges(const Mesh& sm, const std::vector<Point_3>& faceVerts)
+{
+    std::vector<Halfplane> faceHalfplanes;
+
+    for (int i = 0; i < faceVerts.size(); i++)
+    {
+        Plane_3 plane(faceVerts[i], faceVerts[(i + 1) % faceVerts.size()],
+                      Point_3(faceVerts[i].x(), faceVerts[i].y(), 0));
+        faceHalfplanes.emplace_back(plane, faceVerts[(i + 2) % faceVerts.size()]);
+    }
+
+    return faceHalfplanes;
+}
+
+std::vector<Segment_3> SupportsCalc::getSegmentsOfFaceEdges(const Mesh& sm, const std::vector<Point_3>& faceVerts)
+{
+    std::vector<Segment_3> faceSegments;
+
+    for (int i = 0; i < faceVerts.size(); i++)
+    {
+        faceSegments.emplace_back(faceVerts[i], faceVerts[(i + 1) % faceVerts.size()]);
+    }
+
+    return faceSegments;
+}
+
+inline double SupportsCalc::getPlaneZ(const Plane_3& p, double x, double y)
+{
+    return (p.a()*x + p.b()*y + p.d())/(-p.c());
 }

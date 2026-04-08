@@ -33,7 +33,6 @@ public:
                 return Segment_3(s.source(), pointInt);
             return Segment_3(pointInt, s.end());
         }
-        assert(false);
         return Segment_3();
     }
 private:
