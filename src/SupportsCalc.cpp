@@ -87,7 +87,7 @@ std::vector<Point_2> SupportsCalc::doIntersect(const Triangle_2 &t1, const Trian
     std::vector<Point_2> pointsInt;
     if (CGAL::assign(triInt, obj))
     {
-        for(int i = 0; i < 3; i++)
+        for (int i = 0; i < 3; i++)
         {
             pointsInt.push_back(triInt[i]);
             return pointsInt;
@@ -103,27 +103,46 @@ std::vector<Point_2> SupportsCalc::doIntersect(const Triangle_2 &t1, const Trian
 bool SupportsCalc::doesOverhang(const Mesh &sm, const Face &face1, const Face &face2)
 {
     std::vector<Point_3> face1Verts = getVertsOfFace(sm, face1), face2Verts = getVertsOfFace(sm, face2);
-    
+
     assert(face1Verts.size() == face2Verts.size());
     std::vector<Point_2> flatFace1 = flatten(face1Verts), flatFace2 = flatten(face2Verts);
-    
-    if (!intersect(Triangle_2(flatFace1[0], flatFace1[1], flatFace1[2]), Triangle_2(flatFace2[0], flatFace2[1], flatFace2[2]))) return false;
 
-    Point_3 max1 = *std::max_element(face1Verts.begin(), face1Verts.end(), [](auto a, auto b) { return a.z() < b.z(); });
-    Point_3 min2 = *std::min_element(face2Verts.begin(), face2Verts.end(), [](auto a, auto b) { return a.z() < b.z(); });
+    if (!intersect(Triangle_2(flatFace1[0], flatFace1[1], flatFace1[2]), Triangle_2(flatFace2[0], flatFace2[1], flatFace2[2])))
+        return false;
 
-    Plane_3 plane1(face1Verts[0], face1Verts[1], face1Verts[2]);
-    Plane_3 plane2(face2Verts[0], face2Verts[1], face2Verts[2]);
+    Point_3 high = *std::max_element(face1Verts.begin(), face1Verts.end(), [](auto a, auto b)
+                                     { return a.z() < b.z(); });
+    Point_3 low = *std::min_element(face2Verts.begin(), face2Verts.end(), [](auto a, auto b)
+                                    { return a.z() < b.z(); });
+    Plane_3 plane1(high, Vector_3(0, 0, CGAL::Polygon_mesh_processing::compute_face_normal(face1, sm).z()));
+    Plane_3 plane2(low, Vector_3(0, 0, CGAL::Polygon_mesh_processing::compute_face_normal(face2, sm).z()));
+
+    Mesh_Scene_Options mso;
+    mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
+    { return true; };
+    mso.face_color = [face1, face2](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
+    {
+        if (fi == face1)
+            return CGAL::IO::Color(0xFF, 0, 0);
+        if (fi == face2)
+            return CGAL::IO::Color(0, 0xFF, 0);
+        return CGAL::IO::Color(0x99, 0x99, 0x99);
+    };
+    mso.ignore_all_edges(true);
+    // CGAL::draw(sm, mso);
 
     assert(CGAL::Polygon_mesh_processing::compute_face_normal(face1, sm).z() <= 0);
 
     for (int i = 0; i < face1Verts.size(); i++)
     {
-        if (!plane1.has_on_negative_side(face2Verts[i])) return true;
-        if (!plane2.has_on_negative_side(face1Verts[i])) return true;
+        if (!plane1.has_on_positive_side(face2Verts[i]))
+            return false;
+        if (!plane2.has_on_positive_side(face1Verts[i]))
+            return false;
     }
 
-    return false;
+    std::cout << "succeeded" << face1 << " " << face2 << std::endl;
+    return true;
 }
 
 void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face, bool reverse)
@@ -164,8 +183,8 @@ std::vector<Point_3> SupportsCalc::lowerFace(const Mesh &sm, const Face &upper, 
     Plane_3 lowerPlane(sm.point(sm.source(sm.halfedge(lower))), CGAL::Polygon_mesh_processing::compute_face_normal(lower, sm));
     std::vector<Point_2> flatLower = flatten(lowerVerts), flatUpper = flatten(upperVerts);
 
-    assert (flatLower.size() == flatUpper.size());
-    assert (flatLower.size() == 3);
+    assert(flatLower.size() == flatUpper.size());
+    assert(flatLower.size() == 3);
 
     for (Point_2 p : doIntersect(Triangle_2(flatLower[0], flatLower[1], flatLower[2]), Triangle_2(flatUpper[0], flatUpper[1], flatUpper[2])))
     {
@@ -190,24 +209,24 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
 
         std::vector<Vertex> lower, upper;
         int i = 0;
-        std::cerr << "Calculating upper face" << std::endl;
+        // std::cerr << "Calculating upper face" << std::endl;
         for (Point_3 p : upperFace(sm, f, f2))
         {
             i++;
             upper.push_back(tmpSupport.add_vertex(p));
         }
-        std::cerr << std::endl;
-        std::cerr << "Finished calculating upper face, upper face size: " << i << std::endl;
+        // std::cerr << std::endl;
+        // std::cerr << "Finished calculating upper face, upper face size: " << i << std::endl;
 
         i = 0;
-        std::cerr << "Calculating lower face" << std::endl;
+        // std::cerr << "Calculating lower face" << std::endl;
         for (Point_3 p : lowerFace(sm, f, f2))
         {
             i++;
             lower.push_back(tmpSupport.add_vertex(p));
         }
-        std::cerr << std::endl;
-        std::cerr << "Finished calculating lower face, lower face size: " << i << std::endl;
+        // std::cerr << std::endl;
+        // std::cerr << "Finished calculating lower face, lower face size: " << i << std::endl;
 
         // std::reverse(upper.begin(), upper.end());
         // std::reverse(lower.begin(), lower.end());
@@ -216,9 +235,9 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
 
         if (upper.size() == lower.size())
         {
-            std::cerr << "Generating prism" << std::endl;
+            // std::cerr << "Generating prism" << std::endl;
             formPrism(tmpSupport, upper, lower);
-            std::cerr << "Finished generating prism" << std::endl;
+            // std::cerr << "Finished generating prism" << std::endl;
         }
         Mesh_Scene_Options mso;
         mso.ignore_all_edges(true);
@@ -252,6 +271,17 @@ Mesh SupportsCalc::totalSupports(const Mesh &sm, int &numSupported)
     {
         if (needsSupport(f, sm))
         {
+            Mesh_Scene_Options mso;
+            mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
+            { return true; };
+            mso.face_color = [f](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
+            {
+                if (fi == f)
+                    return CGAL::IO::Color(0, 0xFF, 0);
+                return CGAL::IO::Color(0x99, 0x99, 0x99);
+            };
+            mso.ignore_all_edges(true);
+            CGAL::draw(sm, mso);
             numSupported++;
             supportsMesh.join(supports(f, sm));
         }
@@ -303,13 +333,10 @@ std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f)
     for (Vertex vert : sm.vertices_around_face(sm.halfedge(f)))
     {
         verts.push_back(sm.point(vert));
-        std::cerr << "(" << verts.back().x() << ", " << verts.back().y() << ", " << verts.back().z() << ") ";
     }
-    std::cerr << std::endl;
 
     return verts;
 }
-
 
 std::vector<Segment_3> SupportsCalc::getSegmentsOfFaceEdges(const Mesh &sm, const std::vector<Point_3> &faceVerts)
 {
