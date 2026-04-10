@@ -4,23 +4,65 @@
 #include <CGAL/Simple_cartesian.h>
 #include <CGAL/Surface_mesh.h>
 
+#include "SupportsCalc.h"
 
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point_3;
 typedef Kernel::Plane_3 Plane_3;
+typedef Kernel::Triangle_3 Triangle_3;
 typedef CGAL::Surface_mesh<Point_3> Mesh;
 
 class BVHNode
 {
+public:
+    /**
+     * Construct an intermediate node
+     */
+    BVHNode(BVHNode* child1, BVHNode* child2);
+    /**
+     * Construct a leaf node
+     */
+    BVHNode(const Triangle_3& _data);
+
+    /**
+     * Whether a halfplane intersects the node
+     */
+    bool intersects(const Halfplane& hp) const;
+
+    /**
+     * Whether a list of halfplanes intersects the node
+     */
+    bool intersects(const std::vector<Halfplane>& hps) const;
 private:
-    Plane_3 divider;
+    /**
+     * Helper to calculate and assign the radius and center as the
+     * radius and center of the circumsphere of the triangle
+     */
+    void setCenterAndRadius(const Triangle_3& tri);
+
+    /**
+     * Helper to calculate and assign the radius and center as the
+     * radius and center of the minimum bounding sphere of the two
+     * children
+     */
+    void setCenterAndRadius();
+
+    // REPRESENTATION
+    double radius;
+    Point_3 center;
     BVHNode* children[2];
-    Mesh::Face_index data;
+    Triangle_3 data;
 };
 
 class BVH {
-
-
+public:
+    /**
+     * Constructs the BVH of the faces in sm with spheres as the bounding volume
+     */
+    BVH(const Mesh& sm);
+    std::vector<std::vector<Point_3>> intersection(const Face& f) const;
+private:
+    BVHNode* root;
 };
 
 #endif

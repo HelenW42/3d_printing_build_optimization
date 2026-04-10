@@ -281,7 +281,7 @@ Mesh SupportsCalc::totalSupports(const Mesh &sm, int &numSupported)
                 return CGAL::IO::Color(0x99, 0x99, 0x99);
             };
             mso.ignore_all_edges(true);
-            CGAL::draw(sm, mso);
+            // CGAL::draw(sm, mso);
             numSupported++;
             supportsMesh.join(supports(f, sm));
         }
@@ -348,11 +348,6 @@ std::vector<Segment_3> SupportsCalc::getSegmentsOfFaceEdges(const Mesh &sm, cons
     }
 
     return faceSegments;
-}
-
-inline double SupportsCalc::getPlaneZ(const Plane_3 &p, double x, double y)
-{
-    return (p.a() * x + p.b() * y + p.d()) / (-p.c());
 }
 
 std::vector<Point_2> SupportsCalc::flatten(const std::vector<Point_3> &pts)

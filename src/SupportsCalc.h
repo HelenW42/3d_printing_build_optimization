@@ -79,15 +79,12 @@ private:
 
     static inline double sign(double x)
     {
-        if (x > 0)
-            return 1;
-        if (x < 0)
-            return -1;
+        if (x > 0) return 1;
+        if (x < 0) return -1;
         return 0;
     }
 
-
-    static inline double getPlaneZ(const Plane_3 &p, double x, double y);
+    static inline double getPlaneZ(const Plane_3 &p, double x, double y) { return (p.a() * x + p.b() * y + p.d()) / (-p.c()); }
 };
 
 #endif
