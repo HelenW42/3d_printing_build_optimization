@@ -10,6 +10,7 @@ typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point_3;
 typedef Kernel::Plane_3 Plane_3;
 typedef Kernel::Triangle_3 Triangle_3;
+typedef Kernel::Circle_3 Circle_3;
 typedef CGAL::Surface_mesh<Point_3> Mesh;
 
 class BVHNode
@@ -25,6 +26,11 @@ public:
     BVHNode(const Triangle_3& _data);
 
     /**
+     * destructor
+     */
+    ~BVHNode() { delete children[1]; delete children[0]; }
+
+    /**
      * Whether a halfplane intersects the node
      */
     bool intersects(const Halfplane& hp) const;
@@ -36,16 +42,25 @@ public:
 private:
     /**
      * Helper to calculate and assign the radius and center as the
-     * radius and center of the circumsphere of the triangle
-     */
-    void setCenterAndRadius(const Triangle_3& tri);
-
-    /**
-     * Helper to calculate and assign the radius and center as the
      * radius and center of the minimum bounding sphere of the two
-     * children
+     * children (if an intermediate node)
+     * or as the circumsphere of the triangle
      */
     void setCenterAndRadius();
+
+    /**
+     * Rotate points about the X, Y, and Z axes by angle roll, pitch and yaw respectively
+     * roll, pitch, and yaw must be given in radians
+     */
+    Point_3 rotateX(const Point_3& p, double roll);
+    Point_3 rotateY(const Point_3& p, double pitch);
+    Point_3 rotateZ(const Point_3& p, double yaw);
+
+    /**
+     * Rotate a point abou the X axis by roll, the Y axis by pitch, and the Z axis by yaw
+     * roll, pitch, and yaw must be given in radians
+     */
+    Point_3 rotate(const Point_3& p, double roll, double pitch, double yaw);
 
     // REPRESENTATION
     double radius;

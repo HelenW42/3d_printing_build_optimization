@@ -35,7 +35,6 @@ public:
         }
         return Segment_3();
     }
-private:
     Plane_3 plane;
     Oriented_side side;
 
