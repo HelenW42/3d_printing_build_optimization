@@ -25,11 +25,7 @@ public:
      */
     BVHNode(const Triangle_3& _data);
 
-    /**
-     * destructor
-     */
-    ~BVHNode() { delete children[1]; delete children[0]; }
-
+    ~BVHNode() { delete firstChild; delete secondChild; }
     /**
      * Whether a halfplane intersects the node
      */
@@ -39,6 +35,7 @@ public:
      * Whether a list of halfplanes intersects the node
      */
     bool intersects(const std::vector<Halfplane>& hps) const;
+    friend class BVH;
 private:
     /**
      * Helper to calculate and assign the radius and center as the
@@ -48,24 +45,11 @@ private:
      */
     void setCenterAndRadius();
 
-    /**
-     * Rotate points about the X, Y, and Z axes by angle roll, pitch and yaw respectively
-     * roll, pitch, and yaw must be given in radians
-     */
-    Point_3 rotateX(const Point_3& p, double roll);
-    Point_3 rotateY(const Point_3& p, double pitch);
-    Point_3 rotateZ(const Point_3& p, double yaw);
-
-    /**
-     * Rotate a point abou the X axis by roll, the Y axis by pitch, and the Z axis by yaw
-     * roll, pitch, and yaw must be given in radians
-     */
-    Point_3 rotate(const Point_3& p, double roll, double pitch, double yaw);
-
     // REPRESENTATION
     double radius;
     Point_3 center;
-    BVHNode* children[2];
+    BVHNode* firstChild;
+    BVHNode* secondChild;
     Triangle_3 data;
 };
 
@@ -75,8 +59,12 @@ public:
      * Constructs the BVH of the faces in sm with spheres as the bounding volume
      */
     BVH(const Mesh& sm);
+    ~BVH() { delete root; }
     std::vector<std::vector<Point_3>> intersection(const Face& f) const;
 private:
+    Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;
+    void destroy(BVHNode* root);
+    // REPRESENTATION
     BVHNode* root;
 };
 

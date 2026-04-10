@@ -168,6 +168,30 @@ CGAL_Qt6_moc_and_resources_autogen/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/CGAL_Qt6_moc_and_resources_autogen.dir/build.make CMakeFiles/CGAL_Qt6_moc_and_resources_autogen.dir/build
 .PHONY : CGAL_Qt6_moc_and_resources_autogen/fast
 
+BVH.o: BVH.cpp.o
+.PHONY : BVH.o
+
+# target to build an object file
+BVH.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/BVH.cpp.o
+.PHONY : BVH.cpp.o
+
+BVH.i: BVH.cpp.i
+.PHONY : BVH.i
+
+# target to preprocess a source file
+BVH.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/BVH.cpp.i
+.PHONY : BVH.cpp.i
+
+BVH.s: BVH.cpp.s
+.PHONY : BVH.s
+
+# target to generate assembly for a file
+BVH.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/BVH.cpp.s
+.PHONY : BVH.cpp.s
+
 CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.o: CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.o
 .PHONY : CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.o
 
@@ -372,6 +396,9 @@ help:
 	@echo "... CGAL_Qt6_moc_and_resources_autogen_timestamp_deps"
 	@echo "... CGAL_Qt6_moc_and_resources"
 	@echo "... support_minimization"
+	@echo "... BVH.o"
+	@echo "... BVH.i"
+	@echo "... BVH.s"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.o"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.i"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.s"

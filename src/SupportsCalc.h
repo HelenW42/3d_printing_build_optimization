@@ -69,9 +69,9 @@ public:
     // calculates the total supports required by the entire structure
     static Mesh totalSupports(const Mesh &sm, int &numSupported);
 
+    static std::vector<Point_3> getVertsOfFace(const Mesh &sm, const Face &f);
 private:
     static void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace);
-    static std::vector<Point_3> getVertsOfFace(const Mesh &sm, const Face &f);
     static std::vector<Halfplane> getHalfplanesOfFaceEdges(const Mesh &sm, const std::vector<Point_3> &faceVerts);
     static std::vector<Segment_3> getSegmentsOfFaceEdges(const Mesh &sm, const std::vector<Point_3> &faceVerts);
     static std::vector<Point_2> doIntersect(const Triangle_2 &t1, const Triangle_2 &t2);

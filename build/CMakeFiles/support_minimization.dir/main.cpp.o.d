@@ -2988,21 +2988,4 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Presentation.h \
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/draw_polygon_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/merge_border_vertices.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/combinatorial_repair.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/border.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/stitch_borders.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/connected_components.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/connected_components.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/Face_filtered_graph.h \
- /usr/include/boost/dynamic_bitset.hpp \
- /usr/include/boost/dynamic_bitset/dynamic_bitset.hpp \
- /usr/include/boost/dynamic_bitset/config.hpp \
- /usr/include/boost/dynamic_bitset_fwd.hpp \
- /usr/include/boost/dynamic_bitset/detail/dynamic_bitset.hpp \
- /usr/include/boost/dynamic_bitset/detail/lowest_bit.hpp \
- /usr/include/boost/functional/hash/hash.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/Dual.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/shape_predicates.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/geometric_repair.h \
- /home/helen-s-wilson/CGAL-6.1.1/Union_find/include/CGAL/Union_find.h
+ /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h

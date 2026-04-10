@@ -5,6 +5,7 @@ support_minimization: \
   CMakeFiles/support_minimization.dir/main.cpp.o \
   CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o \
   CMakeFiles/support_minimization.dir/Presentation.cpp.o \
+  CMakeFiles/support_minimization.dir/BVH.cpp.o \
   libCGAL_Qt6_moc_and_resources.a \
   /usr/lib64/libgmpxx.so \
   /lib64/libmpfr.so \
@@ -88,6 +89,8 @@ CMakeFiles/support_minimization.dir/main.cpp.o:
 CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o:
 
 CMakeFiles/support_minimization.dir/Presentation.cpp.o:
+
+CMakeFiles/support_minimization.dir/BVH.cpp.o:
 
 libCGAL_Qt6_moc_and_resources.a:
 
