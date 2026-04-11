@@ -4004,6 +4004,7 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o: /home/helen-s-wilson/Sch
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_vertex_base_with_info_2.h \
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/boost/graph/internal/graph_traits_2D_triangulation_helper.h \
   ui_ImageInterface.h \
+  /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/Presentation.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.h \
@@ -7218,6 +7219,7 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o: /home/helen-s-wilson/Sch
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_vertex_base_with_info_2.h \
   /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/boost/graph/internal/graph_traits_2D_triangulation_helper.h \
   ui_ImageInterface.h \
+  /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
   /home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.h \
   /usr/include/GL/gl.h \

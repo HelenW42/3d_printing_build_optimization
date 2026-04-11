@@ -164,89 +164,11 @@ void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face, bool rever
     }
 }
 
-std::vector<Point_3> SupportsCalc::upperFace(const Mesh &sm, const Face &upper, const Face &lower)
-{
-    Plane_3 upperPlane(sm.point(sm.source(sm.halfedge(upper))), CGAL::Polygon_mesh_processing::compute_face_normal(upper, sm));
-    std::vector<Point_3> upperVerts;
-    for (Point_3 p : lowerFace(sm, upper, lower))
-    {
-        upperVerts.emplace_back(p.x(), p.y(), getPlaneZ(upperPlane, p.x(), p.y()));
-    }
-    return upperVerts;
-}
-
-std::vector<Point_3> SupportsCalc::lowerFace(const Mesh &sm, const Face &upper, const Face &lower)
-{
-    std::vector<Point_3> lowerVerts = getVertsOfFace(sm, lower), upperVerts = getVertsOfFace(sm, upper);
-    std::vector<Point_3> lowerFace;
-
-    Plane_3 lowerPlane(sm.point(sm.source(sm.halfedge(lower))), CGAL::Polygon_mesh_processing::compute_face_normal(lower, sm));
-    std::vector<Point_2> flatLower = flatten(lowerVerts), flatUpper = flatten(upperVerts);
-
-    assert(flatLower.size() == flatUpper.size());
-    assert(flatLower.size() == 3);
-
-    for (Point_2 p : doIntersect(Triangle_2(flatLower[0], flatLower[1], flatLower[2]), Triangle_2(flatUpper[0], flatUpper[1], flatUpper[2])))
-    {
-        lowerFace.emplace_back(p.x(), p.y(), getPlaneZ(lowerPlane, p.x(), p.y()));
-    }
-
-    return lowerFace;
-}
-
 Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
 {
     Mesh support;
-
-    for (Face f2 : sm.faces())
-    {
-        if (f2 == f)
-            continue;
-        if (!doesOverhang(sm, f, f2))
-            continue;
-
-        Mesh tmpSupport;
-
-        std::vector<Vertex> lower, upper;
-        int i = 0;
-        // std::cerr << "Calculating upper face" << std::endl;
-        for (Point_3 p : upperFace(sm, f, f2))
-        {
-            i++;
-            upper.push_back(tmpSupport.add_vertex(p));
-        }
-        // std::cerr << std::endl;
-        // std::cerr << "Finished calculating upper face, upper face size: " << i << std::endl;
-
-        i = 0;
-        // std::cerr << "Calculating lower face" << std::endl;
-        for (Point_3 p : lowerFace(sm, f, f2))
-        {
-            i++;
-            lower.push_back(tmpSupport.add_vertex(p));
-        }
-        // std::cerr << std::endl;
-        // std::cerr << "Finished calculating lower face, lower face size: " << i << std::endl;
-
-        // std::reverse(upper.begin(), upper.end());
-        // std::reverse(lower.begin(), lower.end());
-        addFace(tmpSupport, upper, true);
-        addFace(tmpSupport, lower, false);
-
-        if (upper.size() == lower.size())
-        {
-            // std::cerr << "Generating prism" << std::endl;
-            formPrism(tmpSupport, upper, lower);
-            // std::cerr << "Finished generating prism" << std::endl;
-        }
-        Mesh_Scene_Options mso;
-        mso.ignore_all_edges(true);
-        // CGAL::draw(tmpSupport, mso);
-        support.join(tmpSupport);
-    }
-
-    if (!support.is_empty())
-        return support;
+    
+    
 
     std::vector<Vertex> supportedFace, bedFace;
     for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))

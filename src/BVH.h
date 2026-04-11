@@ -12,6 +12,7 @@ typedef Kernel::Plane_3 Plane_3;
 typedef Kernel::Triangle_3 Triangle_3;
 typedef Kernel::Circle_3 Circle_3;
 typedef CGAL::Surface_mesh<Point_3> Mesh;
+typedef Mesh::Face_index Face;
 
 class BVHNode
 {
@@ -60,12 +61,13 @@ public:
      */
     BVH(const Mesh& sm);
     ~BVH() { delete root; }
-    std::vector<std::vector<Point_3>> intersection(const Face& f) const;
+    int size() const {return _size;}
 private:
     Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;
     void destroy(BVHNode* root);
     // REPRESENTATION
     BVHNode* root;
+    u_int64_t _size;
 };
 
 #endif

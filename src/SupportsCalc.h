@@ -9,6 +9,7 @@
 #include <CGAL/draw_surface_mesh.h>
 
 #include "Halfplane.h"
+#include "BVH.h"
 
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Point_3 Point_3;
@@ -50,13 +51,7 @@ public:
 
     // adds a triangulated face to sm from the list of vertices
     static void addFace(Mesh &sm, const std::vector<Vertex> &face, bool reverse);
-
-    // calculates the upper face of a support pillar
-    static std::vector<Point_3> upperFace(const Mesh &sm, const Face &upper, const Face &lower);
-
-    // calculates the lower face of a support pillar
-    static std::vector<Point_3> lowerFace(const Mesh &sm, const Face &upper, const Face &lower);
-
+    
     // returns true if face1 hangs over face2
     static bool doesOverhang(const Mesh &sm, const Face &face1, const Face &face2);
 
