@@ -12,7 +12,7 @@
 #include "BVH.h"
 
 typedef CGAL::Simple_cartesian<double> Kernel;
-typedef Kernel::Point_3 Point_3;
+typedef CGAL::Point_3<Kernel> Point_3;
 typedef Kernel::Segment_2 Segment_2;
 typedef Kernel::Point_2 Point_2;
 typedef Kernel::Triangle_2 Triangle_2;
@@ -23,6 +23,7 @@ typedef Mesh::Vertex_index Vertex;
 typedef CGAL::Aff_transformation_3<Kernel> Transform;
 
 #define tol 0.0000001
+class BVH;
 
 /**
  * Utility class for calculating supports
@@ -59,16 +60,16 @@ public:
     static bool needsSupport(const Face &f, const Mesh &sm);
 
     // calculates the supports required for a particular face
-    static Mesh supports(const Face &f, const Mesh &sm);
+    static Mesh supports(const Face &f, const Mesh &sm, const BVH& meshBVH);
 
     // calculates the total supports required by the entire structure
-    static Mesh totalSupports(const Mesh &sm, int &numSupported);
+    static Mesh totalSupports(const Mesh &sm, const BVH& meshBVH, int &numSupported);
 
     static std::vector<Point_3> getVertsOfFace(const Mesh &sm, const Face &f);
 private:
     static void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace);
-    static std::vector<Halfplane> getHalfplanesOfFaceEdges(const Mesh &sm, const std::vector<Point_3> &faceVerts);
-    static std::vector<Segment_3> getSegmentsOfFaceEdges(const Mesh &sm, const std::vector<Point_3> &faceVerts);
+    static std::vector<Halfplane> getFaceHalfplanes(const Mesh& sm, const std::vector<Point_3>& faceVerts);
+    static Halfplane getHalfplaneSupportingFace(const Mesh& sm, const Face& f, const std::vector<Point_3>& faceVerts);
     static std::vector<Point_2> doIntersect(const Triangle_2 &t1, const Triangle_2 &t2);
     static std::vector<Point_2> flatten(const std::vector<Point_3> &pts);
 

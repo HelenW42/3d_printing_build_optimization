@@ -4,6 +4,8 @@
 #include <fstream>
 #include <string>
 
+void drawbbox(CGAL::Graphics_scene& scene, const CGAL::Bbox_3& bbox);
+
 int main(int argc, char* argv[]){
     if (argc < 2 || argc > 5)
     {
@@ -43,8 +45,8 @@ int main(int argc, char* argv[]){
     BVH b(sm);
     
     // CGAL::Graphics_scene gs;
-    // int numSupported = 0;
-    // Mesh supports = SupportsCalc::totalSupports(sm, numSupported);
+    int numSupported = 0;
+    // Mesh supports = SupportsCalc::totalSupports(sm, b, numSupported);
     // double supportVolume = SupportsCalc::volume(supports);
     // double meshVolume = SupportsCalc::volume(sm);
     // std::cout << "Supports volume: " << supportVolume << std::endl;

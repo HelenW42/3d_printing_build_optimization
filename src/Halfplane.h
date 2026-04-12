@@ -6,7 +6,8 @@
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Segment_3 Segment_3;
 typedef Kernel::Plane_3 Plane_3;
-typedef Kernel::Point_3 Point_3;
+typedef CGAL::Point_3<Kernel> Point_3;
+typedef Kernel::Triangle_3 Triangle_3;
 typedef CGAL::Oriented_side Oriented_side;
 
 class Halfplane {
