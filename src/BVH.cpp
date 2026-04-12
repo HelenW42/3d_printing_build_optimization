@@ -69,10 +69,12 @@ BVHNode::BVHNode(const Triangle_3 &_data)
  */
 bool BVHNode::intersects(const Halfplane &hp) const
 {
-    // if (firstChild == nullptr && secondChild == nullptr)
-    // {
-    //     return hp.contains(data[0]) || hp.contains(data[1]) || hp.contains(data[2]);
-    // }
+    if (firstChild == nullptr && secondChild == nullptr)
+    {
+        return hp.contains(data[0]) || hp.contains(data[1]) || hp.contains(data[2]);
+    }
+
+    return hp.contains(bbox);
 }
 
 bool BVHNode::intersects(const std::vector<Halfplane> &hps) const
