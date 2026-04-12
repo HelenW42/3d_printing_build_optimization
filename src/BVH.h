@@ -3,12 +3,15 @@
 
 #include <CGAL/Simple_cartesian.h>
 #include <CGAL/Surface_mesh.h>
+#include <optional>
 
 #include "SupportsCalc.h"
 
 typedef CGAL::Simple_cartesian<double> Kernel;
-typedef Kernel::Point_3 Point_3;
+typedef CGAL::Point_2<Kernel> Point_2;
+typedef CGAL::Point_3<Kernel> Point_3;
 typedef Kernel::Plane_3 Plane_3;
+typedef Kernel::Triangle_2 Triangle_2;
 typedef Kernel::Triangle_3 Triangle_3;
 typedef Kernel::Circle_3 Circle_3;
 typedef CGAL::Surface_mesh<Point_3> Mesh;
@@ -44,11 +47,10 @@ private:
      * children (if an intermediate node)
      * or as the circumsphere of the triangle
      */
-    void setCenterAndRadius();
+    void setBB();
 
     // REPRESENTATION
-    double radius;
-    Point_3 center;
+    CGAL::Bbox_3 bbox;
     BVHNode* firstChild;
     BVHNode* secondChild;
     Triangle_3 data;
@@ -65,9 +67,9 @@ public:
     /**
      * finds the highest triangle intersecting the halfplanes
      */
-    Triangle_3 intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
+    std::optional<Triangle_3> intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
 private:
-    Triangle_3 doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
+    std::optional<Triangle_3> doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
     Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;
     Point_2 pointInIntersection(const Triangle_2& t1, const Triangle_2& t2) const;
     Point_3 midpoint(const Point_3& p1, const Point_3& p2) const;
@@ -76,6 +78,9 @@ private:
     // REPRESENTATION
     BVHNode* root;
     u_int64_t _size;
+
+    // REMOVE THIS WHEN DONE DEBUGGING !!!!!!!
+    Mesh mesh;
 };
 
 #endif

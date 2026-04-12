@@ -1,7 +1,47 @@
 #include "BVH.h"
 #include <CGAL/Subdivision_method_3/subdivision_methods_3.h>
 #include <CGAL/boost/graph/generators.h>
+
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
+
+void drawbbox(CGAL::Graphics_scene& scene, const CGAL::Bbox_3& bbox)
+{
+    // Extract bounds
+    double xmin = bbox.xmin();
+    double ymin = bbox.ymin();
+    double zmin = bbox.zmin();
+    double xmax = bbox.xmax();
+    double ymax = bbox.ymax();
+    double zmax = bbox.zmax();
+
+    // 8 corners of the box
+    Point_3 p000(xmin, ymin, zmin);
+    Point_3 p001(xmin, ymin, zmax);
+    Point_3 p010(xmin, ymax, zmin);
+    Point_3 p011(xmin, ymax, zmax);
+    Point_3 p100(xmax, ymin, zmin);
+    Point_3 p101(xmax, ymin, zmax);
+    Point_3 p110(xmax, ymax, zmin);
+    Point_3 p111(xmax, ymax, zmax);
+
+    // Add 12 edges of the box
+    scene.add_segment(p000, p001);
+    scene.add_segment(p000, p010);
+    scene.add_segment(p000, p100);
+
+    scene.add_segment(p111, p110);
+    scene.add_segment(p111, p101);
+    scene.add_segment(p111, p011);
+
+    scene.add_segment(p001, p011);
+    scene.add_segment(p001, p101);
+
+    scene.add_segment(p010, p011);
+    scene.add_segment(p010, p110);
+
+    scene.add_segment(p100, p101);
+    scene.add_segment(p100, p110);
+}
 
 /**
  * Construct an intermediate node
@@ -11,7 +51,7 @@ BVHNode::BVHNode(BVHNode *child1, BVHNode *child2)
     firstChild = child1;
     secondChild = child2;
     data = Triangle_3();
-    setCenterAndRadius();
+    setBB();
 }
 
 /**
@@ -21,7 +61,7 @@ BVHNode::BVHNode(const Triangle_3 &_data)
 {
     firstChild = secondChild = nullptr;
     data = _data;
-    setCenterAndRadius();
+    setBB();
 }
 
 /**
@@ -29,12 +69,10 @@ BVHNode::BVHNode(const Triangle_3 &_data)
  */
 bool BVHNode::intersects(const Halfplane &hp) const
 {
-    if (firstChild == nullptr && secondChild == nullptr) 
-    {
-        return hp.contains(data[0]) || hp.contains(data[1]) || hp.contains(data[2]);
-    }
-    return hp.contains(center + hp.plane.orthogonal_vector() * radius);
-    
+    // if (firstChild == nullptr && secondChild == nullptr)
+    // {
+    //     return hp.contains(data[0]) || hp.contains(data[1]) || hp.contains(data[2]);
+    // }
 }
 
 bool BVHNode::intersects(const std::vector<Halfplane> &hps) const
@@ -47,48 +85,30 @@ bool BVHNode::intersects(const std::vector<Halfplane> &hps) const
     return true;
 }
 
-void BVHNode::setCenterAndRadius()
+void BVHNode::setBB()
 {
     if (!firstChild)
     {
-        Circle_3 circum(data[0], data[1], data[2]);
-
-        radius = sqrt(circum.squared_radius());
-        center = circum.center();
+        bbox = data.bbox();
         return;
     }
 
     assert(firstChild != nullptr);
     assert(secondChild != nullptr);
 
-    if (CGAL::squared_distance(secondChild->center, firstChild->center) < tol)
-    {
-        center = firstChild->center;
-        radius = std::max(firstChild->radius, secondChild->radius);
-        return;
-    }
+    double minx = std::min(firstChild->bbox.xmin(), secondChild->bbox.xmin());
+    double miny = std::min(firstChild->bbox.ymin(), secondChild->bbox.ymin());
+    double minz = std::min(firstChild->bbox.zmin(), secondChild->bbox.zmin());
+    double maxx = std::max(firstChild->bbox.xmax(), secondChild->bbox.xmax());
+    double maxy = std::max(firstChild->bbox.ymax(), secondChild->bbox.ymax());
+    double maxz = std::max(firstChild->bbox.zmax(), secondChild->bbox.zmax());
 
-    Vector_3 centerChordNorm = secondChild->center - firstChild->center;
-    std::cout << centerChordNorm << std::endl;
-    centerChordNorm /= sqrt(CGAL::squared_length(centerChordNorm));
-
-    Point_3 diameterPoint1 = firstChild->center - firstChild->radius * centerChordNorm;
-    Point_3 diameterPoint2 = secondChild->center + secondChild->radius * centerChordNorm;
-
-    double x = diameterPoint1.x() + diameterPoint2.x();
-    double y = diameterPoint1.y() + diameterPoint2.y();
-    double z = diameterPoint1.z() + diameterPoint2.z();
-
-    x /= 2.0;
-    y /= 2.0;
-    z /= 2.0;
-
-    center = Point_3(x, y, z);
-    radius = sqrt(CGAL::squared_distance(diameterPoint1, diameterPoint2)) / 2;
+    bbox = CGAL::Bbox_3(minx, miny, minz, maxx, maxy, maxz);
 }
 
 BVH::BVH(const Mesh &sm)
 {
+    mesh = sm;
     std::vector<BVHNode *> nodes;
     std::list<Face> facesToAdd;
 
@@ -127,31 +147,12 @@ BVH::BVH(const Mesh &sm)
 
     CGAL::Graphics_scene gs;
     Mesh_Scene_Options mso;
-    mso.ignore_all_edges(true);
-    mso.ignore_all_faces(true);
-    mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
-    { return true; };
-
-    mso.colored_edge = [](const Mesh &, typename Mesh::Edge_index) -> bool
-    { return true; };
-    int i = 0;
-    CGAL::IO::Color colors[7] = {CGAL::IO::red(), CGAL::IO::orange(), CGAL::IO::yellow(), CGAL::IO::green(), CGAL::IO::blue(), CGAL::IO::violet()};
     while (nodes.size() > 1)
     {
-        // for (BVHNode *node : nodes)
-        // {
-        //     mso.edge_color = [i, colors](const Mesh &sm, typename Mesh::Edge_index fi) -> CGAL::IO::Color
-        //     {
-        //         return colors[i];
-        //     };
-        //     Mesh mesh;
-        //     CGAL::make_icosahedron<Mesh, Point_3>(mesh, node->center, node->radius);
-        //     CGAL::Subdivision_method_3::Loop_subdivision(
-        //         mesh, CGAL::parameters::number_of_iterations(0));
-        //     CGAL::add_to_graphics_scene(mesh, gs, mso);
-        //     i++;
-        //     i %= 8;
-        // }
+        for (BVHNode *node : nodes)
+        {
+            drawbbox(gs, node->bbox);
+        }
         std::vector<BVHNode *> tmp;
         for (int i = 0; i < nodes.size() - 1; i += 2)
         {
@@ -161,56 +162,61 @@ BVH::BVH(const Mesh &sm)
         _size += nodes.size();
     }
 
-    // for (BVHNode *node : nodes)
-    // {
-    //     Mesh mesh;
-    //     CGAL::make_icosahedron<Mesh, Point_3>(mesh, node->center, node->radius);
-    //     CGAL::Subdivision_method_3::Loop_subdivision(
-    //         mesh, CGAL::parameters::number_of_iterations(0));
-    //     CGAL::add_to_graphics_scene(mesh, gs, mso);
-    // }
     root = nodes[0];
+    drawbbox(gs, root->bbox);
 
     std::cerr << sm.number_of_faces() << std::endl;
     std::cerr << _size << std::endl;
-    std::cerr << "Radius: " << root->radius << std::endl;
-    std::cerr << "Center: " << root->center << std::endl;
+    std::cerr << "Min: (" << root->bbox.xmin() << ", " << root->bbox.ymin() << ", " << root->bbox.zmin() << ")" << std::endl;
+    std::cerr << "Max: (" << root->bbox.xmax() << ", " << root->bbox.ymax() << ", " << root->bbox.zmax() << ")" << std::endl;
 
-    // // mso.ignore_all_edges(true);
-    // mso.ignore_all_faces(false);
-    // mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
-    // {
-    //     return CGAL::IO::Color(0x99, 0x99, 0x99);
-    // };
-    // CGAL::add_to_graphics_scene(sm, gs, mso);
-    // CGAL::draw_graphics_scene(gs);
+    mso.ignore_all_edges(true);
+    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
+    {
+        return CGAL::IO::Color(0x99, 0x99, 0x99);
+    };
+    CGAL::add_to_graphics_scene(sm, gs, mso);
+    CGAL::draw_graphics_scene(gs);
 }
 
-Triangle_3 BVH::intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const
+std::optional<Triangle_3> BVH::intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const
 {
     return doIntersect(root, hps, faceHP);
 }
 
-Triangle_3 BVH::doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const
+
+
+std::optional<Triangle_3> BVH::doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const
 {
-    if (curr->data != Triangle_3())
+    CGAL::Graphics_scene gs;
+    Mesh_Scene_Options mso;
+    mso.ignore_all_edges(true);
+    Mesh newMesh;
+
+    CGAL::add_to_graphics_scene(mesh,gs, mso);
+    mso.ignore_all_faces(true);
+
+    CGAL::add_to_graphics_scene(newMesh,gs, mso);
+    CGAL::draw_graphics_scene(gs);
+
+    if (!curr->firstChild && !curr->secondChild)
     {
         return curr->data;
     }
     
-    Triangle_3 firstIntersection = Triangle_3();
-    Triangle_3 secondIntersection = Triangle_3();
+    std::optional<Triangle_3> firstIntersection;
+    std::optional<Triangle_3> secondIntersection;
 
     if (curr->firstChild && curr->firstChild->intersects(hps)) firstIntersection = doIntersect(curr->firstChild, hps, faceHP);
     if (curr->secondChild && curr->secondChild->intersects(hps)) secondIntersection = doIntersect(curr->secondChild, hps, faceHP);
 
-    if (firstIntersection == Triangle_3()) return secondIntersection;
-    if (secondIntersection == Triangle_3()) return firstIntersection;
+    if (!firstIntersection) return secondIntersection;
+    if (!secondIntersection) return firstIntersection;
 
-    if (firstIntersection.supporting_plane().orthogonal_vector().z() > 0 && secondIntersection.supporting_plane().orthogonal_vector().z() > 0) 
-        return closer(firstIntersection, secondIntersection, faceHP);
+    // if (firstIntersection->supporting_plane().orthogonal_vector().z() > 0 && secondIntersection->supporting_plane().orthogonal_vector().z() > 0) 
+    assert(firstIntersection.has_value() && secondIntersection.has_value());
     
-    return Triangle_3();
+    return closer(*firstIntersection, *secondIntersection, faceHP);
 }
 
 
