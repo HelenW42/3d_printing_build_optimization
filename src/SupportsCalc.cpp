@@ -164,11 +164,36 @@ void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face, bool rever
     }
 }
 
-Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
+Mesh SupportsCalc::supports(const Face &f, const Mesh &sm, const BVH& meshBVH)
 {
     Mesh support;
-    
-    
+
+    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
+    std::vector<Halfplane> query = getFaceHalfplanes(sm, faceVerts);
+    Halfplane faceHP = getHalfplaneSupportingFace(sm, f, faceVerts);
+    query.push_back(faceHP);
+
+    std::optional<Triangle_3> intersection = meshBVH.intersectBVH(query, faceHP);
+    Triangle_3 top;
+    if (intersection) top = *intersection;
+    std::cout << "Intersects something: " << intersection.has_value() << std::endl;
+    if (!intersection) return support;
+
+    CGAL::Graphics_scene gs;
+    Mesh_Scene_Options mso;
+    mso.ignore_all_edges(true);
+    mso.colored_face = [f](const Mesh &, typename Mesh::Face_index fi) -> bool { return fi == f; };
+    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0x99, 0x99, 0x99); };
+
+    CGAL::add_to_graphics_scene(sm, gs, mso);
+
+    Mesh::Face_index supportF = support.add_face(support.add_vertex(top[0]), support.add_vertex(top[1]), support.add_vertex(top[2]));
+    mso.colored_face = [supportF](const Mesh &, typename Mesh::Face_index fi) -> bool { return fi == supportF; };
+    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0x33, 0x33, 0x33); };
+
+    CGAL::add_to_graphics_scene(support, gs, mso);
+
+    CGAL::draw_graphics_scene(gs);
 
     std::vector<Vertex> supportedFace, bedFace;
     for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
@@ -186,7 +211,7 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm)
     return support;
 }
 
-Mesh SupportsCalc::totalSupports(const Mesh &sm, int &numSupported)
+Mesh SupportsCalc::totalSupports(const Mesh &sm, const BVH& meshBVH, int &numSupported)
 {
     Mesh supportsMesh;
     for (Face f : sm.faces())
@@ -205,7 +230,7 @@ Mesh SupportsCalc::totalSupports(const Mesh &sm, int &numSupported)
             mso.ignore_all_edges(true);
             // CGAL::draw(sm, mso);
             numSupported++;
-            supportsMesh.join(supports(f, sm));
+            supportsMesh.join(supports(f, sm, meshBVH));
         }
     }
 
@@ -260,16 +285,24 @@ std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f)
     return verts;
 }
 
-std::vector<Segment_3> SupportsCalc::getSegmentsOfFaceEdges(const Mesh &sm, const std::vector<Point_3> &faceVerts)
+std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh& sm, const std::vector<Point_3>& faceVerts)
 {
-    std::vector<Segment_3> faceSegments;
+    std::vector<Halfplane> faceHalfplanes;
 
     for (int i = 0; i < faceVerts.size(); i++)
     {
-        faceSegments.emplace_back(faceVerts[i], faceVerts[(i + 1) % faceVerts.size()]);
+        Plane_3 plane(faceVerts[i], faceVerts[(i + 1) % faceVerts.size()],
+                      Point_3(faceVerts[i].x(), faceVerts[i].y(), 0));
+        faceHalfplanes.emplace_back(plane, faceVerts[(i + 2) % faceVerts.size()]);
     }
 
-    return faceSegments;
+    return faceHalfplanes;
+}
+
+Halfplane SupportsCalc::getHalfplaneSupportingFace(const Mesh& sm, const Face& f, const std::vector<Point_3>& faceVerts)
+{
+    Plane_3 plane(faceVerts[0], faceVerts[1], faceVerts[2]);
+    return Halfplane(plane, faceVerts[0] + CGAL::Polygon_mesh_processing::compute_face_normal(f, sm));
 }
 
 std::vector<Point_2> SupportsCalc::flatten(const std::vector<Point_3> &pts)
