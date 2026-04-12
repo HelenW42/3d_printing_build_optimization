@@ -62,8 +62,16 @@ public:
     BVH(const Mesh& sm);
     ~BVH() { delete root; }
     int size() const {return _size;}
+    /**
+     * finds the highest triangle intersecting the halfplanes
+     */
+    Triangle_3 intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
 private:
+    Triangle_3 doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
     Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;
+    Point_2 pointInIntersection(const Triangle_2& t1, const Triangle_2& t2) const;
+    Point_3 midpoint(const Point_3& p1, const Point_3& p2) const;
+    Triangle_3 closer(const Triangle_3& t1, const Triangle_3 t2, const Halfplane& face) const;
     void destroy(BVHNode* root);
     // REPRESENTATION
     BVHNode* root;

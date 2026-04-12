@@ -16,6 +16,7 @@ public:
 
     inline bool contains(const Point_3& p) const {return plane.oriented_side(p) == side || plane.oriented_side(p) == CGAL::ON_ORIENTED_BOUNDARY; }
     inline bool contains(const Segment_3& seg) const { return contains(seg.source()) && contains(seg.end()); }
+    inline bool contains(const Triangle_3& tri) const { return contains(tri[0]) && contains(tri[1]) && contains(tri[2]); }
 
     inline Segment_3 intersection(const Segment_3& s) const
     {
@@ -35,6 +36,9 @@ public:
         }
         return Segment_3();
     }
+
+    inline double getZ(double x, double y) const { return (plane.a()*x + plane.b()*y + plane.d())/(-plane.c()); }
+
     Plane_3 plane;
     Oriented_side side;
 
