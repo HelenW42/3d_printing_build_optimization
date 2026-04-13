@@ -70,17 +70,21 @@ public:
     std::optional<Triangle_3> intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
 private:
     std::optional<Triangle_3> doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
+    Triangle_2 flattenTri(const Triangle_3& tri) const;
     Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;
-    Point_2 pointInIntersection(const Triangle_2& t1, const Triangle_2& t2) const;
+    Point_2 pointInOverlap(const Triangle_3 &t1, const Triangle_3 &t2) const;
+    bool overlap(const Triangle_3& t1, const Triangle_3 &t2) const;
     Point_3 midpoint(const Point_3& p1, const Point_3& p2) const;
     Triangle_3 closer(const Triangle_3& t1, const Triangle_3 t2, const Halfplane& face) const;
-    void destroy(BVHNode* root);
+    BVHNode* constructTree(const std::vector<Triangle_3>& tris);
     // REPRESENTATION
     BVHNode* root;
-    u_int64_t _size;
-
+    size_t _size;
+    
     // REMOVE THIS WHEN DONE DEBUGGING !!!!!!!
+    int i = 0;
     Mesh mesh;
+    CGAL::Graphics_scene gs;
 };
 
 #endif

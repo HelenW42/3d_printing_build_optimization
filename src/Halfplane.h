@@ -18,6 +18,10 @@ public:
     inline bool contains(const Point_3& p) const {return plane.oriented_side(p) == side || plane.oriented_side(p) == CGAL::ON_ORIENTED_BOUNDARY; }
     inline bool contains(const Segment_3& seg) const { return contains(seg.source()) && contains(seg.end()); }
     inline bool contains(const Triangle_3& tri) const { return contains(tri[0]) && contains(tri[1]) && contains(tri[2]); }
+    inline bool contains(const CGAL::Bbox_3& bbox) const 
+    { 
+        return CGAL::do_intersect(plane, bbox) || contains(Point_3(bbox.min(0), bbox.min(1), bbox.min(2))) && contains(Point_3(bbox.max(0), bbox.max(1), bbox.max(2))); 
+    }
 
     inline Segment_3 intersection(const Segment_3& s) const
     {
