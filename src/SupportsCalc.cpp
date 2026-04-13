@@ -174,26 +174,32 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm, const BVH& meshBVH)
     query.push_back(faceHP);
 
     std::optional<Triangle_3> intersection = meshBVH.intersectBVH(query, faceHP);
+    if (!intersection) return support;
     Triangle_3 top;
     if (intersection) top = *intersection;
     std::cout << "Intersects something: " << intersection.has_value() << std::endl;
-    if (!intersection) return support;
-
+    std::cout << top << std::endl;
+    
     CGAL::Graphics_scene gs;
     Mesh_Scene_Options mso;
     mso.ignore_all_edges(true);
     mso.colored_face = [f](const Mesh &, typename Mesh::Face_index fi) -> bool { return fi == f; };
-    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0x99, 0x99, 0x99); };
+    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0xFF, 0, 0); };
 
     CGAL::add_to_graphics_scene(sm, gs, mso);
 
     Mesh::Face_index supportF = support.add_face(support.add_vertex(top[0]), support.add_vertex(top[1]), support.add_vertex(top[2]));
-    mso.colored_face = [supportF](const Mesh &, typename Mesh::Face_index fi) -> bool { return fi == supportF; };
-    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0x33, 0x33, 0x33); };
+    mso.ignore_all_edges(false);
+
+    mso.colored_face = [supportF](const Mesh &, typename Mesh::Face_index fi) -> bool { return true; };
+    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0, 0xFF, 0); };
 
     CGAL::add_to_graphics_scene(support, gs, mso);
 
     CGAL::draw_graphics_scene(gs);
+
+
+    // Calculate supports for faces overhanging the bed
 
     std::vector<Vertex> supportedFace, bedFace;
     for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
