@@ -159,7 +159,6 @@ BVH::BVH(const Mesh &sm)
     }
 
     root = constructTree(tris);
-    assert(root);
     // drawbbox(gs, root->bbox);
 
     std::cerr << sm.number_of_faces() << std::endl;
@@ -172,7 +171,10 @@ BVH::BVH(const Mesh &sm)
 BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
 {
     if (tris.size() == 1)
+    {
+        _size++;
         return new BVHNode(tris.back());
+    }
     if (tris.size() == 0)
         return nullptr;
 
@@ -222,10 +224,6 @@ BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
         else
             onBoundary.push_back(tris[i]);
     }
-    std::cout << "Num Tris: " << tris.size() << std::endl;
-    std::cout << "Num On Pos: " << posTris.size() << std::endl;
-    std::cout << "Num On Neg: " << negTris.size() << std::endl;
-    std::cout << "Num On Boundary: " << onBoundary.size() << std::endl;
 
     bool posStart = posTris.size() < negTris.size();
 
@@ -234,6 +232,7 @@ BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
         if ((i+posStart) % 2) posTris.push_back(onBoundary[i]);
         else negTris.push_back(onBoundary[i]);
     }
+    _size++;
     // CGAL::draw_graphics_scene(gs);
     return new BVHNode(constructTree(posTris), constructTree(negTris));
 }
