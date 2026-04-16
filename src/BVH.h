@@ -3,13 +3,16 @@
 
 #include <CGAL/Simple_cartesian.h>
 #include <CGAL/Surface_mesh.h>
+#include <CGAL/Polygon_2.h>
 #include <optional>
 
 #include "SupportsCalc.h"
+#include "HalfplaneIntersection.h"
 
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef CGAL::Point_2<Kernel> Point_2;
 typedef CGAL::Point_3<Kernel> Point_3;
+typedef CGAL::Polygon_2<Kernel> Polygon_2;
 typedef Kernel::Plane_3 Plane_3;
 typedef Kernel::Triangle_2 Triangle_2;
 typedef Kernel::Triangle_3 Triangle_3;
@@ -54,6 +57,8 @@ private:
     BVHNode* firstChild;
     BVHNode* secondChild;
     Triangle_3 data;
+private:
+    std::vector<Halfplane> getTriangleHalfplanes(const Triangle_3& tri) const;
 };
 
 class BVH {
@@ -68,7 +73,7 @@ public:
      * finds the highest triangle intersecting the halfplanes
      */
     std::optional<Triangle_3> intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
-private:
+    private:
     std::optional<Triangle_3> doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
     Triangle_2 flattenTri(const Triangle_3& tri) const;
     Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;

@@ -1,6 +1,6 @@
-#include "BVH.h"
 #include <CGAL/Subdivision_method_3/subdivision_methods_3.h>
 #include <CGAL/boost/graph/generators.h>
+#include "BVH.h"
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
@@ -79,12 +79,19 @@ bool BVHNode::intersects(const Halfplane &hp) const
 
 bool BVHNode::intersects(const std::vector<Halfplane> &hps) const
 {
-    for (Halfplane hp : hps)
+    if (firstChild || secondChild)
     {
-        if (!intersects(hp))
-            return false;
+        for (Halfplane hp : hps)
+        {
+            if (!intersects(hp))
+                return false;
+        }
+        return true;
     }
-    return true;
+    HalfplaneIntersection intersectTest(hps);
+    HalfplaneIntersection nodeIntersection(getTriangleHalfplanes(data));
+
+    return nodeIntersection.intersects(intersectTest);
 }
 
 void BVHNode::setBB()
@@ -252,9 +259,9 @@ std::optional<Triangle_3> BVH::doIntersect(BVHNode *curr, const std::vector<Half
     std::optional<Triangle_3> firstIntersection;
     std::optional<Triangle_3> secondIntersection;
 
-    if (curr->firstChild && curr->firstChild->intersects(hps))
+    if (curr->firstChild && curr->firstChild->intersects(hps) && curr->firstChild->intersects(faceHP))
         firstIntersection = doIntersect(curr->firstChild, hps, faceHP);
-    if (curr->secondChild && curr->secondChild->intersects(hps))
+    if (curr->secondChild && curr->secondChild->intersects(hps) && curr->secondChild->intersects(faceHP))
         secondIntersection = doIntersect(curr->secondChild, hps, faceHP);
 
     if (!firstIntersection)
@@ -355,4 +362,18 @@ Triangle_3 BVH::closer(const Triangle_3 &t1, const Triangle_3 t2, const Halfplan
         return t2;
     }
     return t1;
+}
+
+std::vector<Halfplane> BVHNode::getTriangleHalfplanes(const Triangle_3& tri) const
+{
+    std::vector<Halfplane> hps;
+
+    for (int i = 0; i < 3; i++)
+    {
+        Plane_3 plane(tri.vertex(i), tri.vertex(i+1),
+                      Point_3(tri.vertex(i).x(), tri.vertex(i).y(), 0));
+        hps.emplace_back(plane, tri.vertex(i + 2));
+    }
+
+    return hps;
 }
