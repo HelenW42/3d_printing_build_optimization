@@ -171,7 +171,6 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm, const BVH& meshBVH)
     std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
     std::vector<Halfplane> query = getFaceHalfplanes(sm, faceVerts);
     Halfplane faceHP = getHalfplaneSupportingFace(sm, f, faceVerts);
-    query.push_back(faceHP);
 
     std::optional<Triangle_3> intersection = meshBVH.intersectBVH(query, faceHP);
     if (!intersection) return support;

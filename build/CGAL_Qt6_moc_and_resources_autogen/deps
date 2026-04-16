@@ -1154,6 +1154,7 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/include/qt6/QtGui/qtguiexports.h \
 	/usr/include/qt6/QtGui/qtguiglobal.h \
 	/usr/include/qt6/QtGui/qtransform.h \
+	/usr/include/qt6/QtGui/qvalidator.h \
 	/usr/include/qt6/QtGui/qvector2d.h \
 	/usr/include/qt6/QtGui/qvector3d.h \
 	/usr/include/qt6/QtGui/qvector4d.h \
@@ -1180,13 +1181,18 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/include/qt6/QtOpenGLWidgets/qtopenglwidgetsexports.h \
 	/usr/include/qt6/QtOpenGLWidgets/qtopenglwidgetsglobal.h \
 	/usr/include/qt6/QtWidgets/QApplication \
+	/usr/include/qt6/QtWidgets/QCheckBox \
 	/usr/include/qt6/QtWidgets/QColorDialog \
+	/usr/include/qt6/QtWidgets/QComboBox \
 	/usr/include/qt6/QtWidgets/QDialog \
+	/usr/include/qt6/QtWidgets/QDoubleSpinBox \
 	/usr/include/qt6/QtWidgets/QFileDialog \
 	/usr/include/qt6/QtWidgets/QGraphicsItem \
 	/usr/include/qt6/QtWidgets/QGraphicsRectItem \
 	/usr/include/qt6/QtWidgets/QGraphicsScene \
 	/usr/include/qt6/QtWidgets/QGraphicsView \
+	/usr/include/qt6/QtWidgets/QGridLayout \
+	/usr/include/qt6/QtWidgets/QHBoxLayout \
 	/usr/include/qt6/QtWidgets/QLabel \
 	/usr/include/qt6/QtWidgets/QMainWindow \
 	/usr/include/qt6/QtWidgets/QMenu \
@@ -1194,15 +1200,23 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/include/qt6/QtWidgets/QMessageBox \
 	/usr/include/qt6/QtWidgets/QPushButton \
 	/usr/include/qt6/QtWidgets/QScrollBar \
+	/usr/include/qt6/QtWidgets/QSpacerItem \
+	/usr/include/qt6/QtWidgets/QSpinBox \
 	/usr/include/qt6/QtWidgets/QStatusBar \
 	/usr/include/qt6/QtWidgets/QTabWidget \
 	/usr/include/qt6/QtWidgets/QTextEdit \
+	/usr/include/qt6/QtWidgets/QVBoxLayout \
 	/usr/include/qt6/QtWidgets/QWidget \
 	/usr/include/qt6/QtWidgets/qabstractbutton.h \
+	/usr/include/qt6/QtWidgets/qabstractitemdelegate.h \
 	/usr/include/qt6/QtWidgets/qabstractscrollarea.h \
 	/usr/include/qt6/QtWidgets/qabstractslider.h \
+	/usr/include/qt6/QtWidgets/qabstractspinbox.h \
 	/usr/include/qt6/QtWidgets/qapplication.h \
+	/usr/include/qt6/QtWidgets/qboxlayout.h \
+	/usr/include/qt6/QtWidgets/qcheckbox.h \
 	/usr/include/qt6/QtWidgets/qcolordialog.h \
+	/usr/include/qt6/QtWidgets/qcombobox.h \
 	/usr/include/qt6/QtWidgets/qdialog.h \
 	/usr/include/qt6/QtWidgets/qdialogbuttonbox.h \
 	/usr/include/qt6/QtWidgets/qfiledialog.h \
@@ -1210,16 +1224,25 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/include/qt6/QtWidgets/qgraphicsitem.h \
 	/usr/include/qt6/QtWidgets/qgraphicsscene.h \
 	/usr/include/qt6/QtWidgets/qgraphicsview.h \
+	/usr/include/qt6/QtWidgets/qgridlayout.h \
 	/usr/include/qt6/QtWidgets/qlabel.h \
+	/usr/include/qt6/QtWidgets/qlayout.h \
+	/usr/include/qt6/QtWidgets/qlayoutitem.h \
 	/usr/include/qt6/QtWidgets/qmainwindow.h \
 	/usr/include/qt6/QtWidgets/qmenu.h \
 	/usr/include/qt6/QtWidgets/qmenubar.h \
 	/usr/include/qt6/QtWidgets/qmessagebox.h \
 	/usr/include/qt6/QtWidgets/qpushbutton.h \
+	/usr/include/qt6/QtWidgets/qrubberband.h \
 	/usr/include/qt6/QtWidgets/qscrollarea.h \
 	/usr/include/qt6/QtWidgets/qscrollbar.h \
 	/usr/include/qt6/QtWidgets/qsizepolicy.h \
+	/usr/include/qt6/QtWidgets/qslider.h \
+	/usr/include/qt6/QtWidgets/qspinbox.h \
 	/usr/include/qt6/QtWidgets/qstatusbar.h \
+	/usr/include/qt6/QtWidgets/qstyle.h \
+	/usr/include/qt6/QtWidgets/qstyleoption.h \
+	/usr/include/qt6/QtWidgets/qtabbar.h \
 	/usr/include/qt6/QtWidgets/qtabwidget.h \
 	/usr/include/qt6/QtWidgets/qtextedit.h \
 	/usr/include/qt6/QtWidgets/qtwidgets-config.h \
@@ -1384,11 +1407,13 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/lib64/cmake/Qt6/QtPublicPluginHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicPluginHelpers_v2.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomAttributionHelpers.cmake \
+	/usr/lib64/cmake/Qt6/QtPublicSbomBuildToolHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomCommonGenerationHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomCpeHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomCycloneDXHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomDepHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomDocumentNamespaceHelpers.cmake \
+	/usr/lib64/cmake/Qt6/QtPublicSbomExternalReferenceHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomFileHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomGenerationCycloneDXHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomGenerationHelpers.cmake \
@@ -1398,6 +1423,7 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/lib64/cmake/Qt6/QtPublicSbomPurlHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomPythonHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomQtEntityHelpers.cmake \
+	/usr/lib64/cmake/Qt6/QtPublicSbomRelationshipHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicSbomSystemDepHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicTargetHelpers.cmake \
 	/usr/lib64/cmake/Qt6/QtPublicTestHelpers.cmake \
@@ -1439,6 +1465,14 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/lib64/cmake/Qt6DBusTools/Qt6DBusToolsTargets-relwithdebinfo.cmake \
 	/usr/lib64/cmake/Qt6DBusTools/Qt6DBusToolsTargets.cmake \
 	/usr/lib64/cmake/Qt6DBusTools/Qt6DBusToolsVersionlessTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DmaBufServerBufferPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DmaBufServerBufferPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DmaBufServerBufferPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DmaBufServerBufferPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DrmEglServerBufferPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DrmEglServerBufferPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DrmEglServerBufferPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6DrmEglServerBufferPluginTargets.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6GuiAdditionalTargetInfo.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6GuiConfig.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6GuiConfigVersion.cmake \
@@ -1544,10 +1578,34 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/lib64/cmake/Qt6Gui/Qt6QVncIntegrationPluginConfig.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QVncIntegrationPluginTargets-relwithdebinfo.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QVncIntegrationPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandAdwaitaDecorationPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandAdwaitaDecorationPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandAdwaitaDecorationPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandAdwaitaDecorationPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandBradientDecorationPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandBradientDecorationPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandBradientDecorationPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandBradientDecorationPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandEglClientBufferPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandEglClientBufferPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandEglClientBufferPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandEglClientBufferPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandFullScreenShellV1IntegrationPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandFullScreenShellV1IntegrationPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandFullScreenShellV1IntegrationPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandFullScreenShellV1IntegrationPluginTargets.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandIntegrationPluginAdditionalTargetInfo.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandIntegrationPluginConfig.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandIntegrationPluginTargets-relwithdebinfo.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandIntegrationPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandWlShellIntegrationPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandWlShellIntegrationPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandWlShellIntegrationPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandWlShellIntegrationPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandXdgShellIntegrationPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandXdgShellIntegrationPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandXdgShellIntegrationPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6QWaylandXdgShellIntegrationPluginTargets.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QXcbEglIntegrationPluginAdditionalTargetInfo.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QXcbEglIntegrationPluginConfig.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QXcbEglIntegrationPluginTargets-relwithdebinfo.cmake \
@@ -1564,6 +1622,14 @@ CGAL_Qt6_moc_and_resources_autogen/timestamp: \
 	/usr/lib64/cmake/Qt6Gui/Qt6QXdgDesktopPortalThemePluginConfig.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QXdgDesktopPortalThemePluginTargets-relwithdebinfo.cmake \
 	/usr/lib64/cmake/Qt6Gui/Qt6QXdgDesktopPortalThemePluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6ShmServerBufferPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6ShmServerBufferPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6ShmServerBufferPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6ShmServerBufferPluginTargets.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6VulkanServerBufferPluginAdditionalTargetInfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6VulkanServerBufferPluginConfig.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6VulkanServerBufferPluginTargets-relwithdebinfo.cmake \
+	/usr/lib64/cmake/Qt6Gui/Qt6VulkanServerBufferPluginTargets.cmake \
 	/usr/lib64/cmake/Qt6GuiTools/Qt6GuiToolsAdditionalTargetInfo.cmake \
 	/usr/lib64/cmake/Qt6GuiTools/Qt6GuiToolsConfig.cmake \
 	/usr/lib64/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersion.cmake \

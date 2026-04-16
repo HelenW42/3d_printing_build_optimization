@@ -216,6 +216,30 @@ CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/CGAL_Qt6_moc_and_resources.dir/build.make CMakeFiles/CGAL_Qt6_moc_and_resources.dir/CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s
 .PHONY : CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s
 
+HalfplaneIntersection.o: HalfplaneIntersection.cpp.o
+.PHONY : HalfplaneIntersection.o
+
+# target to build an object file
+HalfplaneIntersection.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o
+.PHONY : HalfplaneIntersection.cpp.o
+
+HalfplaneIntersection.i: HalfplaneIntersection.cpp.i
+.PHONY : HalfplaneIntersection.i
+
+# target to preprocess a source file
+HalfplaneIntersection.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.i
+.PHONY : HalfplaneIntersection.cpp.i
+
+HalfplaneIntersection.s: HalfplaneIntersection.cpp.s
+.PHONY : HalfplaneIntersection.s
+
+# target to generate assembly for a file
+HalfplaneIntersection.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.s
+.PHONY : HalfplaneIntersection.cpp.s
+
 Presentation.o: Presentation.cpp.o
 .PHONY : Presentation.o
 
@@ -402,6 +426,9 @@ help:
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.o"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.i"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.s"
+	@echo "... HalfplaneIntersection.o"
+	@echo "... HalfplaneIntersection.i"
+	@echo "... HalfplaneIntersection.s"
 	@echo "... Presentation.o"
 	@echo "... Presentation.i"
 	@echo "... Presentation.s"

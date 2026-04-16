@@ -6,17 +6,18 @@ support_minimization: \
   CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o \
   CMakeFiles/support_minimization.dir/Presentation.cpp.o \
   CMakeFiles/support_minimization.dir/BVH.cpp.o \
+  CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o \
   libCGAL_Qt6_moc_and_resources.a \
   /usr/lib64/libgmpxx.so \
   /lib64/libmpfr.so \
   /lib64/libgmp.so \
-  /usr/lib64/libQt6OpenGLWidgets.so.6.10.2 \
-  /usr/lib64/libQt6Widgets.so.6.10.2 \
-  /usr/lib64/libQt6OpenGL.so.6.10.2 \
-  /usr/lib64/libQt6Gui.so.6.10.2 \
+  /usr/lib64/libQt6OpenGLWidgets.so.6.10.3 \
+  /usr/lib64/libQt6Widgets.so.6.10.3 \
+  /usr/lib64/libQt6OpenGL.so.6.10.3 \
+  /usr/lib64/libQt6Gui.so.6.10.3 \
   /usr/lib64/libGLX.so \
   /usr/lib64/libOpenGL.so \
-  /usr/lib64/libQt6Core.so.6.10.2 \
+  /usr/lib64/libQt6Core.so.6.10.3 \
   /usr/lib/gcc/x86_64-redhat-linux/15/libstdc++.so \
   /usr/lib/gcc/x86_64-redhat-linux/15/../../../../lib64/libm.so \
   /usr/lib/gcc/x86_64-redhat-linux/15/../../../../lib64/libm.so \
@@ -92,6 +93,8 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o:
 
 CMakeFiles/support_minimization.dir/BVH.cpp.o:
 
+CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o:
+
 libCGAL_Qt6_moc_and_resources.a:
 
 /usr/lib64/libgmpxx.so:
@@ -100,19 +103,19 @@ libCGAL_Qt6_moc_and_resources.a:
 
 /lib64/libgmp.so:
 
-/usr/lib64/libQt6OpenGLWidgets.so.6.10.2:
+/usr/lib64/libQt6OpenGLWidgets.so.6.10.3:
 
-/usr/lib64/libQt6Widgets.so.6.10.2:
+/usr/lib64/libQt6Widgets.so.6.10.3:
 
-/usr/lib64/libQt6OpenGL.so.6.10.2:
+/usr/lib64/libQt6OpenGL.so.6.10.3:
 
-/usr/lib64/libQt6Gui.so.6.10.2:
+/usr/lib64/libQt6Gui.so.6.10.3:
 
 /usr/lib64/libGLX.so:
 
 /usr/lib64/libOpenGL.so:
 
-/usr/lib64/libQt6Core.so.6.10.2:
+/usr/lib64/libQt6Core.so.6.10.3:
 
 /usr/lib/gcc/x86_64-redhat-linux/15/libstdc++.so:
 

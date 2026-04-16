@@ -7,6 +7,7 @@ typedef CGAL::Simple_cartesian<double> Kernel;
 typedef Kernel::Segment_3 Segment_3;
 typedef Kernel::Plane_3 Plane_3;
 typedef CGAL::Point_3<Kernel> Point_3;
+typedef CGAL::Vector_3<Kernel> Vector_3;
 typedef Kernel::Triangle_3 Triangle_3;
 typedef CGAL::Oriented_side Oriented_side;
 
@@ -14,6 +15,7 @@ class Halfplane {
 public:
     Halfplane(const Plane_3 &_p, const Oriented_side &_o) : plane(_p), side(_o) {};
     Halfplane(const Plane_3 &_p, const Point_3 &_o) : plane(_p), side(plane.oriented_side(_o)) {};
+    Halfplane(const Plane_3 &_p) : plane(_p), side(plane.oriented_side(plane.point() + plane.orthogonal_vector())) {};
 
     inline bool contains(const Point_3& p) const {return plane.oriented_side(p) == side || plane.oriented_side(p) == CGAL::ON_ORIENTED_BOUNDARY; }
     inline bool contains(const Segment_3& seg) const { return contains(seg.source()) && contains(seg.end()); }

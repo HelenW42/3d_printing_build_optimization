@@ -46,7 +46,7 @@ int main(int argc, char* argv[]){
     
     // CGAL::Graphics_scene gs;
     int numSupported = 0;
-    // Mesh supports = SupportsCalc::totalSupports(sm, b, numSupported);
+    Mesh supports = SupportsCalc::totalSupports(sm, b, numSupported);
     // double supportVolume = SupportsCalc::volume(supports);
     // double meshVolume = SupportsCalc::volume(sm);
     // std::cout << "Supports volume: " << supportVolume << std::endl;
