@@ -1,4 +1,4 @@
-#include <CGAL/ch_jarvis.h>
+#include <CGAL/convex_hull_2.h>
 #include <CGAL/Boolean_set_operations_2.h>
 #include <CGAL/Polygon_with_holes_2.h>
 
@@ -19,31 +19,58 @@ HalfplaneIntersection::HalfplaneIntersection(const std::vector<Halfplane>& hps)
     std::vector<Point_2> allHPIntersectPoints;
     for (Halfplane hp : hps)
     {
-        twoDHPs.emplace_back(hp.plane.a(), hp.plane.b(), hp.plane.c());
+        twoDHPs.emplace_back(hp.plane.a(), hp.plane.b(), hp.plane.d());
         halfplanes.push_back(hp);
     }
 
     for (int i = 0; i < twoDHPs.size(); i++)
     {
-        for (int j = 0; j < twoDHPs.size(); j++)
+        for (int j = i; j < twoDHPs.size(); j++)
         {
             if (fabs(twoDHPs[i].a() - twoDHPs[j].a()) < TOLERANCE && 
                 fabs(twoDHPs[i].b() - twoDHPs[j].b()) < TOLERANCE && 
                 fabs(twoDHPs[i].c() - twoDHPs[j].c()) < TOLERANCE) continue;
+
+            // std::cout << "I:" << std::endl;
+            // std::cout << "a: " << twoDHPs[i].a() << " b: " << twoDHPs[i].b() << std::endl;
+            // std::cout << "J:" << std::endl;
+            // std::cout << "a: " << twoDHPs[j].a() << " b: " << twoDHPs[j].b() << std::endl;
             
             CGAL::Object inter = CGAL::intersection(twoDHPs[i], twoDHPs[j]);
             Point_2 pointInt;
-            if (CGAL::assign(pointInt, inter)) allHPIntersectPoints.push_back(pointInt);
+            if (CGAL::assign(pointInt, inter)) 
+            {
+                allHPIntersectPoints.push_back(pointInt);
+                // std::cout << "(" << allHPIntersectPoints.back().x() << ", " << allHPIntersectPoints.back().y() << ")" << std::endl;
+            }
         }
     }
-
-    CGAL::ch_jarvis(allHPIntersectPoints.begin(), allHPIntersectPoints.end(), convexHull.begin());
+    std::cout << allHPIntersectPoints.size() << std::endl;
+    CGAL::convex_hull_2(allHPIntersectPoints.begin(), allHPIntersectPoints.end(), std::back_inserter(convexHull));
 }
 
 bool HalfplaneIntersection::intersects(const HalfplaneIntersection& other) const
 {
-    Polygon_2 pgn1(convexHull.begin(), convexHull.end());
-    Polygon_2 pgn2(other.convexHull.begin(), other.convexHull.end());
+    return convexRegionsIntersect(convexHull, other.convexHull);
+}
 
-    return CGAL::do_intersect(pgn1, pgn2);
+bool HalfplaneIntersection::convexRegionsIntersect(const std::vector<Point_2>& firstRegion, const std::vector<Point_2>& secondRegion) const
+{
+    for (int i = 0; i < firstRegion.size(); i++)
+    {
+        Line_2 separatingAxis(firstRegion[i], firstRegion[(i+1)%firstRegion.size()]);
+        CGAL::Oriented_side firstRegionSide = separatingAxis.oriented_side(firstRegion[(i+2)%firstRegion.size()]);
+        bool isValidSeparatingAxis = true;
+        for (int j = 0; j < secondRegion.size(); j++)
+        {
+            if (separatingAxis.oriented_side(secondRegion[j]) == firstRegionSide)
+            {
+                isValidSeparatingAxis = false;
+                break;
+            }
+        }
+        if (isValidSeparatingAxis) return true;
+    }
+
+    return false;
 }

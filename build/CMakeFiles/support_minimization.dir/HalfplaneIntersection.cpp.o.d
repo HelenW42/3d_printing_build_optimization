@@ -1,7 +1,7 @@
 CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o: \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.cpp \
  /usr/include/stdc-predef.h \
- /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_jarvis.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/convex_hull_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Convex_hull_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/config.h \
  /usr/include/boost/config.hpp /usr/include/boost/config/user.hpp \
@@ -1108,7 +1108,16 @@ CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o: \
  /usr/include/boost/type_traits/remove_extent.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel_traits.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Kernel_traits_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_jarvis_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/convex_hull_traits_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Point_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Bbox_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Dimension.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Return_base_tag.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/representation_tags.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/predicates_on_points_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/distance_predicates_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_akl_toussaint.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_akl_toussaint_impl.h \
  /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/convexity_check_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/convexity_check_2_impl.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/algorithm.h \
@@ -1187,32 +1196,35 @@ CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o: \
  /usr/include/boost/random/uniform_on_sphere.hpp \
  /usr/include/boost/random/uniform_smallint.hpp \
  /usr/include/boost/random/weibull_distribution.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_selected_extreme_points_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_selected_extreme_points_2_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_graham_andrew.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_graham_andrew_impl.h \
  /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/IO/Tee_for_output_iterator.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/memory.h \
- /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_selected_extreme_points_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_selected_extreme_points_2_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/utility.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_bykat.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_bykat_impl.h \
+ /usr/include/c++/15/list /usr/include/c++/15/bits/stl_list.h \
+ /usr/include/c++/15/bits/list.tcc \
  /home/helen-s-wilson/CGAL-6.1.1/Boolean_set_operations_2/include/CGAL/Boolean_set_operations_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Boolean_set_operations_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Boolean_set_operations_2/include/CGAL/Boolean_set_operations_2/complement.h \
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2.h \
- /usr/include/c++/15/list /usr/include/c++/15/bits/stl_list.h \
- /usr/include/c++/15/bits/list.tcc \
  /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator.h \
  /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator_bases.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Iterator_range.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h \
  /usr/include/boost/foreach.hpp /usr/include/boost/mpl/logical.hpp \
  /usr/include/boost/noncopyable.hpp \
  /usr/include/boost/utility/addressof.hpp \
  /usr/include/boost/foreach_fwd.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Aff_transformation_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Dimension.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h \
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2_algorithms.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Bbox_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_algorithms_impl.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/determinant.h \
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_simplicity.h \
@@ -1234,12 +1246,9 @@ CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Cartesian_base.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/basic_classes.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Bbox_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/representation_tags.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/global_functions.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/global_functions_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/user_classes.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Point_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Return_base_tag.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Weighted_point_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Vector_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Direction_2.h \
@@ -1399,7 +1408,6 @@ CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Bbox_2_Triangle_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Iso_rectangle_2_Triangle_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Segment_2_Segment_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/predicates_on_points_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Line_2_Line_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Circle_2_Circle_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Circle_2_Line_2.h \
@@ -1439,7 +1447,6 @@ CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/internal/Iso_cuboid_3_Plane_3_do_intersect.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/internal/Iso_cuboid_3_Plane_3_intersection.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/intersections.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/utility.h \
  /usr/include/boost/none.hpp /usr/include/boost/none_t.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/Bbox_3_Point_3.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/Iso_cuboid_3_Point_3.h \
