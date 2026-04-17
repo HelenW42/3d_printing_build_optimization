@@ -169,15 +169,23 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm, const BVH& meshBVH)
     Mesh support;
 
     std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
-    std::vector<Halfplane> query = getFaceHalfplanes(sm, faceVerts);
-    Halfplane faceHP = getHalfplaneSupportingFace(sm, f, faceVerts);
+    Point_3 center((faceVerts[0].x() + faceVerts[1].x() + faceVerts[2].x())/3, 
+                    (faceVerts[0].y() + faceVerts[1].y() + faceVerts[2].y())/3, 
+                    (faceVerts[0].z() + faceVerts[1].z() + faceVerts[2].z())/3);
+    
+    center += Vector_3(0, 0, -0.01);
+    Ray_3 query(center, Vector_3(0, 0, -1));
 
-    std::optional<Triangle_3> intersection = meshBVH.intersectBVH(query, faceHP);
-    if (!intersection) return support;
-    Triangle_3 top;
-    if (intersection) top = *intersection;
-    std::cout << "Intersects something: " << intersection.has_value() << std::endl;
-    std::cout << top << std::endl;
+    std::optional<Point_3> inter = meshBVH.intersectBVH(query);
+    Point_3 actualInt;
+    if (inter)
+    {
+        std::cout << "Hit something!" << std::endl;
+        actualInt = *inter;
+    } else  return support;
+
+    support.add_vertex(center);
+    support.add_vertex(actualInt);
     
     CGAL::Graphics_scene gs;
     Mesh_Scene_Options mso;
@@ -187,11 +195,10 @@ Mesh SupportsCalc::supports(const Face &f, const Mesh &sm, const BVH& meshBVH)
 
     CGAL::add_to_graphics_scene(sm, gs, mso);
 
-    Mesh::Face_index supportF = support.add_face(support.add_vertex(top[0]), support.add_vertex(top[1]), support.add_vertex(top[2]));
     mso.ignore_all_edges(false);
 
-    mso.colored_face = [supportF](const Mesh &, typename Mesh::Face_index fi) -> bool { return true; };
-    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0, 0xFF, 0); };
+    mso.colored_vertex = [](const Mesh &, typename Mesh::Vertex_index fi) -> bool { return true; };
+    mso.vertex_color = [](const Mesh &sm, typename Mesh::Vertex_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0, 0xFF, 0); };
 
     CGAL::add_to_graphics_scene(support, gs, mso);
 

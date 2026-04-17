@@ -12,6 +12,7 @@
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef CGAL::Point_2<Kernel> Point_2;
 typedef CGAL::Point_3<Kernel> Point_3;
+typedef CGAL::Ray_3<Kernel> Ray_3;
 typedef CGAL::Polygon_2<Kernel> Polygon_2;
 typedef Kernel::Plane_3 Plane_3;
 typedef Kernel::Triangle_2 Triangle_2;
@@ -37,11 +38,15 @@ public:
      * Whether a halfplane intersects the node
      */
     bool intersects(const Halfplane& hp) const;
-
+    
     /**
      * Whether a list of halfplanes intersects the node
      */
     bool intersects(const std::vector<Halfplane>& hps) const;
+    
+    bool intersects(const Ray_3& r) const;
+
+    std::optional<Point_3> intersection(const Ray_3& r) const;
     friend class BVH;
 private:
     /**
@@ -72,15 +77,15 @@ public:
     /**
      * finds the highest triangle intersecting the halfplanes
      */
-    std::optional<Triangle_3> intersectBVH(const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
+    std::optional<Point_3> intersectBVH(const Ray_3& query) const;
     private:
-    std::optional<Triangle_3> doIntersect(BVHNode* curr, const std::vector<Halfplane>& hps, const Halfplane& faceHP) const;
+    std::optional<Point_3> doIntersect(BVHNode* curr, const Ray_3& query) const;
     Triangle_2 flattenTri(const Triangle_3& tri) const;
     Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;
     Point_2 pointInOverlap(const Triangle_3 &t1, const Triangle_3 &t2) const;
     bool overlap(const Triangle_3& t1, const Triangle_3 &t2) const;
     Point_3 midpoint(const Point_3& p1, const Point_3& p2) const;
-    Triangle_3 closer(const Triangle_3& t1, const Triangle_3 t2, const Halfplane& face) const;
+    Point_3 closer(const Point_3 &t1, const Point_3 t2, const Ray_3 &r) const;
     BVHNode* constructTree(const std::vector<Triangle_3>& tris);
     // REPRESENTATION
     BVHNode* root;
