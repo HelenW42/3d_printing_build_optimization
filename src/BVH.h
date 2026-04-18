@@ -2,12 +2,16 @@
 #define BVH_H
 
 #include <CGAL/Simple_cartesian.h>
+#include <CGAL/Graphics_scene.h>
+#include <CGAL/Graphics_scene_options.h>
+#include <CGAL/draw_surface_mesh.h>
 #include <CGAL/Surface_mesh.h>
 #include <CGAL/Polygon_2.h>
 #include <optional>
 
-#include "SupportsCalc.h"
 #include "HalfplaneIntersection.h"
+
+#define TOL 0.0000001
 
 typedef CGAL::Simple_cartesian<double> Kernel;
 typedef CGAL::Point_2<Kernel> Point_2;
@@ -19,6 +23,7 @@ typedef Kernel::Triangle_2 Triangle_2;
 typedef Kernel::Triangle_3 Triangle_3;
 typedef Kernel::Circle_3 Circle_3;
 typedef CGAL::Surface_mesh<Point_3> Mesh;
+typedef Mesh::Vertex_index Vertex;
 typedef Mesh::Face_index Face;
 
 class BVHNode
@@ -68,6 +73,7 @@ private:
 
 class BVH {
 public:
+    BVH();
     /**
      * Constructs the BVH of the faces in sm with spheres as the bounding volume
      */
@@ -78,6 +84,9 @@ public:
      * finds the highest triangle intersecting the halfplanes
      */
     std::optional<Point_3> intersectBVH(const Ray_3& query) const;
+
+    CGAL::Bbox_3 bbox() const { return root->bbox; };
+
     private:
     std::optional<Point_3> doIntersect(BVHNode* curr, const Ray_3& query) const;
     Triangle_2 flattenTri(const Triangle_3& tri) const;

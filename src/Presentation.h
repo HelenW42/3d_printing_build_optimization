@@ -42,7 +42,7 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
 
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
-            if (SupportsCalc::needsSupport(fi, sm))
+            if (SupportsCalc::needsSupport(sm, fi))
             {
                 // for (Face f : sm.faces())
                 // {
@@ -73,6 +73,12 @@ struct Supports_Scene_Options : public Mesh_Scene_Options
 {
     Supports_Scene_Options()
     {
+        this->colored_vertex = [](const Mesh &, typename Mesh::Vertex_index) -> bool
+        { return true; };
+        this->vertex_color = [](const Mesh &sm, typename Mesh::Vertex_index fi) -> CGAL::IO::Color
+        {
+            return CGAL::IO::Color(0, 0x99, 0);
+        };
         this->colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
         { return true; };
 
