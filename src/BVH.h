@@ -99,11 +99,6 @@ public:
     // REPRESENTATION
     BVHNode* root;
     size_t _size;
-    
-    // REMOVE THIS WHEN DONE DEBUGGING !!!!!!!
-    int i = 0;
-    Mesh mesh;
-    CGAL::Graphics_scene gs;
 };
 
 #endif

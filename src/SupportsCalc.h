@@ -58,9 +58,6 @@ public:
 
     // adds a triangulated face to sm from the list of vertices
     void addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const;
-    
-    // returns true if face1 hangs over face2
-    bool doesOverhang(const Face &face1, const Face &face2) const;
 
     // determines whether the face needs supports
     static bool needsSupport(const Mesh& sm, const Face &f);
@@ -78,8 +75,6 @@ private:
     std::vector<Ray_3> getFaceQueries(const Face& f) const;
     std::vector<Halfplane> getFaceHalfplanes(const Mesh& mesh, const std::vector<Point_3>& faceVerts) const;
     Halfplane getHalfplaneSupportingFace(const Mesh& mesh, const Face& f, const std::vector<Point_3>& faceVerts) const;
-    std::vector<Point_2> doIntersect(const Triangle_2 &t1, const Triangle_2 &t2) const;
-    std::vector<Point_2> flatten(const std::vector<Point_3> &pts) const;
 
     inline double sign(double x) const
     {
@@ -94,7 +89,6 @@ private:
     BVH meshBVH;
     double supportsGridXOffset;
     double supportsGridYOffset;
-
 };
 
 #endif
