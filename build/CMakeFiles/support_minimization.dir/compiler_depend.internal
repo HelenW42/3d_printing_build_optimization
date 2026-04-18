@@ -39,7 +39,6 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/WRL.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/polygon_mesh_io.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/copy_face_graph.h
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/generators.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/helpers.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/Has_member_clear.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/helpers.h
@@ -48,7 +47,6 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/iterator.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/named_params_helper.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/properties.h
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/property_maps.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/split_graph_into_polylines.h
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/draw_face_graph.h
  /home/helen-s-wilson/CGAL-6.1.1/Basic_viewer/include/CGAL/Basic_shaders.h
@@ -289,8 +287,6 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/gdb_autoload.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/GraphicsView.h
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/Compute_normal.h
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/core.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/TDS_2.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Triangulation_2.h
@@ -646,8 +642,6 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_simplicity.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_vertex_circulator.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2_algorithms.h
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/compute_normal.h
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/transform.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_counter.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_timer.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Timer.h
@@ -750,11 +744,6 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/helpers.h
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/io.h
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/io_tags.h
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/internal/Euler_extensions.h
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/internal/subdivision_hosts_impl_3.h
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/subdivision_hosts_3.h
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/subdivision_masks_3.h
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/subdivision_methods_3.h
  /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh.h
  /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO.h
  /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/3MF.h
@@ -793,7 +782,6 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o
  /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h
  /home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.h
- /home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.h
  /usr/include/GL/gl.h
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -6084,6 +6072,7 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel_fwd.h
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate.h
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate_with_state.h
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Lazy.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/CreateOpenGLContext.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/camera.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/camera_impl.h
@@ -6162,6 +6151,7 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/GraphicsView.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/Compute_normal.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/core.h
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/measure.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/TDS_2.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Triangulation_2.h
@@ -6518,8 +6508,9 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_vertex_circulator.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2_algorithms.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/draw_polygon_2.h
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/border.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/compute_normal.h
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/transform.h
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/measure.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_counter.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_timer.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Timer.h
@@ -6533,6 +6524,7 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Compact_container.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Default.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for_virtual.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h
@@ -6560,7 +6552,9 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/is_convertible.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/iterator.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/memory.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/min_max_n.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tags.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/transforming_iterator.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h
@@ -6885,10 +6879,17 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o
  /usr/include/boost/detail/numeric_traits.hpp
  /usr/include/boost/detail/select_type.hpp
  /usr/include/boost/detail/workaround.hpp
+ /usr/include/boost/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset/config.hpp
+ /usr/include/boost/dynamic_bitset/detail/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset/detail/lowest_bit.hpp
+ /usr/include/boost/dynamic_bitset/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset_fwd.hpp
  /usr/include/boost/exception/exception.hpp
  /usr/include/boost/foreach.hpp
  /usr/include/boost/foreach_fwd.hpp
  /usr/include/boost/functional/hash.hpp
+ /usr/include/boost/functional/hash/hash.hpp
  /usr/include/boost/functional/hash_fwd.hpp
  /usr/include/boost/fusion/adapted/boost_tuple.hpp
  /usr/include/boost/fusion/adapted/boost_tuple/boost_tuple_iterator.hpp
@@ -9302,6 +9303,7 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel_fwd.h
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate.h
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate_with_state.h
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Lazy.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/CreateOpenGLContext.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/camera.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/camera_impl.h
@@ -9380,6 +9382,7 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/GraphicsView.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/Compute_normal.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/core.h
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/measure.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/TDS_2.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Triangulation_2.h
@@ -9735,8 +9738,9 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_simplicity.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_vertex_circulator.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2_algorithms.h
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/border.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/compute_normal.h
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/transform.h
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/measure.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_counter.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_timer.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Timer.h
@@ -9750,6 +9754,7 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Compact_container.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Default.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for_virtual.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h
@@ -9777,7 +9782,9 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/is_convertible.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/iterator.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/memory.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/min_max_n.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tags.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/transforming_iterator.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h
@@ -10101,10 +10108,17 @@ CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o
  /usr/include/boost/detail/numeric_traits.hpp
  /usr/include/boost/detail/select_type.hpp
  /usr/include/boost/detail/workaround.hpp
+ /usr/include/boost/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset/config.hpp
+ /usr/include/boost/dynamic_bitset/detail/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset/detail/lowest_bit.hpp
+ /usr/include/boost/dynamic_bitset/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset_fwd.hpp
  /usr/include/boost/exception/exception.hpp
  /usr/include/boost/foreach.hpp
  /usr/include/boost/foreach_fwd.hpp
  /usr/include/boost/functional/hash.hpp
+ /usr/include/boost/functional/hash/hash.hpp
  /usr/include/boost/functional/hash_fwd.hpp
  /usr/include/boost/fusion/adapted/boost_tuple.hpp
  /usr/include/boost/fusion/adapted/boost_tuple/boost_tuple_iterator.hpp
@@ -12518,6 +12532,7 @@ CMakeFiles/support_minimization.dir/main.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel_fwd.h
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate.h
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate_with_state.h
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Lazy.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/CreateOpenGLContext.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/camera.h
  /home/helen-s-wilson/CGAL-6.1.1/GraphicsView/include/CGAL/Qt/camera_impl.h
@@ -12596,6 +12611,7 @@ CMakeFiles/support_minimization.dir/main.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/GraphicsView.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/Compute_normal.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/core.h
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/measure.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/TDS_2.h
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Triangulation_2.h
@@ -12952,8 +12968,9 @@ CMakeFiles/support_minimization.dir/main.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_vertex_circulator.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2_algorithms.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/draw_polygon_2.h
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/border.h
  /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/compute_normal.h
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/transform.h
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/measure.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_counter.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Profile_timer.h
  /home/helen-s-wilson/CGAL-6.1.1/Profiling_tools/include/CGAL/Timer.h
@@ -12967,6 +12984,7 @@ CMakeFiles/support_minimization.dir/main.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Compact_container.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Default.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for_virtual.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h
@@ -12994,7 +13012,9 @@ CMakeFiles/support_minimization.dir/main.cpp.o
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/is_convertible.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/iterator.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/memory.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/min_max_n.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tags.h
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/transforming_iterator.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits.h
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h
@@ -13319,10 +13339,17 @@ CMakeFiles/support_minimization.dir/main.cpp.o
  /usr/include/boost/detail/numeric_traits.hpp
  /usr/include/boost/detail/select_type.hpp
  /usr/include/boost/detail/workaround.hpp
+ /usr/include/boost/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset/config.hpp
+ /usr/include/boost/dynamic_bitset/detail/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset/detail/lowest_bit.hpp
+ /usr/include/boost/dynamic_bitset/dynamic_bitset.hpp
+ /usr/include/boost/dynamic_bitset_fwd.hpp
  /usr/include/boost/exception/exception.hpp
  /usr/include/boost/foreach.hpp
  /usr/include/boost/foreach_fwd.hpp
  /usr/include/boost/functional/hash.hpp
+ /usr/include/boost/functional/hash/hash.hpp
  /usr/include/boost/functional/hash_fwd.hpp
  /usr/include/boost/fusion/adapted/boost_tuple.hpp
  /usr/include/boost/fusion/adapted/boost_tuple/boost_tuple_iterator.hpp

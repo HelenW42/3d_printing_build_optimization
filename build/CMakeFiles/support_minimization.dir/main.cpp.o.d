@@ -1795,8 +1795,30 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/Has_member_clear.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/function_objects.h \
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Verbose_ostream.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/transform.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/measure.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/measure.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/border.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/core.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Lazy.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Type_mapper.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/min_max_n.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/transforming_iterator.h \
+ /usr/include/c++/15/mutex /usr/include/c++/15/bits/std_mutex.h \
+ /usr/include/c++/15/bits/unique_lock.h \
+ /usr/include/boost/container/small_vector.hpp \
+ /usr/include/boost/dynamic_bitset.hpp \
+ /usr/include/boost/dynamic_bitset/dynamic_bitset.hpp \
+ /usr/include/boost/dynamic_bitset/config.hpp \
+ /usr/include/boost/dynamic_bitset_fwd.hpp \
+ /usr/include/boost/dynamic_bitset/detail/dynamic_bitset.hpp \
+ /usr/include/boost/core/allocator_access.hpp \
+ /usr/include/boost/core/pointer_traits.hpp \
+ /usr/include/boost/dynamic_bitset/detail/lowest_bit.hpp \
+ /usr/include/boost/move/move.hpp /usr/include/boost/move/utility.hpp \
+ /usr/include/boost/move/algorithm.hpp \
+ /usr/include/boost/functional/hash/hash.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Surface_mesh/Surface_mesh_fwd.h \
@@ -1809,7 +1831,6 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/helpers.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h \
  /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/OFF.h \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OFF.h \
  /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF.h \
@@ -1826,7 +1847,6 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian_converter.h \
  /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/NT_converter.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Enum_converter.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Type_mapper.h \
  /usr/include/boost/mpl/transform.hpp /usr/include/boost/mpl/fold.hpp \
  /usr/include/boost/mpl/begin_end.hpp \
  /usr/include/boost/mpl/begin_end_fwd.hpp \
@@ -1919,7 +1939,6 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /usr/include/boost/mpl/aux_/lambda_spec.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_builder.h \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/Euler_operations.h \
- /usr/include/boost/container/small_vector.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_printer.h \
  /usr/include/boost/container/flat_map.hpp \
  /usr/include/boost/container/detail/container_or_allocator_rebind.hpp \
@@ -2013,8 +2032,6 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /usr/include/boost/math/special_functions/detail/bernoulli_details.hpp \
  /usr/include/boost/math/tools/atomic.hpp \
  /usr/include/boost/math/tools/toms748_solve.hpp \
- /usr/include/c++/15/mutex /usr/include/c++/15/bits/std_mutex.h \
- /usr/include/c++/15/bits/unique_lock.h \
  /usr/include/boost/math/special_functions/polygamma.hpp \
  /usr/include/boost/math/special_functions/factorials.hpp \
  /usr/include/boost/math/special_functions/detail/polygamma.hpp \
@@ -2477,8 +2494,6 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/unordered_flat_map.h \
  /usr/include/boost/unordered/unordered_flat_map.hpp \
  /usr/include/boost/unordered/detail/foa/flat_map_types.hpp \
- /usr/include/boost/core/allocator_access.hpp \
- /usr/include/boost/core/pointer_traits.hpp \
  /usr/include/boost/unordered/detail/foa/table.hpp \
  /usr/include/boost/unordered/detail/foa/core.hpp \
  /usr/include/boost/core/allocator_traits.hpp \
@@ -2533,8 +2548,6 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /usr/include/boost/unordered/unordered_set.hpp \
  /usr/include/boost/unordered/detail/requires_cxx11.hpp \
  /usr/include/boost/core/explicit_operator_bool.hpp \
- /usr/include/boost/move/move.hpp /usr/include/boost/move/utility.hpp \
- /usr/include/boost/move/algorithm.hpp \
  /usr/include/boost/unordered/detail/set.hpp \
  /usr/include/boost/unordered/detail/implementation.hpp \
  /usr/include/boost/preprocessor/repetition/enum.hpp \

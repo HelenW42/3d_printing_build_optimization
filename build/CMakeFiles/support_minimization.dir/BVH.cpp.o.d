@@ -1,7 +1,9 @@
 CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.cpp \
  /usr/include/stdc-predef.h \
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/subdivision_methods_3.h \
+ /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Simple_cartesian.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Cartesian_base.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/basic.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/config.h \
  /usr/include/boost/config.hpp /usr/include/boost/config/user.hpp \
@@ -1107,388 +1109,16 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/type_traits/remove_extent.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel_traits.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Kernel_traits_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator.h \
- /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator_bases.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Named_function_parameters.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_option_classes.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/Has_features.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Default.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/tuple_like_helpers.h \
- /usr/include/boost/iterator/function_output_iterator.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/parameters_interface.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_parameters_interface.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/named_params_helper.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/initialized_index_maps_helpers.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/properties.h \
- /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/property_map.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/value_type_traits.h \
- /usr/include/boost/property_map/property_map.hpp \
- /usr/include/boost/concept_archetype.hpp \
- /usr/include/boost/property_map/vector_property_map.hpp \
- /usr/include/boost/smart_ptr/shared_ptr.hpp \
- /usr/include/boost/smart_ptr/detail/requires_cxx11.hpp \
- /usr/include/boost/smart_ptr/detail/shared_count.hpp \
- /usr/include/boost/smart_ptr/bad_weak_ptr.hpp \
- /usr/include/boost/smart_ptr/detail/sp_counted_base.hpp \
- /usr/include/boost/smart_ptr/detail/sp_has_gcc_intrinsics.hpp \
- /usr/include/boost/smart_ptr/detail/sp_has_sync_intrinsics.hpp \
- /usr/include/boost/smart_ptr/detail/sp_counted_base_gcc_atomic.hpp \
- /usr/include/boost/smart_ptr/detail/sp_typeinfo_.hpp \
- /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp \
- /usr/include/boost/smart_ptr/detail/sp_noexcept.hpp \
- /usr/include/boost/smart_ptr/detail/sp_disable_deprecated.hpp \
- /usr/include/boost/smart_ptr/detail/sp_convertible.hpp \
- /usr/include/boost/smart_ptr/detail/sp_nullptr_t.hpp \
- /usr/include/boost/smart_ptr/detail/spinlock_pool.hpp \
- /usr/include/boost/smart_ptr/detail/spinlock.hpp \
- /usr/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp \
- /usr/include/boost/smart_ptr/detail/yield_k.hpp \
- /usr/include/boost/core/yield_primitives.hpp \
- /usr/include/boost/core/detail/sp_thread_pause.hpp \
- /usr/include/boost/core/detail/sp_thread_yield.hpp \
- /usr/include/boost/core/detail/sp_thread_sleep.hpp \
- /usr/include/boost/smart_ptr/detail/operator_bool.hpp \
- /usr/include/boost/smart_ptr/detail/local_sp_deleter.hpp \
- /usr/include/boost/smart_ptr/detail/local_counted_base.hpp \
- /usr/include/boost/tuple/tuple.hpp /usr/include/boost/ref.hpp \
- /usr/include/boost/core/ref.hpp \
- /usr/include/boost/tuple/detail/tuple_basic.hpp \
- /usr/include/boost/type_traits/cv_traits.hpp \
- /usr/include/boost/type_traits/add_cv.hpp \
- /usr/include/boost/utility/swap.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/boost/iterator/counting_iterator.hpp \
- /usr/include/boost/iterator/counting_iterator.hpp \
- /usr/include/boost/detail/numeric_traits.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Iterator_range.h \
- /usr/include/boost/foreach.hpp /usr/include/boost/mpl/logical.hpp \
- /usr/include/boost/noncopyable.hpp \
- /usr/include/boost/utility/addressof.hpp \
- /usr/include/boost/foreach_fwd.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Cartesian_converter_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/Dynamic_property_map.h \
- /usr/include/boost/graph/graph_traits.hpp \
- /usr/include/boost/pending/property.hpp \
- /usr/include/boost/type_traits.hpp \
- /usr/include/boost/type_traits/aligned_storage.hpp \
- /usr/include/boost/type_traits/type_with_alignment.hpp \
- /usr/include/boost/type_traits/common_type.hpp \
- /usr/include/boost/type_traits/detail/mp_defer.hpp \
- /usr/include/boost/type_traits/copy_cv.hpp \
- /usr/include/boost/type_traits/copy_cv_ref.hpp \
- /usr/include/boost/type_traits/copy_reference.hpp \
- /usr/include/boost/type_traits/disjunction.hpp \
- /usr/include/boost/type_traits/extent.hpp \
- /usr/include/boost/type_traits/floating_point_promotion.hpp \
- /usr/include/boost/type_traits/has_bit_and.hpp \
- /usr/include/boost/type_traits/has_bit_and_assign.hpp \
- /usr/include/boost/type_traits/has_bit_or.hpp \
- /usr/include/boost/type_traits/has_bit_or_assign.hpp \
- /usr/include/boost/type_traits/has_bit_xor.hpp \
- /usr/include/boost/type_traits/has_bit_xor_assign.hpp \
- /usr/include/boost/type_traits/has_complement.hpp \
- /usr/include/boost/type_traits/detail/has_prefix_operator.hpp \
- /usr/include/boost/type_traits/has_dereference.hpp \
- /usr/include/boost/type_traits/has_divides.hpp \
- /usr/include/boost/type_traits/has_divides_assign.hpp \
- /usr/include/boost/type_traits/has_equal_to.hpp \
- /usr/include/boost/type_traits/has_greater.hpp \
- /usr/include/boost/type_traits/has_greater_equal.hpp \
- /usr/include/boost/type_traits/has_left_shift_assign.hpp \
- /usr/include/boost/type_traits/has_less.hpp \
- /usr/include/boost/type_traits/has_less_equal.hpp \
- /usr/include/boost/type_traits/has_logical_and.hpp \
- /usr/include/boost/type_traits/has_logical_not.hpp \
- /usr/include/boost/type_traits/has_logical_or.hpp \
- /usr/include/boost/type_traits/has_modulus.hpp \
- /usr/include/boost/type_traits/has_modulus_assign.hpp \
- /usr/include/boost/type_traits/has_multiplies.hpp \
- /usr/include/boost/type_traits/has_multiplies_assign.hpp \
- /usr/include/boost/type_traits/has_negate.hpp \
- /usr/include/boost/type_traits/has_new_operator.hpp \
- /usr/include/boost/type_traits/has_not_equal_to.hpp \
- /usr/include/boost/type_traits/has_nothrow_assign.hpp \
- /usr/include/boost/type_traits/is_assignable.hpp \
- /usr/include/boost/type_traits/has_nothrow_constructor.hpp \
- /usr/include/boost/type_traits/is_default_constructible.hpp \
- /usr/include/boost/type_traits/has_nothrow_copy.hpp \
- /usr/include/boost/type_traits/is_copy_constructible.hpp \
- /usr/include/boost/type_traits/is_constructible.hpp \
- /usr/include/boost/type_traits/is_destructible.hpp \
- /usr/include/boost/type_traits/has_nothrow_destructor.hpp \
- /usr/include/boost/type_traits/has_trivial_destructor.hpp \
- /usr/include/boost/type_traits/has_post_decrement.hpp \
- /usr/include/boost/type_traits/detail/has_postfix_operator.hpp \
- /usr/include/boost/type_traits/has_post_increment.hpp \
- /usr/include/boost/type_traits/has_pre_decrement.hpp \
- /usr/include/boost/type_traits/has_pre_increment.hpp \
- /usr/include/boost/type_traits/has_right_shift_assign.hpp \
- /usr/include/boost/type_traits/has_trivial_assign.hpp \
- /usr/include/boost/type_traits/has_trivial_constructor.hpp \
- /usr/include/boost/type_traits/has_trivial_copy.hpp \
- /usr/include/boost/type_traits/has_trivial_move_assign.hpp \
- /usr/include/boost/type_traits/has_trivial_move_constructor.hpp \
- /usr/include/boost/type_traits/has_unary_minus.hpp \
- /usr/include/boost/type_traits/has_unary_plus.hpp \
- /usr/include/boost/type_traits/has_virtual_destructor.hpp \
- /usr/include/boost/type_traits/is_complex.hpp \
- /usr/include/boost/type_traits/is_compound.hpp \
- /usr/include/boost/type_traits/is_fundamental.hpp \
- /usr/include/boost/type_traits/is_copy_assignable.hpp \
- /usr/include/boost/type_traits/is_noncopyable.hpp \
- /usr/include/boost/type_traits/is_empty.hpp \
- /usr/include/boost/type_traits/is_final.hpp \
- /usr/include/boost/type_traits/is_list_constructible.hpp \
- /usr/include/boost/type_traits/is_member_object_pointer.hpp \
- /usr/include/boost/type_traits/is_nothrow_move_assignable.hpp \
- /usr/include/boost/type_traits/is_nothrow_move_constructible.hpp \
- /usr/include/boost/type_traits/is_nothrow_swappable.hpp \
- /usr/include/boost/type_traits/detail/is_swappable_cxx_11.hpp \
- /usr/include/boost/type_traits/is_object.hpp \
- /usr/include/boost/type_traits/is_polymorphic.hpp \
- /usr/include/boost/type_traits/is_scoped_enum.hpp \
- /usr/include/boost/type_traits/is_stateless.hpp \
- /usr/include/boost/type_traits/is_swappable.hpp \
- /usr/include/boost/type_traits/is_trivially_copyable.hpp \
- /usr/include/boost/type_traits/is_unscoped_enum.hpp \
- /usr/include/boost/type_traits/is_virtual_base_of.hpp \
- /usr/include/boost/type_traits/make_signed.hpp \
- /usr/include/boost/type_traits/rank.hpp \
- /usr/include/boost/type_traits/remove_all_extents.hpp \
- /usr/include/boost/type_traits/remove_cv_ref.hpp \
- /usr/include/boost/type_traits/integral_promotion.hpp \
- /usr/include/boost/type_traits/promote.hpp \
- /usr/include/boost/pending/detail/property.hpp \
- /usr/include/boost/type_traits/same_traits.hpp \
- /usr/include/boost/graph/properties.hpp \
- /usr/include/boost/graph/property_maps/constant_property_map.hpp \
- /usr/include/boost/graph/property_maps/null_property_map.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/iterator.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Dimension.h \
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/subdivision_hosts_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/internal/subdivision_hosts_impl_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/internal/Euler_extensions.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/Euler_operations.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/helpers.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/iterator.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/helpers.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/Has_member_clear.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/function_objects.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Verbose_ostream.h \
- /usr/include/boost/container/small_vector.hpp \
- /usr/include/boost/container/detail/config_begin.hpp \
- /usr/include/boost/container/detail/workaround.hpp \
- /usr/include/boost/container/vector.hpp \
- /usr/include/boost/container/allocator_traits.hpp \
- /usr/include/boost/container/detail/mpl.hpp \
- /usr/include/boost/move/detail/type_traits.hpp \
- /usr/include/boost/move/detail/config_begin.hpp \
- /usr/include/boost/move/detail/workaround.hpp \
- /usr/include/boost/move/detail/meta_utils.hpp \
- /usr/include/boost/move/detail/meta_utils_core.hpp \
- /usr/include/boost/move/detail/addressof.hpp \
- /usr/include/boost/move/detail/config_end.hpp \
- /usr/include/boost/intrusive/detail/mpl.hpp \
- /usr/include/boost/intrusive/detail/config_begin.hpp \
- /usr/include/boost/intrusive/detail/config_end.hpp \
- /usr/include/boost/container/detail/config_end.hpp \
- /usr/include/boost/container/detail/type_traits.hpp \
- /usr/include/boost/container/detail/placement_new.hpp \
- /usr/include/boost/intrusive/pointer_traits.hpp \
- /usr/include/boost/intrusive/detail/workaround.hpp \
- /usr/include/boost/intrusive/pointer_rebind.hpp \
- /usr/include/boost/move/detail/pointer_element.hpp \
- /usr/include/boost/move/utility_core.hpp \
- /usr/include/boost/move/core.hpp \
- /usr/include/boost/intrusive/detail/has_member_function_callable_with.hpp \
- /usr/include/boost/move/detail/fwd_macros.hpp \
- /usr/include/boost/container/new_allocator.hpp \
- /usr/include/boost/container/throw_exception.hpp \
- /usr/include/boost/container/options.hpp \
- /usr/include/boost/intrusive/pack_options.hpp \
- /usr/include/boost/container/detail/advanced_insert_int.hpp \
- /usr/include/boost/container/detail/copy_move_algo.hpp \
- /usr/include/boost/container/detail/iterator.hpp \
- /usr/include/boost/intrusive/detail/iterator.hpp \
- /usr/include/boost/intrusive/detail/std_fwd.hpp \
- /usr/include/boost/move/detail/iterator_traits.hpp \
- /usr/include/boost/move/detail/iterator_to_raw_pointer.hpp \
- /usr/include/boost/move/detail/to_raw_pointer.hpp \
- /usr/include/boost/container/detail/construct_in_place.hpp \
- /usr/include/boost/container/detail/iterators.hpp \
- /usr/include/boost/container/detail/value_init.hpp \
- /usr/include/boost/intrusive/detail/reverse_iterator.hpp \
- /usr/include/boost/move/detail/reverse_iterator.hpp \
- /usr/include/boost/container/detail/variadic_templates_tools.hpp \
- /usr/include/boost/container/detail/destroyers.hpp \
- /usr/include/boost/container/detail/version_type.hpp \
- /usr/include/boost/move/adl_move_swap.hpp \
- /usr/include/boost/move/iterator.hpp /usr/include/boost/move/traits.hpp \
- /usr/include/boost/move/detail/force_ptr.hpp \
- /usr/include/boost/container/detail/algorithm.hpp \
- /usr/include/boost/intrusive/detail/algorithm.hpp \
- /usr/include/boost/container/detail/alloc_helpers.hpp \
- /usr/include/boost/container/detail/allocation_type.hpp \
- /usr/include/boost/container/detail/next_capacity.hpp \
- /usr/include/boost/container/detail/min_max.hpp \
- /usr/include/boost/container/detail/value_functors.hpp \
- /usr/include/boost/intrusive/detail/value_functors.hpp \
- /usr/include/boost/move/detail/move_helpers.hpp \
- /usr/include/boost/move/algo/adaptive_merge.hpp \
- /usr/include/boost/move/algo/detail/adaptive_sort_merge.hpp \
- /usr/include/boost/move/algo/move.hpp \
- /usr/include/boost/move/algo/detail/merge.hpp \
- /usr/include/boost/move/algo/detail/basic_op.hpp \
- /usr/include/boost/move/detail/destruct_n.hpp \
- /usr/include/boost/move/algo/predicate.hpp \
- /usr/include/boost/move/algo/detail/search.hpp \
- /usr/include/boost/move/algo/detail/insertion_sort.hpp \
- /usr/include/boost/move/detail/placement_new.hpp \
- /usr/include/boost/move/algo/detail/merge_sort.hpp \
- /usr/include/boost/move/algo/detail/heap_sort.hpp \
- /usr/include/boost/move/algo/detail/is_sorted.hpp \
- /usr/include/boost/move/algo/unique.hpp \
- /usr/include/boost/move/algo/detail/set_difference.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/copy_face_graph.h \
- /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian_converter.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/NT_converter.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Enum_converter.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Bbox_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Bbox_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Return_base_tag.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Type_mapper.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/interface_macros.h \
- /usr/include/boost/mpl/transform.hpp /usr/include/boost/mpl/fold.hpp \
- /usr/include/boost/mpl/begin_end.hpp \
- /usr/include/boost/mpl/begin_end_fwd.hpp \
- /usr/include/boost/mpl/aux_/begin_end_impl.hpp \
- /usr/include/boost/mpl/sequence_tag_fwd.hpp \
- /usr/include/boost/mpl/aux_/has_begin.hpp \
- /usr/include/boost/mpl/aux_/traits_lambda_spec.hpp \
- /usr/include/boost/mpl/sequence_tag.hpp \
- /usr/include/boost/mpl/O1_size.hpp \
- /usr/include/boost/mpl/O1_size_fwd.hpp \
- /usr/include/boost/mpl/aux_/O1_size_impl.hpp \
- /usr/include/boost/mpl/long.hpp /usr/include/boost/mpl/long_fwd.hpp \
- /usr/include/boost/mpl/aux_/has_size.hpp \
- /usr/include/boost/mpl/aux_/fold_impl.hpp \
- /usr/include/boost/mpl/deref.hpp \
- /usr/include/boost/mpl/aux_/msvc_type.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/fold_impl.hpp \
- /usr/include/boost/mpl/reverse_fold.hpp \
- /usr/include/boost/mpl/aux_/reverse_fold_impl.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/reverse_fold_impl.hpp \
- /usr/include/boost/mpl/pair_view.hpp \
- /usr/include/boost/mpl/iterator_category.hpp \
- /usr/include/boost/mpl/advance.hpp \
- /usr/include/boost/mpl/advance_fwd.hpp /usr/include/boost/mpl/negate.hpp \
- /usr/include/boost/mpl/aux_/advance_forward.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/advance_forward.hpp \
- /usr/include/boost/mpl/aux_/advance_backward.hpp \
- /usr/include/boost/mpl/prior.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/advance_backward.hpp \
- /usr/include/boost/mpl/distance.hpp \
- /usr/include/boost/mpl/distance_fwd.hpp \
- /usr/include/boost/mpl/iter_fold.hpp \
- /usr/include/boost/mpl/aux_/iter_fold_impl.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/iter_fold_impl.hpp \
- /usr/include/boost/mpl/iterator_range.hpp \
- /usr/include/boost/mpl/min_max.hpp /usr/include/boost/mpl/pair.hpp \
- /usr/include/boost/mpl/iterator_tags.hpp \
- /usr/include/boost/mpl/is_sequence.hpp \
- /usr/include/boost/mpl/aux_/inserter_algorithm.hpp \
- /usr/include/boost/mpl/back_inserter.hpp \
- /usr/include/boost/mpl/push_back.hpp \
- /usr/include/boost/mpl/push_back_fwd.hpp \
- /usr/include/boost/mpl/aux_/push_back_impl.hpp \
- /usr/include/boost/mpl/inserter.hpp \
- /usr/include/boost/mpl/front_inserter.hpp \
- /usr/include/boost/mpl/push_front.hpp \
- /usr/include/boost/mpl/push_front_fwd.hpp \
- /usr/include/boost/mpl/aux_/push_front_impl.hpp \
- /usr/include/boost/mpl/clear.hpp /usr/include/boost/mpl/clear_fwd.hpp \
- /usr/include/boost/mpl/aux_/clear_impl.hpp \
- /usr/include/boost/mpl/vector.hpp \
- /usr/include/boost/mpl/limits/vector.hpp \
- /usr/include/boost/mpl/vector/vector20.hpp \
- /usr/include/boost/mpl/vector/vector10.hpp \
- /usr/include/boost/mpl/vector/vector0.hpp \
- /usr/include/boost/mpl/vector/aux_/at.hpp \
- /usr/include/boost/mpl/at_fwd.hpp \
- /usr/include/boost/mpl/vector/aux_/tag.hpp \
- /usr/include/boost/mpl/aux_/config/typeof.hpp \
- /usr/include/boost/mpl/vector/aux_/front.hpp \
- /usr/include/boost/mpl/front_fwd.hpp \
- /usr/include/boost/mpl/vector/aux_/push_front.hpp \
- /usr/include/boost/mpl/vector/aux_/item.hpp \
- /usr/include/boost/mpl/vector/aux_/pop_front.hpp \
- /usr/include/boost/mpl/pop_front_fwd.hpp \
- /usr/include/boost/mpl/vector/aux_/push_back.hpp \
- /usr/include/boost/mpl/vector/aux_/pop_back.hpp \
- /usr/include/boost/mpl/pop_back_fwd.hpp \
- /usr/include/boost/mpl/vector/aux_/back.hpp \
- /usr/include/boost/mpl/back_fwd.hpp \
- /usr/include/boost/mpl/vector/aux_/clear.hpp \
- /usr/include/boost/mpl/vector/aux_/vector0.hpp \
- /usr/include/boost/mpl/vector/aux_/iterator.hpp \
- /usr/include/boost/mpl/plus.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/plus.hpp \
- /usr/include/boost/mpl/minus.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/minus.hpp \
- /usr/include/boost/mpl/vector/aux_/O1_size.hpp \
- /usr/include/boost/mpl/vector/aux_/size.hpp \
- /usr/include/boost/mpl/size_fwd.hpp \
- /usr/include/boost/mpl/vector/aux_/empty.hpp \
- /usr/include/boost/mpl/empty_fwd.hpp \
- /usr/include/boost/mpl/vector/aux_/begin_end.hpp \
- /usr/include/boost/mpl/vector/aux_/include_preprocessed.hpp \
- /usr/include/boost/mpl/vector/aux_/preprocessed/typeof_based/vector10.hpp \
- /usr/include/boost/mpl/vector/aux_/preprocessed/typeof_based/vector20.hpp \
- /usr/include/boost/mpl/aux_/preprocessed/gcc/vector.hpp \
- /usr/include/boost/mpl/remove.hpp /usr/include/boost/mpl/remove_if.hpp \
- /usr/include/boost/mpl/same_as.hpp \
- /usr/include/boost/mpl/aux_/lambda_spec.hpp /usr/include/c++/15/list \
- /usr/include/c++/15/bits/stl_list.h /usr/include/c++/15/bits/list.tcc \
- /home/helen-s-wilson/CGAL-6.1.1/Subdivision_method_3/include/CGAL/Subdivision_method_3/subdivision_masks_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/property_maps.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/generators.h \
- /home/helen-s-wilson/CGAL-6.1.1/Random_numbers/include/CGAL/Random.h \
- /usr/include/boost/random/uniform_smallint.hpp \
- /usr/include/boost/random/detail/config.hpp \
- /usr/include/boost/random/detail/operators.hpp \
- /usr/include/boost/random/detail/signed_unsigned_tools.hpp \
- /usr/include/boost/random/traits.hpp \
- /usr/include/boost/random/uniform_01.hpp \
- /usr/include/boost/random/detail/ptr_helper.hpp \
- /usr/include/boost/random/detail/disable_warnings.hpp \
- /usr/include/boost/random/detail/enable_warnings.hpp \
- /usr/include/boost/random/linear_congruential.hpp \
- /usr/include/boost/random/detail/const_mod.hpp \
- /usr/include/boost/random/detail/large_arithmetic.hpp \
- /usr/include/boost/random/detail/integer_log2.hpp \
- /usr/include/boost/integer/integer_log2.hpp \
- /usr/include/boost/core/bit.hpp \
- /usr/include/boost/random/detail/seed.hpp \
- /usr/include/boost/random/detail/seed_impl.hpp \
- /usr/include/boost/integer/integer_mask.hpp \
- /usr/include/boost/integer/static_log2.hpp \
- /usr/include/boost/random/detail/generator_bits.hpp \
- /usr/include/boost/random/uniform_int.hpp \
- /usr/include/boost/random/uniform_int_distribution.hpp \
- /usr/include/boost/random/detail/uniform_int_float.hpp \
- /usr/include/boost/random/uniform_real.hpp \
- /usr/include/boost/random/uniform_real_distribution.hpp \
- /usr/include/boost/random/variate_generator.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/Random_numbers/include/CGAL/Random_impl.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h \
- /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Simple_cartesian.h \
- /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Cartesian_base.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/basic_classes.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Bbox_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Dimension.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Bbox_3.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/representation_tags.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/global_functions.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/global_functions_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/user_classes.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Point_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Return_base_tag.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Weighted_point_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Vector_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Direction_2.h \
@@ -1527,6 +1157,12 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Weighted_point_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Handle_for.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/memory.h \
+ /usr/include/boost/tuple/tuple.hpp /usr/include/boost/ref.hpp \
+ /usr/include/boost/core/ref.hpp \
+ /usr/include/boost/tuple/detail/tuple_basic.hpp \
+ /usr/include/boost/type_traits/cv_traits.hpp \
+ /usr/include/boost/type_traits/add_cv.hpp \
+ /usr/include/boost/utility/swap.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Vector_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/constant.h \
  /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Direction_2.h \
@@ -1534,12 +1170,32 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/predicates/kernel_ftC2.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/algorithm.h \
  /usr/include/boost/random/random_number_generator.hpp \
- /usr/include/boost/random.hpp \
+ /usr/include/boost/random/uniform_int_distribution.hpp \
+ /usr/include/boost/random/detail/config.hpp \
+ /usr/include/boost/random/detail/operators.hpp \
+ /usr/include/boost/random/detail/uniform_int_float.hpp \
+ /usr/include/boost/random/detail/generator_bits.hpp \
+ /usr/include/boost/random/detail/disable_warnings.hpp \
+ /usr/include/boost/random/detail/enable_warnings.hpp \
+ /usr/include/boost/random/detail/signed_unsigned_tools.hpp \
+ /usr/include/boost/random/traits.hpp /usr/include/boost/random.hpp \
  /usr/include/boost/random/additive_combine.hpp \
+ /usr/include/boost/random/detail/seed.hpp \
+ /usr/include/boost/random/linear_congruential.hpp \
+ /usr/include/boost/random/detail/const_mod.hpp \
+ /usr/include/boost/random/detail/large_arithmetic.hpp \
+ /usr/include/boost/random/detail/integer_log2.hpp \
+ /usr/include/boost/integer/integer_log2.hpp \
+ /usr/include/boost/core/bit.hpp \
+ /usr/include/boost/random/detail/seed_impl.hpp \
+ /usr/include/boost/integer/integer_mask.hpp \
+ /usr/include/boost/integer/static_log2.hpp \
  /usr/include/boost/random/discard_block.hpp \
  /usr/include/boost/random/independent_bits.hpp \
  /usr/include/boost/random/inversive_congruential.hpp \
  /usr/include/boost/random/lagged_fibonacci.hpp \
+ /usr/include/boost/random/uniform_01.hpp \
+ /usr/include/boost/random/detail/ptr_helper.hpp \
  /usr/include/boost/random/detail/generator_seed_seq.hpp \
  /usr/include/boost/random/linear_feedback_shift.hpp \
  /usr/include/boost/random/mersenne_twister.hpp \
@@ -1554,6 +1210,7 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/random/xor_combine.hpp \
  /usr/include/boost/random/generate_canonical.hpp \
  /usr/include/boost/random/seed_seq.hpp \
+ /usr/include/boost/random/variate_generator.hpp \
  /usr/include/boost/random/bernoulli_distribution.hpp \
  /usr/include/boost/random/beta_distribution.hpp \
  /usr/include/boost/random/gamma_distribution.hpp \
@@ -1569,17 +1226,23 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/random/fisher_f_distribution.hpp \
  /usr/include/boost/random/geometric_distribution.hpp \
  /usr/include/boost/random/hyperexponential_distribution.hpp \
+ /usr/include/boost/type_traits/has_pre_increment.hpp \
+ /usr/include/boost/type_traits/detail/has_prefix_operator.hpp \
  /usr/include/boost/random/laplace_distribution.hpp \
  /usr/include/boost/random/lognormal_distribution.hpp \
  /usr/include/boost/random/normal_distribution.hpp \
  /usr/include/boost/random/negative_binomial_distribution.hpp \
  /usr/include/boost/random/poisson_distribution.hpp \
  /usr/include/boost/random/non_central_chi_squared_distribution.hpp \
+ /usr/include/boost/random/uniform_real_distribution.hpp \
  /usr/include/boost/random/piecewise_constant_distribution.hpp \
+ /usr/include/boost/random/uniform_real.hpp \
  /usr/include/boost/random/piecewise_linear_distribution.hpp \
  /usr/include/boost/random/student_t_distribution.hpp \
  /usr/include/boost/random/triangle_distribution.hpp \
+ /usr/include/boost/random/uniform_int.hpp \
  /usr/include/boost/random/uniform_on_sphere.hpp \
+ /usr/include/boost/random/uniform_smallint.hpp \
  /usr/include/boost/random/weibull_distribution.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/predicates/sign_of_determinant.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/determinant.h \
@@ -1697,6 +1360,8 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Segment_2_Segment_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/predicates_on_points_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Line_2_Line_2.h \
+ /usr/include/c++/15/list /usr/include/c++/15/bits/stl_list.h \
+ /usr/include/c++/15/bits/list.tcc \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Circle_2_Circle_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Circle_2_Line_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_2/include/CGAL/Intersections_2/Circle_2_Point_2.h \
@@ -1884,10 +1549,83 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/Triangle_3_Triangle_3.h \
  /home/helen-s-wilson/CGAL-6.1.1/Intersections_3/include/CGAL/Intersections_3/internal/Triangle_3_Triangle_3_intersection.h \
  /usr/include/boost/container/flat_set.hpp \
+ /usr/include/boost/container/detail/config_begin.hpp \
+ /usr/include/boost/container/detail/workaround.hpp \
+ /usr/include/boost/container/allocator_traits.hpp \
+ /usr/include/boost/container/detail/mpl.hpp \
+ /usr/include/boost/move/detail/type_traits.hpp \
+ /usr/include/boost/move/detail/config_begin.hpp \
+ /usr/include/boost/move/detail/workaround.hpp \
+ /usr/include/boost/move/detail/meta_utils.hpp \
+ /usr/include/boost/move/detail/meta_utils_core.hpp \
+ /usr/include/boost/move/detail/addressof.hpp \
+ /usr/include/boost/move/detail/config_end.hpp \
+ /usr/include/boost/intrusive/detail/mpl.hpp \
+ /usr/include/boost/intrusive/detail/config_begin.hpp \
+ /usr/include/boost/intrusive/detail/config_end.hpp \
+ /usr/include/boost/container/detail/config_end.hpp \
+ /usr/include/boost/container/detail/type_traits.hpp \
+ /usr/include/boost/container/detail/placement_new.hpp \
+ /usr/include/boost/intrusive/pointer_traits.hpp \
+ /usr/include/boost/intrusive/detail/workaround.hpp \
+ /usr/include/boost/intrusive/pointer_rebind.hpp \
+ /usr/include/boost/move/detail/pointer_element.hpp \
+ /usr/include/boost/move/utility_core.hpp \
+ /usr/include/boost/move/core.hpp \
+ /usr/include/boost/intrusive/detail/has_member_function_callable_with.hpp \
+ /usr/include/boost/move/detail/fwd_macros.hpp \
+ /usr/include/boost/container/new_allocator.hpp \
+ /usr/include/boost/container/throw_exception.hpp \
  /usr/include/boost/container/detail/flat_tree.hpp \
  /usr/include/boost/container/detail/pair.hpp \
  /usr/include/boost/container/detail/is_pair.hpp \
+ /usr/include/boost/container/detail/variadic_templates_tools.hpp \
+ /usr/include/boost/move/adl_move_swap.hpp \
  /usr/include/boost/intrusive/detail/minimal_pair_header.hpp \
+ /usr/include/boost/container/vector.hpp \
+ /usr/include/boost/container/options.hpp \
+ /usr/include/boost/intrusive/pack_options.hpp \
+ /usr/include/boost/container/detail/advanced_insert_int.hpp \
+ /usr/include/boost/container/detail/copy_move_algo.hpp \
+ /usr/include/boost/container/detail/iterator.hpp \
+ /usr/include/boost/intrusive/detail/iterator.hpp \
+ /usr/include/boost/intrusive/detail/std_fwd.hpp \
+ /usr/include/boost/move/detail/iterator_traits.hpp \
+ /usr/include/boost/move/detail/iterator_to_raw_pointer.hpp \
+ /usr/include/boost/move/detail/to_raw_pointer.hpp \
+ /usr/include/boost/container/detail/construct_in_place.hpp \
+ /usr/include/boost/container/detail/iterators.hpp \
+ /usr/include/boost/container/detail/value_init.hpp \
+ /usr/include/boost/intrusive/detail/reverse_iterator.hpp \
+ /usr/include/boost/move/detail/reverse_iterator.hpp \
+ /usr/include/boost/container/detail/destroyers.hpp \
+ /usr/include/boost/container/detail/version_type.hpp \
+ /usr/include/boost/move/iterator.hpp /usr/include/boost/move/traits.hpp \
+ /usr/include/boost/move/detail/force_ptr.hpp \
+ /usr/include/boost/container/detail/algorithm.hpp \
+ /usr/include/boost/intrusive/detail/algorithm.hpp \
+ /usr/include/boost/container/detail/alloc_helpers.hpp \
+ /usr/include/boost/container/detail/allocation_type.hpp \
+ /usr/include/boost/container/detail/next_capacity.hpp \
+ /usr/include/boost/container/detail/min_max.hpp \
+ /usr/include/boost/container/detail/value_functors.hpp \
+ /usr/include/boost/intrusive/detail/value_functors.hpp \
+ /usr/include/boost/move/detail/move_helpers.hpp \
+ /usr/include/boost/move/algo/adaptive_merge.hpp \
+ /usr/include/boost/move/algo/detail/adaptive_sort_merge.hpp \
+ /usr/include/boost/move/algo/move.hpp \
+ /usr/include/boost/move/algo/detail/merge.hpp \
+ /usr/include/boost/move/algo/detail/basic_op.hpp \
+ /usr/include/boost/move/detail/destruct_n.hpp \
+ /usr/include/boost/move/algo/predicate.hpp \
+ /usr/include/boost/move/algo/detail/search.hpp \
+ /usr/include/boost/move/algo/detail/insertion_sort.hpp \
+ /usr/include/boost/move/detail/placement_new.hpp \
+ /usr/include/boost/move/algo/detail/merge_sort.hpp \
+ /usr/include/boost/move/algo/detail/heap_sort.hpp \
+ /usr/include/boost/move/algo/detail/is_sorted.hpp \
+ /usr/include/boost/move/algo/unique.hpp \
+ /usr/include/boost/move/algo/detail/set_difference.hpp \
  /usr/include/boost/container/detail/is_sorted.hpp \
  /usr/include/boost/container/detail/is_contiguous_container.hpp \
  /usr/include/boost/container/detail/is_container.hpp \
@@ -1899,299 +1637,132 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/move/algo/detail/pdqsort.hpp \
  /usr/include/boost/intrusive/detail/minimal_less_equal_header.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Type_equality_wrapper.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Surface_mesh/Surface_mesh_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/3MF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/read_3mf.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/write_3mf.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/helpers.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/Scanner_OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_scanner_OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/binary_file_io.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_extended_OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_extended_OFF_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_OFF_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_writer_OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/generic_copy_OFF.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Generic_writer.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_builder.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_printer.h \
- /usr/include/boost/container/flat_map.hpp \
- /usr/include/boost/container/detail/container_or_allocator_rebind.hpp \
- /usr/include/boost/container/detail/container_rebind.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/PLY.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Exact_predicates_inexact_constructions_kernel.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Exact_kernel_selector.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Simple_homogeneous.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Homogeneous_base.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Aff_transformationH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/DirectionH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/predicates_on_directionsH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/PointH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/VectorH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_d/include/CGAL/Kernel_d/Cartesian_const_iterator_d.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/predicates_on_pointsH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Iso_rectangleH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/LineH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Weighted_point_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Data_accessorH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/ConicHPA2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Aff_transformationH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/DirectionH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Iso_cuboidH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/PlaneH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/PointH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Weighted_point_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/RayH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/SphereH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/predicates_on_pointsH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/VectorH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/basic_constructionsH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/distance_predicatesH2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/basic_constructionsH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/distance_predicatesH3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/function_objects.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Number_types/internal/Exact_type_selector.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/MP_Float.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Sqrt_extension_type.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Interval_arithmetic.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension_fwd.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Algebraic_structure_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Real_embeddable_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Fraction_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Coercion_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Modular_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Scalar_factor_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Algebraic_extension_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Chinese_remainder_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Algebraic_foundations/include/CGAL/Chinese_remainder_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Algebraic_foundations/include/CGAL/extended_euclidean_algorithm.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/io.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Get_arithmetic_kernel.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/convert_to_bfi.h \
- /home/helen-s-wilson/CGAL-6.1.1/Interval_support/include/CGAL/convert_to_bfi.h \
- /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Cache.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Wang_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Eigen_NumTraits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/MP_Float_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/MP_Float_arithmetic_kernel.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/cpp_float.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/boost_mp.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/boost_mp_type.h \
- /usr/include/boost/multiprecision/gmp.hpp \
- /usr/include/boost/multiprecision/debug_adaptor.hpp \
- /usr/include/boost/multiprecision/traits/extract_exponent_type.hpp \
- /usr/include/boost/multiprecision/detail/atomic.hpp \
- /usr/include/boost/multiprecision/detail/string_helpers.hpp \
- /usr/include/boost/math/special_functions/asinh.hpp \
- /usr/include/boost/math/special_functions/sqrt1pm1.hpp \
- /usr/include/boost/math/special_functions/log1p.hpp \
- /usr/include/boost/math/tools/series.hpp \
- /usr/include/boost/math/tools/big_constant.hpp \
- /usr/include/boost/math/special_functions/expm1.hpp \
- /usr/include/boost/math/special_functions/acosh.hpp \
- /usr/include/boost/math/special_functions/atanh.hpp \
- /usr/include/boost/math/special_functions/gamma.hpp \
- /usr/include/boost/math/tools/fraction.hpp \
- /usr/include/boost/math/special_functions/powm1.hpp \
- /usr/include/boost/math/special_functions/lanczos.hpp \
- /usr/include/boost/math/special_functions/detail/lanczos_sse2.hpp \
- /usr/include/boost/math/special_functions/detail/igamma_large.hpp \
- /usr/include/boost/math/special_functions/detail/unchecked_factorial.hpp \
- /usr/include/boost/math/special_functions/detail/lgamma_small.hpp \
- /usr/include/boost/math/special_functions/bernoulli.hpp \
- /usr/include/boost/math/special_functions/detail/unchecked_bernoulli.hpp \
- /usr/include/boost/math/special_functions/detail/bernoulli_details.hpp \
- /usr/include/boost/math/tools/atomic.hpp \
- /usr/include/boost/math/tools/toms748_solve.hpp \
- /usr/include/c++/15/mutex /usr/include/c++/15/bits/std_mutex.h \
- /usr/include/c++/15/bits/unique_lock.h \
- /usr/include/boost/math/special_functions/polygamma.hpp \
- /usr/include/boost/math/special_functions/factorials.hpp \
- /usr/include/boost/math/special_functions/detail/polygamma.hpp \
- /usr/include/boost/math/special_functions/zeta.hpp \
- /usr/include/boost/math/special_functions/sin_pi.hpp \
- /usr/include/boost/math/special_functions/digamma.hpp \
- /usr/include/boost/math/special_functions/cos_pi.hpp \
- /usr/include/boost/math/special_functions/pow.hpp \
- /usr/include/boost/math/special_functions/trigamma.hpp \
- /usr/include/boost/math/special_functions/detail/igamma_inverse.hpp \
- /usr/include/boost/math/tools/tuple.hpp \
- /usr/include/boost/math/tools/roots.hpp \
- /usr/include/boost/math/special_functions/detail/gamma_inva.hpp \
- /usr/include/boost/math/special_functions/erf.hpp \
- /usr/include/boost/math/special_functions/detail/erf_inv.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/BOOST_MP_arithmetic_kernel.h \
- /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/CORE_arithmetic_kernel.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_BigFloat.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_coercion_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CORE.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreDefs.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/extLong.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Config.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/auto_link/CORE.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/export/CORE.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/MemoryPool.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreAux.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreAux_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/extLong_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreDefs_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Timer.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Expr.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloat.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloatRep.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigRat.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigInt.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/RefCount.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloat_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/ExprRep.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Real.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/RealRep.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloat.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Real_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Filter.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/poly/Sturm.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/poly/Poly.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Promote.h \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/poly/Poly.tcc \
- /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Expr_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/Interval_support/include/CGAL/Bigfloat_interval_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_Expr.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_BigInt.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_BigRat.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmpz.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmp_coercion_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpz_type.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/gmp.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpzf_type.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpfr_type.h \
- /home/helen-s-wilson/CGAL-6.1.1/Algebraic_foundations/include/CGAL/ipower.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpfr_type_static.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpq_type.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmpq.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmpzf.h \
- /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/GMP_arithmetic_kernel.h \
- /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Mpzf.h \
- /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous_converter.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Static_filters.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/tools.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Orientation_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Static_filter_error.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Orientation_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Collinear_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Equal_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Equal_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_x_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_y_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Is_degenerate_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Angle_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Do_intersect_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Do_intersect_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Coplanar_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_y_at_x_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Side_of_oriented_circle_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Side_of_oriented_sphere_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_squared_radius_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_weighted_squared_radius_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Power_side_of_oriented_power_circle_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Power_side_of_oriented_power_sphere_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_distance_3.h \
- /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Converting_construction.h \
- /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Is_trivial_construction.h \
- /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Triangulation_structural_filtering_traits.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/PLY_reader.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/PLY_writer.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/read_ply_points.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/write_ply_points.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/io.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/3MF.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/GOCAD.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/GOCAD.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/INP.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OBJ.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OBJ.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OBJ/File_writer_wavefront.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OM.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/PLY.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/STL.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/STL.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/STL/STL_reader.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/VTK.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VTK.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VTK/VTK_reader.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VTK/VTK_writer.h \
- /usr/include/boost/range.hpp /usr/include/boost/range/metafunctions.hpp \
- /usr/include/boost/range/category.hpp \
- /usr/include/boost/range/reference.hpp \
- /usr/include/boost/range/pointer.hpp \
- /usr/include/boost/range/iterator_range.hpp \
- /usr/include/boost/range/iterator_range_io.hpp \
- /usr/include/boost/range/sub_range.hpp \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/WRL.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML/File_writer_VRML_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML/VRML_2_ostream.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML/VRML_1_ostream.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OI.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OI/File_writer_inventor.h \
- /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OI/Inventor_ostream.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/polygon_mesh_io.h \
- /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/IO/polygon_mesh_io.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/Properties.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/graph_traits_Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/properties_Surface_mesh.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/properties_Surface_mesh_time_stamp.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/properties_Surface_mesh_features.h \
- /home/helen-s-wilson/CGAL-6.1.1/Hash_map/include/CGAL/Handle_hash_function.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2_algorithms.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_algorithms_impl.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_simplicity.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_vertex_circulator.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_edge_iterator.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_edge_circulator.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_impl.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/compute_normal.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/Compute_normal.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon_mesh_processing/include/CGAL/Polygon_mesh_processing/transform.h \
- /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Polygon_mesh_processing/core.h \
- /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/draw_surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/interface_macros.h \
  /home/helen-s-wilson/CGAL-6.1.1/Basic_viewer/include/CGAL/Graphics_scene.h \
  /usr/include/c++/15/queue /usr/include/c++/15/deque \
  /usr/include/c++/15/bits/stl_deque.h /usr/include/c++/15/bits/deque.tcc \
  /usr/include/c++/15/bits/stl_queue.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian_converter.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Cartesian_converter_fwd.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/NT_converter.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Enum_converter.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel/Type_mapper.h \
+ /usr/include/boost/mpl/transform.hpp /usr/include/boost/mpl/fold.hpp \
+ /usr/include/boost/mpl/begin_end.hpp \
+ /usr/include/boost/mpl/begin_end_fwd.hpp \
+ /usr/include/boost/mpl/aux_/begin_end_impl.hpp \
+ /usr/include/boost/mpl/sequence_tag_fwd.hpp \
+ /usr/include/boost/mpl/aux_/has_begin.hpp \
+ /usr/include/boost/mpl/aux_/traits_lambda_spec.hpp \
+ /usr/include/boost/mpl/sequence_tag.hpp \
+ /usr/include/boost/mpl/O1_size.hpp \
+ /usr/include/boost/mpl/O1_size_fwd.hpp \
+ /usr/include/boost/mpl/aux_/O1_size_impl.hpp \
+ /usr/include/boost/mpl/long.hpp /usr/include/boost/mpl/long_fwd.hpp \
+ /usr/include/boost/mpl/aux_/has_size.hpp \
+ /usr/include/boost/mpl/aux_/fold_impl.hpp \
+ /usr/include/boost/mpl/deref.hpp \
+ /usr/include/boost/mpl/aux_/msvc_type.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/fold_impl.hpp \
+ /usr/include/boost/mpl/reverse_fold.hpp \
+ /usr/include/boost/mpl/aux_/reverse_fold_impl.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/reverse_fold_impl.hpp \
+ /usr/include/boost/mpl/pair_view.hpp \
+ /usr/include/boost/mpl/iterator_category.hpp \
+ /usr/include/boost/mpl/advance.hpp \
+ /usr/include/boost/mpl/advance_fwd.hpp /usr/include/boost/mpl/negate.hpp \
+ /usr/include/boost/mpl/aux_/advance_forward.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/advance_forward.hpp \
+ /usr/include/boost/mpl/aux_/advance_backward.hpp \
+ /usr/include/boost/mpl/prior.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/advance_backward.hpp \
+ /usr/include/boost/mpl/distance.hpp \
+ /usr/include/boost/mpl/distance_fwd.hpp \
+ /usr/include/boost/mpl/iter_fold.hpp \
+ /usr/include/boost/mpl/aux_/iter_fold_impl.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/iter_fold_impl.hpp \
+ /usr/include/boost/mpl/iterator_range.hpp \
+ /usr/include/boost/mpl/min_max.hpp /usr/include/boost/mpl/pair.hpp \
+ /usr/include/boost/mpl/iterator_tags.hpp \
+ /usr/include/boost/mpl/is_sequence.hpp \
+ /usr/include/boost/mpl/aux_/inserter_algorithm.hpp \
+ /usr/include/boost/mpl/back_inserter.hpp \
+ /usr/include/boost/mpl/push_back.hpp \
+ /usr/include/boost/mpl/push_back_fwd.hpp \
+ /usr/include/boost/mpl/aux_/push_back_impl.hpp \
+ /usr/include/boost/mpl/inserter.hpp \
+ /usr/include/boost/mpl/front_inserter.hpp \
+ /usr/include/boost/mpl/push_front.hpp \
+ /usr/include/boost/mpl/push_front_fwd.hpp \
+ /usr/include/boost/mpl/aux_/push_front_impl.hpp \
+ /usr/include/boost/mpl/clear.hpp /usr/include/boost/mpl/clear_fwd.hpp \
+ /usr/include/boost/mpl/aux_/clear_impl.hpp \
+ /usr/include/boost/mpl/vector.hpp \
+ /usr/include/boost/mpl/limits/vector.hpp \
+ /usr/include/boost/mpl/vector/vector20.hpp \
+ /usr/include/boost/mpl/vector/vector10.hpp \
+ /usr/include/boost/mpl/vector/vector0.hpp \
+ /usr/include/boost/mpl/vector/aux_/at.hpp \
+ /usr/include/boost/mpl/at_fwd.hpp \
+ /usr/include/boost/mpl/vector/aux_/tag.hpp \
+ /usr/include/boost/mpl/aux_/config/typeof.hpp \
+ /usr/include/boost/mpl/vector/aux_/front.hpp \
+ /usr/include/boost/mpl/front_fwd.hpp \
+ /usr/include/boost/mpl/vector/aux_/push_front.hpp \
+ /usr/include/boost/mpl/vector/aux_/item.hpp \
+ /usr/include/boost/mpl/vector/aux_/pop_front.hpp \
+ /usr/include/boost/mpl/pop_front_fwd.hpp \
+ /usr/include/boost/mpl/vector/aux_/push_back.hpp \
+ /usr/include/boost/mpl/vector/aux_/pop_back.hpp \
+ /usr/include/boost/mpl/pop_back_fwd.hpp \
+ /usr/include/boost/mpl/vector/aux_/back.hpp \
+ /usr/include/boost/mpl/back_fwd.hpp \
+ /usr/include/boost/mpl/vector/aux_/clear.hpp \
+ /usr/include/boost/mpl/vector/aux_/vector0.hpp \
+ /usr/include/boost/mpl/vector/aux_/iterator.hpp \
+ /usr/include/boost/mpl/plus.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/plus.hpp \
+ /usr/include/boost/mpl/minus.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/minus.hpp \
+ /usr/include/boost/mpl/vector/aux_/O1_size.hpp \
+ /usr/include/boost/mpl/vector/aux_/size.hpp \
+ /usr/include/boost/mpl/size_fwd.hpp \
+ /usr/include/boost/mpl/vector/aux_/empty.hpp \
+ /usr/include/boost/mpl/empty_fwd.hpp \
+ /usr/include/boost/mpl/vector/aux_/begin_end.hpp \
+ /usr/include/boost/mpl/vector/aux_/include_preprocessed.hpp \
+ /usr/include/boost/mpl/vector/aux_/preprocessed/typeof_based/vector10.hpp \
+ /usr/include/boost/mpl/vector/aux_/preprocessed/typeof_based/vector20.hpp \
+ /usr/include/boost/mpl/aux_/preprocessed/gcc/vector.hpp \
+ /usr/include/boost/mpl/logical.hpp /usr/include/boost/mpl/remove.hpp \
+ /usr/include/boost/mpl/remove_if.hpp /usr/include/boost/mpl/same_as.hpp \
+ /usr/include/boost/mpl/aux_/lambda_spec.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Constrained_Delaunay_triangulation_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Triangulation_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Constrained_triangulation_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/iterator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Circulator/include/CGAL/circulator_bases.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Iterator_range.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/tuple.h \
+ /usr/include/boost/foreach.hpp /usr/include/boost/noncopyable.hpp \
+ /usr/include/boost/utility/addressof.hpp \
+ /usr/include/boost/foreach_fwd.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/function_objects.h \
  /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/Triangulation_utils_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/TDS_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/Triangulation_data_structure_2.h \
  /usr/include/c++/15/stack /usr/include/c++/15/bits/stl_stack.h \
  /home/helen-s-wilson/CGAL-6.1.1/Hash_map/include/CGAL/Unique_hash_map.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Hash_map/include/CGAL/Handle_hash_function.h \
  /home/helen-s-wilson/CGAL-6.1.1/Hash_map/include/CGAL/Hash_map/internal/chained_map.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Compact_container.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Default.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/CC_safe_handle.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Time_stamper.h \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_timestamp.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Has_member.h \
  /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/Triangulation_ds_face_base_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/Dummy_tds_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/Triangulation_ds_vertex_base_2.h \
@@ -2218,8 +1789,42 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Spatial_sorting/include/CGAL/Spatial_sort_traits_adapter_2.h \
  /usr/include/boost/call_traits.hpp \
  /usr/include/boost/detail/call_traits.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/property_map.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/value_type_traits.h \
+ /usr/include/boost/property_map/property_map.hpp \
+ /usr/include/boost/concept_archetype.hpp \
+ /usr/include/boost/property_map/vector_property_map.hpp \
+ /usr/include/boost/smart_ptr/shared_ptr.hpp \
+ /usr/include/boost/smart_ptr/detail/requires_cxx11.hpp \
+ /usr/include/boost/smart_ptr/detail/shared_count.hpp \
+ /usr/include/boost/smart_ptr/bad_weak_ptr.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_counted_base.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_has_gcc_intrinsics.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_has_sync_intrinsics.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_counted_base_gcc_atomic.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_typeinfo_.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_counted_impl.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_noexcept.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_disable_deprecated.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_convertible.hpp \
+ /usr/include/boost/smart_ptr/detail/sp_nullptr_t.hpp \
+ /usr/include/boost/smart_ptr/detail/spinlock_pool.hpp \
+ /usr/include/boost/smart_ptr/detail/spinlock.hpp \
+ /usr/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp \
+ /usr/include/boost/smart_ptr/detail/yield_k.hpp \
+ /usr/include/boost/core/yield_primitives.hpp \
+ /usr/include/boost/core/detail/sp_thread_pause.hpp \
+ /usr/include/boost/core/detail/sp_thread_yield.hpp \
+ /usr/include/boost/core/detail/sp_thread_sleep.hpp \
+ /usr/include/boost/smart_ptr/detail/operator_bool.hpp \
+ /usr/include/boost/smart_ptr/detail/local_sp_deleter.hpp \
+ /usr/include/boost/smart_ptr/detail/local_counted_base.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/boost/iterator/counting_iterator.hpp \
+ /usr/include/boost/iterator/counting_iterator.hpp \
+ /usr/include/boost/detail/numeric_traits.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel_23/internal/Projection_traits_3.h \
  /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Kernel_23/internal/Has_boolean_tags.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Triangulation_structural_filtering_traits.h \
  /usr/include/boost/iterator/zip_iterator.hpp \
  /usr/include/boost/iterator/minimum_category.hpp \
  /usr/include/boost/fusion/adapted/boost_tuple.hpp \
@@ -2255,6 +1860,7 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/fusion/iterator/deref.hpp \
  /usr/include/boost/fusion/sequence/intrinsic/begin.hpp \
  /usr/include/boost/mpl/empty_base.hpp \
+ /usr/include/boost/type_traits/is_empty.hpp \
  /usr/include/boost/fusion/sequence/intrinsic_fwd.hpp \
  /usr/include/boost/fusion/support/is_sequence.hpp \
  /usr/include/boost/fusion/support/is_segmented.hpp \
@@ -2437,6 +2043,7 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/mpl/joint_view.hpp \
  /usr/include/boost/mpl/aux_/joint_iter.hpp \
  /usr/include/boost/mpl/aux_/iter_push_front.hpp \
+ /usr/include/boost/type_traits/same_traits.hpp \
  /usr/include/boost/fusion/algorithm/transformation/insert_range.hpp \
  /usr/include/boost/fusion/mpl/pop_back.hpp \
  /usr/include/boost/mpl/pop_back.hpp \
@@ -2476,10 +2083,21 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/fusion/support/as_const.hpp \
  /usr/include/boost/fusion/sequence/comparison/enable_comparison.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/info_check.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/tools.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Constrained_triangulation_face_base_2.h \
  /usr/include/boost/iterator/filter_iterator.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_2/insert_constraints.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/type_traits/is_iterator.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Constrained_triangulation_plus_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Container_helper.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2_algorithms.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_algorithms_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_simplicity.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_vertex_circulator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_edge_iterator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_edge_circulator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/Polygon_2/Polygon_2_impl.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_2/internal/Polyline_constraint_hierarchy_2.h \
  /usr/include/boost/stl_interfaces/iterator_interface.hpp \
  /usr/include/boost/stl_interfaces/fwd.hpp \
@@ -2493,6 +2111,16 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/unordered/detail/foa/core.hpp \
  /usr/include/boost/core/allocator_traits.hpp \
  /usr/include/boost/core/empty_value.hpp \
+ /usr/include/boost/type_traits/has_trivial_constructor.hpp \
+ /usr/include/boost/type_traits/is_default_constructible.hpp \
+ /usr/include/boost/type_traits/has_trivial_copy.hpp \
+ /usr/include/boost/type_traits/is_copy_constructible.hpp \
+ /usr/include/boost/type_traits/is_constructible.hpp \
+ /usr/include/boost/type_traits/is_destructible.hpp \
+ /usr/include/boost/type_traits/has_trivial_assign.hpp \
+ /usr/include/boost/type_traits/is_assignable.hpp \
+ /usr/include/boost/type_traits/is_nothrow_swappable.hpp \
+ /usr/include/boost/type_traits/detail/is_swappable_cxx_11.hpp \
  /usr/include/boost/unordered/detail/narrow_cast.hpp \
  /usr/include/boost/unordered/detail/mulx.hpp \
  /usr/include/boost/unordered/hash_traits.hpp \
@@ -2533,10 +2161,91 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/intrusive/detail/tree_value_compare.hpp \
  /usr/include/boost/intrusive/detail/simple_disposers.hpp \
  /usr/include/boost/intrusive/detail/size_holder.hpp \
+ /usr/include/boost/range/iterator_range.hpp \
+ /usr/include/boost/range/iterator_range_io.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_2/internal/CTP2_subconstraint_graph.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/boost/graph/internal/graph_traits_2D_triangulation_helper.h \
  /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/boost/graph/internal/graph_traits_2D_TDS_helper.h \
  /usr/include/boost/iterator_adaptors.hpp \
+ /usr/include/boost/graph/graph_traits.hpp \
+ /usr/include/boost/pending/property.hpp \
+ /usr/include/boost/type_traits.hpp \
+ /usr/include/boost/type_traits/aligned_storage.hpp \
+ /usr/include/boost/type_traits/type_with_alignment.hpp \
+ /usr/include/boost/type_traits/common_type.hpp \
+ /usr/include/boost/type_traits/detail/mp_defer.hpp \
+ /usr/include/boost/type_traits/copy_cv.hpp \
+ /usr/include/boost/type_traits/copy_cv_ref.hpp \
+ /usr/include/boost/type_traits/copy_reference.hpp \
+ /usr/include/boost/type_traits/disjunction.hpp \
+ /usr/include/boost/type_traits/extent.hpp \
+ /usr/include/boost/type_traits/floating_point_promotion.hpp \
+ /usr/include/boost/type_traits/has_bit_and.hpp \
+ /usr/include/boost/type_traits/has_bit_and_assign.hpp \
+ /usr/include/boost/type_traits/has_bit_or.hpp \
+ /usr/include/boost/type_traits/has_bit_or_assign.hpp \
+ /usr/include/boost/type_traits/has_bit_xor.hpp \
+ /usr/include/boost/type_traits/has_bit_xor_assign.hpp \
+ /usr/include/boost/type_traits/has_complement.hpp \
+ /usr/include/boost/type_traits/has_dereference.hpp \
+ /usr/include/boost/type_traits/has_divides.hpp \
+ /usr/include/boost/type_traits/has_divides_assign.hpp \
+ /usr/include/boost/type_traits/has_equal_to.hpp \
+ /usr/include/boost/type_traits/has_greater.hpp \
+ /usr/include/boost/type_traits/has_greater_equal.hpp \
+ /usr/include/boost/type_traits/has_left_shift_assign.hpp \
+ /usr/include/boost/type_traits/has_less.hpp \
+ /usr/include/boost/type_traits/has_less_equal.hpp \
+ /usr/include/boost/type_traits/has_logical_and.hpp \
+ /usr/include/boost/type_traits/has_logical_not.hpp \
+ /usr/include/boost/type_traits/has_logical_or.hpp \
+ /usr/include/boost/type_traits/has_modulus.hpp \
+ /usr/include/boost/type_traits/has_modulus_assign.hpp \
+ /usr/include/boost/type_traits/has_multiplies.hpp \
+ /usr/include/boost/type_traits/has_multiplies_assign.hpp \
+ /usr/include/boost/type_traits/has_negate.hpp \
+ /usr/include/boost/type_traits/has_new_operator.hpp \
+ /usr/include/boost/type_traits/has_not_equal_to.hpp \
+ /usr/include/boost/type_traits/has_nothrow_assign.hpp \
+ /usr/include/boost/type_traits/has_nothrow_constructor.hpp \
+ /usr/include/boost/type_traits/has_nothrow_copy.hpp \
+ /usr/include/boost/type_traits/has_nothrow_destructor.hpp \
+ /usr/include/boost/type_traits/has_trivial_destructor.hpp \
+ /usr/include/boost/type_traits/has_post_decrement.hpp \
+ /usr/include/boost/type_traits/detail/has_postfix_operator.hpp \
+ /usr/include/boost/type_traits/has_post_increment.hpp \
+ /usr/include/boost/type_traits/has_pre_decrement.hpp \
+ /usr/include/boost/type_traits/has_right_shift_assign.hpp \
+ /usr/include/boost/type_traits/has_trivial_move_assign.hpp \
+ /usr/include/boost/type_traits/has_trivial_move_constructor.hpp \
+ /usr/include/boost/type_traits/has_unary_minus.hpp \
+ /usr/include/boost/type_traits/has_unary_plus.hpp \
+ /usr/include/boost/type_traits/has_virtual_destructor.hpp \
+ /usr/include/boost/type_traits/is_complex.hpp \
+ /usr/include/boost/type_traits/is_compound.hpp \
+ /usr/include/boost/type_traits/is_fundamental.hpp \
+ /usr/include/boost/type_traits/is_copy_assignable.hpp \
+ /usr/include/boost/type_traits/is_noncopyable.hpp \
+ /usr/include/boost/type_traits/is_final.hpp \
+ /usr/include/boost/type_traits/is_list_constructible.hpp \
+ /usr/include/boost/type_traits/is_member_object_pointer.hpp \
+ /usr/include/boost/type_traits/is_nothrow_move_assignable.hpp \
+ /usr/include/boost/type_traits/is_nothrow_move_constructible.hpp \
+ /usr/include/boost/type_traits/is_object.hpp \
+ /usr/include/boost/type_traits/is_polymorphic.hpp \
+ /usr/include/boost/type_traits/is_scoped_enum.hpp \
+ /usr/include/boost/type_traits/is_stateless.hpp \
+ /usr/include/boost/type_traits/is_swappable.hpp \
+ /usr/include/boost/type_traits/is_trivially_copyable.hpp \
+ /usr/include/boost/type_traits/is_unscoped_enum.hpp \
+ /usr/include/boost/type_traits/is_virtual_base_of.hpp \
+ /usr/include/boost/type_traits/make_signed.hpp \
+ /usr/include/boost/type_traits/rank.hpp \
+ /usr/include/boost/type_traits/remove_all_extents.hpp \
+ /usr/include/boost/type_traits/remove_cv_ref.hpp \
+ /usr/include/boost/type_traits/integral_promotion.hpp \
+ /usr/include/boost/type_traits/promote.hpp \
+ /usr/include/boost/pending/detail/property.hpp \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/split_graph_into_polylines.h \
  /usr/include/boost/graph/adjacency_list.hpp \
  /usr/include/boost/unordered_set.hpp \
@@ -2558,6 +2267,9 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/boost/graph/graph_mutability_traits.hpp \
  /usr/include/boost/graph/graph_selectors.hpp \
  /usr/include/boost/graph/detail/edge.hpp \
+ /usr/include/boost/graph/properties.hpp \
+ /usr/include/boost/graph/property_maps/constant_property_map.hpp \
+ /usr/include/boost/graph/property_maps/null_property_map.hpp \
  /usr/include/boost/graph/named_graph.hpp \
  /usr/include/boost/multi_index/hashed_index.hpp \
  /usr/include/boost/multi_index/detail/access_specifier.hpp \
@@ -2687,9 +2399,284 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate_with_state.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_face_base_with_info_2.h \
  /home/helen-s-wilson/CGAL-6.1.1/Triangulation_2/include/CGAL/Triangulation_vertex_base_with_info_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Random_numbers/include/CGAL/Random.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Random_numbers/include/CGAL/Random_impl.h \
  /home/helen-s-wilson/CGAL-6.1.1/Basic_viewer/include/CGAL/Buffer_for_vao.h \
  /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/GraphicsView.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Exact_predicates_inexact_constructions_kernel.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel_fwd.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_predicate.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Exact_kernel_selector.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Simple_homogeneous.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Homogeneous_base.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Aff_transformationH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/DirectionH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/predicates_on_directionsH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/PointH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/VectorH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_d/include/CGAL/Kernel_d/Cartesian_const_iterator_d.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/predicates_on_pointsH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Iso_rectangleH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/LineH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Weighted_point_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Data_accessorH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/ConicHPA2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Aff_transformationH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/DirectionH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Iso_cuboidH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/PlaneH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/PointH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/Weighted_point_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/RayH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/SphereH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/predicates_on_pointsH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/VectorH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/basic_constructionsH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/distance_predicatesH2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/basic_constructionsH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/distance_predicatesH3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous/function_objects.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Number_types/internal/Exact_type_selector.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/MP_Float.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Sqrt_extension_type.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Interval_arithmetic.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension_fwd.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Algebraic_structure_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Real_embeddable_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Fraction_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Coercion_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Modular_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Scalar_factor_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Algebraic_extension_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Chinese_remainder_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Algebraic_foundations/include/CGAL/Chinese_remainder_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Algebraic_foundations/include/CGAL/extended_euclidean_algorithm.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/io.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Get_arithmetic_kernel.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/convert_to_bfi.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Interval_support/include/CGAL/convert_to_bfi.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Cache.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Wang_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Sqrt_extension/Eigen_NumTraits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/MP_Float_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/MP_Float_arithmetic_kernel.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/cpp_float.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/boost_mp.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/boost_mp_type.h \
+ /usr/include/boost/multiprecision/gmp.hpp \
+ /usr/include/boost/multiprecision/debug_adaptor.hpp \
+ /usr/include/boost/multiprecision/traits/extract_exponent_type.hpp \
+ /usr/include/boost/multiprecision/detail/atomic.hpp \
+ /usr/include/boost/multiprecision/detail/string_helpers.hpp \
+ /usr/include/boost/math/special_functions/asinh.hpp \
+ /usr/include/boost/math/special_functions/sqrt1pm1.hpp \
+ /usr/include/boost/math/special_functions/log1p.hpp \
+ /usr/include/boost/math/tools/series.hpp \
+ /usr/include/boost/math/tools/big_constant.hpp \
+ /usr/include/boost/math/special_functions/expm1.hpp \
+ /usr/include/boost/math/special_functions/acosh.hpp \
+ /usr/include/boost/math/special_functions/atanh.hpp \
+ /usr/include/boost/math/special_functions/gamma.hpp \
+ /usr/include/boost/math/tools/fraction.hpp \
+ /usr/include/boost/math/special_functions/powm1.hpp \
+ /usr/include/boost/math/special_functions/lanczos.hpp \
+ /usr/include/boost/math/special_functions/detail/lanczos_sse2.hpp \
+ /usr/include/boost/math/special_functions/detail/igamma_large.hpp \
+ /usr/include/boost/math/special_functions/detail/unchecked_factorial.hpp \
+ /usr/include/boost/math/special_functions/detail/lgamma_small.hpp \
+ /usr/include/boost/math/special_functions/bernoulli.hpp \
+ /usr/include/boost/math/special_functions/detail/unchecked_bernoulli.hpp \
+ /usr/include/boost/math/special_functions/detail/bernoulli_details.hpp \
+ /usr/include/boost/math/tools/atomic.hpp \
+ /usr/include/boost/math/tools/toms748_solve.hpp \
+ /usr/include/c++/15/mutex /usr/include/c++/15/bits/std_mutex.h \
+ /usr/include/c++/15/bits/unique_lock.h \
+ /usr/include/boost/math/special_functions/polygamma.hpp \
+ /usr/include/boost/math/special_functions/factorials.hpp \
+ /usr/include/boost/math/special_functions/detail/polygamma.hpp \
+ /usr/include/boost/math/special_functions/zeta.hpp \
+ /usr/include/boost/math/special_functions/sin_pi.hpp \
+ /usr/include/boost/math/special_functions/digamma.hpp \
+ /usr/include/boost/math/special_functions/cos_pi.hpp \
+ /usr/include/boost/math/special_functions/pow.hpp \
+ /usr/include/boost/math/special_functions/trigamma.hpp \
+ /usr/include/boost/math/special_functions/detail/igamma_inverse.hpp \
+ /usr/include/boost/math/tools/tuple.hpp \
+ /usr/include/boost/math/tools/roots.hpp \
+ /usr/include/boost/math/special_functions/detail/gamma_inva.hpp \
+ /usr/include/boost/math/special_functions/erf.hpp \
+ /usr/include/boost/math/special_functions/detail/erf_inv.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/BOOST_MP_arithmetic_kernel.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/CORE_arithmetic_kernel.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_BigFloat.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_coercion_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CORE.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreDefs.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/extLong.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Config.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/auto_link/CORE.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/export/CORE.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/MemoryPool.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreAux.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreAux_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/extLong_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/CoreDefs_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Timer.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Expr.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloat.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloatRep.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigRat.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigInt.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/RefCount.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloat_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/ExprRep.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Real.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/RealRep.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/BigFloat.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Real_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Filter.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/poly/Sturm.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/poly/Poly.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Promote.h \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/poly/Poly.tcc \
+ /home/helen-s-wilson/CGAL-6.1.1/CGAL_Core/include/CGAL/CORE/Expr_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Interval_support/include/CGAL/Bigfloat_interval_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_Expr.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_BigInt.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/CORE_BigRat.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmpz.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmp_coercion_traits.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpz_type.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/gmp.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpzf_type.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpfr_type.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Algebraic_foundations/include/CGAL/ipower.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpfr_type_static.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/GMP/Gmpq_type.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmpq.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Gmpzf.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Arithmetic_kernel/include/CGAL/GMP_arithmetic_kernel.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Number_types/include/CGAL/Mpzf.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Homogeneous_kernel/include/CGAL/Homogeneous_converter.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Static_filters.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Orientation_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Static_filter_error.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Orientation_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Collinear_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Equal_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Equal_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_x_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_y_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Is_degenerate_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Angle_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Do_intersect_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Do_intersect_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Coplanar_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_y_at_x_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Side_of_oriented_circle_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Side_of_oriented_sphere_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_squared_radius_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_weighted_squared_radius_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Power_side_of_oriented_power_circle_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Power_side_of_oriented_power_sphere_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Filtered_kernel/internal/Static_filters/Compare_distance_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Filtered_kernel/include/CGAL/Converting_construction.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Cartesian_kernel/include/CGAL/Cartesian/Is_trivial_construction.h \
  /home/helen-s-wilson/CGAL-6.1.1/Basic_viewer/include/CGAL/Graphics_scene_options.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/draw_surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Surface_mesh/Surface_mesh_fwd.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/3MF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/read_3mf.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/3MF/write_3mf.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/iterator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/Named_function_parameters.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_option_classes.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/Has_features.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/tuple_like_helpers.h \
+ /usr/include/boost/iterator/function_output_iterator.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/parameters_interface.h \
+ /home/helen-s-wilson/CGAL-6.1.1/STL_Extension/include/CGAL/STL_Extension/internal/mesh_parameters_interface.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/Scanner_OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_scanner_OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/binary_file_io.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_extended_OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_extended_OFF_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_header_OFF_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/File_writer_OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OFF/generic_copy_OFF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Generic_writer.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/named_params_helper.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/initialized_index_maps_helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/properties.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Property_map/include/CGAL/Dynamic_property_map.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_builder.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/Euler_operations.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/helpers.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/Has_member_clear.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/Verbose_ostream.h \
+ /usr/include/boost/container/small_vector.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/Generic_facegraph_printer.h \
+ /usr/include/boost/container/flat_map.hpp \
+ /usr/include/boost/container/detail/container_or_allocator_rebind.hpp \
+ /usr/include/boost/container/detail/container_rebind.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/IO/PLY.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/PLY_reader.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/PLY_writer.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/read_ply_points.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/PLY/write_ply_points.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/io.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/3MF.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/GOCAD.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/GOCAD.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/INP.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OBJ.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OBJ.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OBJ/File_writer_wavefront.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/OM.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/PLY.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/STL.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/STL.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/STL/STL_reader.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/VTK.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VTK.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VTK/VTK_reader.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VTK/VTK_writer.h \
+ /usr/include/boost/range.hpp /usr/include/boost/range/metafunctions.hpp \
+ /usr/include/boost/range/category.hpp \
+ /usr/include/boost/range/reference.hpp \
+ /usr/include/boost/range/pointer.hpp \
+ /usr/include/boost/range/sub_range.hpp \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/WRL.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML/File_writer_VRML_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML/VRML_2_ostream.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/VRML/VRML_1_ostream.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OI.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OI/File_writer_inventor.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Stream_support/include/CGAL/IO/OI/Inventor_ostream.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/IO/polygon_mesh_io.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/IO/polygon_mesh_io.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/Surface_mesh/Properties.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/copy_face_graph.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/graph_traits_Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/properties_Surface_mesh.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/properties_Surface_mesh_time_stamp.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Surface_mesh/include/CGAL/boost/graph/properties_Surface_mesh_features.h \
  /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/draw_face_graph.h \
  /home/helen-s-wilson/CGAL-6.1.1/Basic_viewer/include/CGAL/Basic_viewer.h \
  /home/helen-s-wilson/CGAL-6.1.1/Basic_viewer/include/CGAL/Qt/Basic_viewer.h \
@@ -2993,5 +2980,5 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/qt6/QtGui/QSurfaceFormat \
  /usr/include/qt6/QtCore/QCoreApplication \
  /usr/include/qt6/QtCore/qcoreapplication.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.h
+ /home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.h \
+ /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h

@@ -1,5 +1,3 @@
-#include <CGAL/Subdivision_method_3/subdivision_methods_3.h>
-#include <CGAL/boost/graph/generators.h>
 #include "BVH.h"
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
@@ -98,6 +96,31 @@ bool BVHNode::intersects(const std::vector<Halfplane> &hps) const
     return nodeIntersection.intersects(intersectTest);
 }
 
+bool BVHNode::intersects(const Ray_3& r) const
+{
+    if (!firstChild && !secondChild)
+    {
+        return CGAL::do_intersect(r, data);
+    }
+    return CGAL::do_intersect(r, bbox);
+}
+
+std::optional<Point_3> BVHNode::intersection(const Ray_3& r) const
+{
+    if (!firstChild  && !secondChild)
+    {
+        CGAL::Object inter = CGAL::intersection(r, data);
+        Point_3 pointInt;
+        if (CGAL::assign(pointInt, inter))
+        {
+            return std::optional<Point_3>(pointInt);
+        }
+    }
+
+    return std::optional<Point_3>();
+}
+
+
 void BVHNode::setBB()
 {
     if (firstChild && secondChild)
@@ -121,15 +144,23 @@ void BVHNode::setBB()
     }
 }
 
+BVH::BVH()
+{
+    root = nullptr;
+    _size = 0;
+}
+
 BVH::BVH(const Mesh &sm)
 {
-    // Mesh_Scene_Options mso;
+    Mesh_Scene_Options mso;
 
-    // mso.ignore_all_edges(true);
-    // CGAL::add_to_graphics_scene(sm, gs, mso);
-    // mso.ignore_all_edges(false);
+    mso.ignore_all_edges(true);
+    CGAL::add_to_graphics_scene(sm, gs, mso);
+    mso.ignore_all_edges(false);
 
-    // mesh = sm;
+    mesh = sm;
+    CGAL::add_to_graphics_scene(sm, gs);
+
     std::list<Face> facesToAdd;
 
     std::unordered_set<Face> visitedFaces;
@@ -170,13 +201,13 @@ BVH::BVH(const Mesh &sm)
     }
 
     root = constructTree(tris);
-    // drawbbox(gs, root->bbox);
+    drawbbox(gs, root->bbox);
 
     std::cerr << sm.number_of_faces() << std::endl;
     std::cerr << _size << std::endl;
     std::cerr << "Min: (" << root->bbox.xmin() << ", " << root->bbox.ymin() << ", " << root->bbox.zmin() << ")" << std::endl;
     std::cerr << "Max: (" << root->bbox.xmax() << ", " << root->bbox.ymax() << ", " << root->bbox.zmax() << ")" << std::endl;
-    // CGAL::draw_graphics_scene(gs);
+    CGAL::draw_graphics_scene(gs);
 }
 
 BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
@@ -195,7 +226,7 @@ BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
         inputBbox += tri.bbox();
     }
 
-    // drawbbox(gs, inputBbox);
+    drawbbox(gs, inputBbox);
 
     double xDiff = fabs(inputBbox.xmax() - inputBbox.xmin());
     double yDiff = fabs(inputBbox.ymax() - inputBbox.ymin());
@@ -205,11 +236,11 @@ BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
     diff = std::max(diff, zDiff);
 
     Plane_3 splitPlane;
-    if (fabs(diff - xDiff) < tol)
+    if (fabs(diff - xDiff) < TOL)
     {
         splitPlane = Plane_3(Point_3(inputBbox.xmin() + xDiff / 2.0, inputBbox.ymin(), inputBbox.zmin()), Vector_3(1, 0, 0));
     }
-    else if (fabs(diff - yDiff) < tol)
+    else if (fabs(diff - yDiff) < TOL)
     {
         splitPlane = Plane_3(Point_3(inputBbox.xmin(), inputBbox.ymin() + yDiff / 2.0, inputBbox.zmin()), Vector_3(0, 1, 0));
     }
@@ -248,46 +279,43 @@ BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
     return new BVHNode(constructTree(posTris), constructTree(negTris));
 }
 
-std::optional<Triangle_3> BVH::intersectBVH(const std::vector<Halfplane> &hps, const Halfplane &faceHP) const
+std::optional<Point_3> BVH::intersectBVH(const Ray_3& query) const
 {
-    return doIntersect(root, hps, faceHP);
+    return doIntersect(root, query);
 }
 
-std::optional<Triangle_3> BVH::doIntersect(BVHNode *curr, const std::vector<Halfplane> &hps, const Halfplane &faceHP) const
+std::optional<Point_3> BVH::doIntersect(BVHNode* curr, const Ray_3& query) const
 {
     if (!curr->firstChild && !curr->secondChild)
     {
-        return curr->data;
+        return curr->intersection(query);
     }
 
-    std::optional<Triangle_3> firstIntersection;
-    std::optional<Triangle_3> secondIntersection;
+    std::optional<Point_3> firstIntersection;
+    std::optional<Point_3> secondIntersection;
 
-    if (curr->firstChild && curr->firstChild->intersects(hps) && curr->firstChild->intersects(faceHP))
-        firstIntersection = doIntersect(curr->firstChild, hps, faceHP);
-    if (curr->secondChild && curr->secondChild->intersects(hps) && curr->secondChild->intersects(faceHP))
-        secondIntersection = doIntersect(curr->secondChild, hps, faceHP);
+    if (curr->firstChild && curr->firstChild->intersects(query))
+        firstIntersection = doIntersect(curr->firstChild, query);
+    if (curr->secondChild && curr->secondChild->intersects(query))
+        secondIntersection = doIntersect(curr->secondChild, query);
 
     if (!firstIntersection)
         return secondIntersection;
     if (!secondIntersection)
         return firstIntersection;
 
-    if (firstIntersection->supporting_plane().orthogonal_vector().z() > 0 && secondIntersection->supporting_plane().orthogonal_vector().z() <= 0)
-        return *firstIntersection;
-
-    if (firstIntersection->supporting_plane().orthogonal_vector().z() <= 0 && secondIntersection->supporting_plane().orthogonal_vector().z() > 0)
-        return *secondIntersection;
-
-    if (firstIntersection->supporting_plane().orthogonal_vector().z() > 0 && secondIntersection->supporting_plane().orthogonal_vector().z() > 0)
-        return closer(*firstIntersection, *secondIntersection, faceHP);
-
-    return std::optional<Triangle_3>();
+    return closer(*firstIntersection, *secondIntersection, query);
 }
 
 Triangle_3 BVH::getFaceTriangle(const Mesh &sm, const Face &f) const
 {
-    std::vector<Point_3> faceVerts = SupportsCalc::getVertsOfFace(sm, f);
+    std::vector<Point_3> faceVerts;
+
+    for (Vertex vert : sm.vertices_around_face(sm.halfedge(f)))
+    {
+        faceVerts.push_back(sm.point(vert));
+    }
+
     assert(faceVerts.size() == 3);
 
     return Triangle_3(faceVerts[0], faceVerts[1], faceVerts[2]);
@@ -302,7 +330,7 @@ Point_2 BVH::pointInOverlap(const Triangle_3 &t1, const Triangle_3 &t2) const
 {
     Triangle_2 flatT1 = flattenTri(t1), flatT2 = flattenTri(t2);
     CGAL::Object obj = CGAL::intersection(flatT1, flatT2);
-    Segment_2 segInt;
+    Kernel::Segment_2 segInt;
     Point_2 pointInt;
     Triangle_2 triInt;
     std::vector<Point_2> pointsInt;
@@ -343,29 +371,13 @@ Point_3 BVH::midpoint(const Point_3 &p1, const Point_3 &p2) const
     return Point_3(x, y, z);
 }
 
-Triangle_3 BVH::closer(const Triangle_3 &t1, const Triangle_3 t2, const Halfplane &face) const
+Point_3 BVH::closer(const Point_3 &t1, const Point_3 t2, const Ray_3 &r) const
 {
-    if (overlap(t1, t2))
+    if (CGAL::squared_distance(t1, r.source()) < CGAL::squared_distance(t2, r.source()))
     {
-        Point_3 midpoints[3];
-
-        midpoints[0] = midpoint(t1[0], t2[0]);
-        midpoints[1] = midpoint(t1[1], t2[1]);
-        midpoints[2] = midpoint(t1[2], t2[2]);
-
-        Plane_3 dividingPlane(midpoints[0], midpoints[1], midpoints[3]);
-
-        Point_2 intPoint = pointInOverlap(t1, t2);
-
-        Point_3 orientationPoint(intPoint.x(), intPoint.y(), face.getZ(intPoint.x(), intPoint.y()));
-
-        Halfplane upwardsRegion(dividingPlane, orientationPoint);
-
-        if (upwardsRegion.contains(t1))
-            return t1;
-        return t2;
+        return t1;
     }
-    return t1;
+    return t2;
 }
 
 std::vector<Halfplane> BVHNode::getTriangleHalfplanes(const Triangle_3& tri) const

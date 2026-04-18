@@ -2,17 +2,17 @@
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
-void SupportsCalc::rotate(Mesh &sm, double theta, double phi)
+void SupportsCalc::rotate(double theta, double phi)
 {
 }
 
-void SupportsCalc::translate(Mesh &sm, double x, double y, double z)
+void SupportsCalc::translate(Mesh& sm, double x, double y, double z)
 {
     Vector_3 translation(x, y, z);
     translate(sm, translation);
 }
 
-void SupportsCalc::translate(Mesh &sm, const Vector_3 &vec)
+void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
 {
     Transform translation(CGAL::TRANSLATION, vec);
     for (Vertex v : sm.vertices())
@@ -21,7 +21,7 @@ void SupportsCalc::translate(Mesh &sm, const Vector_3 &vec)
     }
 }
 
-void SupportsCalc::tare(Mesh &sm)
+void SupportsCalc::tare(Mesh& sm)
 {
     double lowestZ = INFINITY;
 
@@ -31,16 +31,16 @@ void SupportsCalc::tare(Mesh &sm)
             lowestZ = sm.point(v).z();
     }
 
-    SupportsCalc::translate(sm, 0, 0, -lowestZ);
+    translate(sm, 0, 0, -lowestZ);
 }
 
-double SupportsCalc::faceAngle(const Face &f, const Mesh &sm)
+double SupportsCalc::faceAngle(const Mesh& sm, const Face &f)
 {
     Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
     return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
 }
 
-bool SupportsCalc::onPrintBed(const Face &f, const Mesh &sm)
+bool SupportsCalc::onPrintBed(const Mesh& sm, const Face &f)
 {
     for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
     {
@@ -54,11 +54,11 @@ bool SupportsCalc::onPrintBed(const Face &f, const Mesh &sm)
  * Returns true if the given face makes an angle greater than 45 degrees with
  * the horizontal and is not on the print bed.
  */
-bool SupportsCalc::needsSupport(const Face &f, const Mesh &sm)
+bool SupportsCalc::needsSupport(const Mesh& sm, const Face &f)
 {
-    if (onPrintBed(f, sm))
+    if (onPrintBed(sm, f))
         return false;
-    double angle = faceAngle(f, sm);
+    double angle = faceAngle(sm, f);
     if (angle < 135)
         return false;
     if (fabs(angle - 180) > tol)
@@ -100,7 +100,7 @@ std::vector<Point_2> SupportsCalc::doIntersect(const Triangle_2 &t1, const Trian
     return {};
 }
 
-bool SupportsCalc::doesOverhang(const Mesh &sm, const Face &face1, const Face &face2)
+bool SupportsCalc::doesOverhang(const Face &face1, const Face &face2)
 {
     std::vector<Point_3> face1Verts = getVertsOfFace(sm, face1), face2Verts = getVertsOfFace(sm, face2);
 
@@ -145,7 +145,7 @@ bool SupportsCalc::doesOverhang(const Mesh &sm, const Face &face1, const Face &f
     return true;
 }
 
-void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face, bool reverse)
+void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse)
 {
     if (face.size() <= 1)
         return;
@@ -154,103 +154,103 @@ void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face, bool rever
     {
         for (int i = 1; i < face.size() - 1; i++)
         {
-            sm.add_face(face[0], face[i + 1], face[i]);
+            mesh.add_face(face[0], face[i + 1], face[i]);
         }
         return;
     }
     for (int i = 1; i < face.size() - 1; i++)
     {
-        sm.add_face(face[0], face[i], face[i + 1]);
+        mesh.add_face(face[0], face[i], face[i + 1]);
     }
 }
 
-Mesh SupportsCalc::supports(const Face &f, const Mesh &sm, const BVH& meshBVH)
+void addSupportForRay(const Mesh& support, const Ray_3& query, const BVH& meshBVH)
+{
+}
+
+std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f)
+{
+    std::vector<Ray_3> queries;
+    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
+    std::vector<Halfplane> faceHps = getFaceHalfplanes(sm, faceVerts);
+    Triangle_3 faceTri(faceVerts[0], faceVerts[1], faceVerts[2]);
+
+    CGAL::Bbox_3 bbox = faceTri.bbox();
+    for (double x = bbox.xmin(); x < bbox.xmax(); x += supportsGridXOffset)
+    {
+        for (double y = bbox.ymin(); y < bbox.ymax(); y += supportsGridYOffset)
+        {
+            Point_3 sampleCenter(x, y, getPlaneZ(faceTri.supporting_plane(), x, y));
+            if (faceHps[0].contains(sampleCenter) && faceHps[1].contains(sampleCenter) && faceHps[2].contains(sampleCenter))
+            {
+                sampleCenter += Vector_3(0, 0, -0.001);
+                queries.emplace_back(sampleCenter, Vector_3(0, 0, -1));
+            }
+        }
+    }
+
+    return queries;
+}
+
+Mesh SupportsCalc::supports(const Face &f)
 {
     Mesh support;
 
-    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
-    std::vector<Halfplane> query = getFaceHalfplanes(sm, faceVerts);
-    Halfplane faceHP = getHalfplaneSupportingFace(sm, f, faceVerts);
-
-    std::optional<Triangle_3> intersection = meshBVH.intersectBVH(query, faceHP);
-    if (!intersection) return support;
-    Triangle_3 top;
-    if (intersection) top = *intersection;
-    std::cout << "Intersects something: " << intersection.has_value() << std::endl;
-    std::cout << top << std::endl;
+    std::vector<Ray_3> queries = getFaceQueries(f);
     
-    CGAL::Graphics_scene gs;
-    Mesh_Scene_Options mso;
-    mso.ignore_all_edges(true);
-    mso.colored_face = [f](const Mesh &, typename Mesh::Face_index fi) -> bool { return fi == f; };
-    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0xFF, 0, 0); };
-
-    CGAL::add_to_graphics_scene(sm, gs, mso);
-
-    Mesh::Face_index supportF = support.add_face(support.add_vertex(top[0]), support.add_vertex(top[1]), support.add_vertex(top[2]));
-    mso.ignore_all_edges(false);
-
-    mso.colored_face = [supportF](const Mesh &, typename Mesh::Face_index fi) -> bool { return true; };
-    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0, 0xFF, 0); };
-
-    CGAL::add_to_graphics_scene(support, gs, mso);
-
-    CGAL::draw_graphics_scene(gs);
-
-
-    // Calculate supports for faces overhanging the bed
-
-    std::vector<Vertex> supportedFace, bedFace;
-    for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+    for (Ray_3 query : queries)
     {
-        supportedFace.push_back(support.add_vertex(sm.point(v)));
-        Point_3 onBed(sm.point(v).x(), sm.point(v).y(), 0);
-        bedFace.push_back(support.add_vertex(onBed));
+        std::optional<Point_3> inter = meshBVH.intersectBVH(query);
+        Point_3 actualInt;
+        if (inter)
+        {
+            actualInt = *inter;
+            support.add_vertex(query.source());
+            support.add_vertex(actualInt);
+        }
+        
     }
-
-    support.add_face(CGAL::Iterator_range(supportedFace.rbegin(), supportedFace.rend()));
-    support.add_face(CGAL::Iterator_range(bedFace.begin(), bedFace.end()));
-
-    formPrism(support, supportedFace, bedFace);
-
+    
     return support;
 }
 
-Mesh SupportsCalc::totalSupports(const Mesh &sm, const BVH& meshBVH, int &numSupported)
+Mesh SupportsCalc::totalSupports(int &numSupported)
 {
+    CGAL::Graphics_scene gs;
+    Mesh_Scene_Options mso;
+    mso.ignore_all_edges(true);
+    CGAL::add_to_graphics_scene(sm, gs, mso);
+    
     Mesh supportsMesh;
     for (Face f : sm.faces())
     {
-        if (needsSupport(f, sm))
+        if (needsSupport(sm, f))
         {
-            Mesh_Scene_Options mso;
-            mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
-            { return true; };
-            mso.face_color = [f](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
-            {
-                if (fi == f)
-                    return CGAL::IO::Color(0, 0xFF, 0);
-                return CGAL::IO::Color(0x99, 0x99, 0x99);
-            };
-            mso.ignore_all_edges(true);
-            // CGAL::draw(sm, mso);
             numSupported++;
-            supportsMesh.join(supports(f, sm, meshBVH));
+            supportsMesh.join(supports(f));
         }
     }
+    
+    mso.ignore_all_edges(false);
+    
+    mso.colored_vertex = [](const Mesh &, typename Mesh::Vertex_index fi) -> bool { return true; };
+    mso.vertex_color = [](const Mesh &sm, typename Mesh::Vertex_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0, 0xFF, 0); };
+    
+    CGAL::add_to_graphics_scene(supportsMesh, gs, mso);
+    // CGAL::draw_graphics_scene(gs);
 
     return supportsMesh;
 }
 
-double SupportsCalc::volume(const Mesh &sm)
+double SupportsCalc::volume(const Mesh &mesh)
 {
     double volume = 0;
-    for (Face f : sm.faces())
+    for (Face f : mesh.faces())
     {
         std::vector<Vector_3> points;
-        for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+        for (Vertex v : mesh.vertices_around_face(mesh.halfedge(f)))
         {
-            points.push_back(Vector_3(sm.point(v).x(), sm.point(v).y(), sm.point(v).z()));
+            points.push_back(Vector_3(mesh.point(v).x(), mesh.point(v).y(), mesh.point(v).z()));
         }
         assert(points.size() == 3);
 
