@@ -152,14 +152,14 @@ BVH::BVH()
 
 BVH::BVH(const Mesh &sm)
 {
-    Mesh_Scene_Options mso;
+    // Mesh_Scene_Options mso;
 
-    mso.ignore_all_edges(true);
-    CGAL::add_to_graphics_scene(sm, gs, mso);
-    mso.ignore_all_edges(false);
+    // mso.ignore_all_edges(true);
+    // CGAL::add_to_graphics_scene(sm, gs, mso);
+    // mso.ignore_all_edges(false);
 
-    mesh = sm;
-    CGAL::add_to_graphics_scene(sm, gs);
+    // mesh = sm;
+    // CGAL::add_to_graphics_scene(sm, gs);
 
     std::list<Face> facesToAdd;
 
@@ -201,13 +201,13 @@ BVH::BVH(const Mesh &sm)
     }
 
     root = constructTree(tris);
-    drawbbox(gs, root->bbox);
+    // drawbbox(gs, root->bbox);
 
     std::cerr << sm.number_of_faces() << std::endl;
     std::cerr << _size << std::endl;
     std::cerr << "Min: (" << root->bbox.xmin() << ", " << root->bbox.ymin() << ", " << root->bbox.zmin() << ")" << std::endl;
     std::cerr << "Max: (" << root->bbox.xmax() << ", " << root->bbox.ymax() << ", " << root->bbox.zmax() << ")" << std::endl;
-    CGAL::draw_graphics_scene(gs);
+    // CGAL::draw_graphics_scene(gs);
 }
 
 BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
@@ -226,7 +226,7 @@ BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
         inputBbox += tri.bbox();
     }
 
-    drawbbox(gs, inputBbox);
+    // drawbbox(gs, inputBbox);
 
     double xDiff = fabs(inputBbox.xmax() - inputBbox.xmin());
     double yDiff = fabs(inputBbox.ymax() - inputBbox.ymin());

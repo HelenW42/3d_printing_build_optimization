@@ -46,16 +46,16 @@ int main(int argc, char* argv[]){
     CGAL::Graphics_scene gs;
     int numSupported = 0;
     Mesh supports = sc.totalSupports(numSupported);
-    // double supportVolume = SupportsCalc::volume(supports);
-    // double meshVolume = SupportsCalc::volume(sm);
-    // std::cout << "Supports volume: " << supportVolume << std::endl;
-    // std::cout << "Mesh volume: " << meshVolume << std::endl;
-    // std::cout << "Mesh size: " << sm.number_of_faces() << std::endl;
+    double supportVolume = SupportsCalc::volume(supports);
+    double meshVolume = SupportsCalc::volume(sm);
+    std::cout << "Supports volume: " << supportVolume << std::endl;
+    std::cout << "Mesh volume: " << meshVolume << std::endl;
+    std::cout << "Mesh size: " << sm.number_of_faces() << std::endl;
     std::cout << "Number of faces supported: " << numSupported << std::endl;
     std::cout << "Percentage supported: " << (float)numSupported / sm.number_of_faces() << std::endl;
     
-    // std::cout << "Mesh volume to support volume ratio: " << supportVolume/meshVolume << std::endl;
-    // if (numSupported) std::cout << "Average support volume per supported face: " << supportVolume/numSupported << std::endl;
+    std::cout << "Mesh volume to support volume ratio: " << supportVolume/meshVolume << std::endl;
+    std::cout << "Average support volume per supported face: " << ((numSupported) ? supportVolume/numSupported : 0) << std::endl;
 
     Presentation::present(sm, supports, gs, showPrintBed, showSupports, showMesh);
 }

@@ -34,8 +34,8 @@ class SupportsCalc
 public:
     SupportsCalc(const Mesh& _sm) : sm(_sm), meshBVH(sm)
     {
-        supportsGridXOffset = supportsGridYOffset = std::min((meshBVH.bbox().xmax() - meshBVH.bbox().xmin())/(200),
-                                                             (meshBVH.bbox().ymax() - meshBVH.bbox().ymin())/(200));
+        supportsGridXOffset = supportsGridYOffset = std::min((meshBVH.bbox().xmax() - meshBVH.bbox().xmin()),
+                                                             (meshBVH.bbox().ymax() - meshBVH.bbox().ymin()))/200;
     };
     // rotates the mesh by theta from the x-axis and phi from the y-axis
     void rotate(double theta, double phi);
@@ -57,37 +57,38 @@ public:
     static bool onPrintBed(const Mesh& sm, const Face &f);
 
     // adds a triangulated face to sm from the list of vertices
-    void addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse);
+    void addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const;
     
     // returns true if face1 hangs over face2
-    bool doesOverhang(const Face &face1, const Face &face2);
+    bool doesOverhang(const Face &face1, const Face &face2) const;
 
     // determines whether the face needs supports
     static bool needsSupport(const Mesh& sm, const Face &f);
 
     // calculates the supports required for a particular face
-    Mesh supports(const Face &f);
+    Mesh supports(const Face &f) const;
 
     // calculates the total supports required by the entire structure
-    Mesh totalSupports(int &numSupported);
+    Mesh totalSupports(int &numSupported) const;
 
 private:
-    std::vector<Point_3> getVertsOfFace(const Mesh &mesh, const Face &f);
-    void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace);
-    std::vector<Ray_3> getFaceQueries(const Face& f);
-    std::vector<Halfplane> getFaceHalfplanes(const Mesh& mesh, const std::vector<Point_3>& faceVerts);
-    Halfplane getHalfplaneSupportingFace(const Mesh& mesh, const Face& f, const std::vector<Point_3>& faceVerts);
-    std::vector<Point_2> doIntersect(const Triangle_2 &t1, const Triangle_2 &t2);
-    std::vector<Point_2> flatten(const std::vector<Point_3> &pts);
+    void addSupportForRay(Mesh& support, const Ray_3& query) const;
+    std::vector<Point_3> getVertsOfFace(const Mesh &mesh, const Face &f) const;
+    void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const;
+    std::vector<Ray_3> getFaceQueries(const Face& f) const;
+    std::vector<Halfplane> getFaceHalfplanes(const Mesh& mesh, const std::vector<Point_3>& faceVerts) const;
+    Halfplane getHalfplaneSupportingFace(const Mesh& mesh, const Face& f, const std::vector<Point_3>& faceVerts) const;
+    std::vector<Point_2> doIntersect(const Triangle_2 &t1, const Triangle_2 &t2) const;
+    std::vector<Point_2> flatten(const std::vector<Point_3> &pts) const;
 
-    inline double sign(double x)
+    inline double sign(double x) const
     {
         if (x > 0) return 1;
         if (x < 0) return -1;
         return 0;
     }
 
-    inline double getPlaneZ(const Plane_3 &p, double x, double y) { return (p.a() * x + p.b() * y + p.d()) / (-p.c()); }
+    inline double getPlaneZ(const Plane_3 &p, double x, double y) const { return (p.a() * x + p.b() * y + p.d()) / (-p.c()); }
 
     Mesh sm;
     BVH meshBVH;

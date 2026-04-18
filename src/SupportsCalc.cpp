@@ -80,7 +80,7 @@ bool intersect(const Triangle_2 &t1, const Triangle_2 &t2)
     return false;
 }
 
-std::vector<Point_2> SupportsCalc::doIntersect(const Triangle_2 &t1, const Triangle_2 &t2)
+std::vector<Point_2> SupportsCalc::doIntersect(const Triangle_2 &t1, const Triangle_2 &t2) const
 {
     CGAL::Object obj = CGAL::intersection(t1, t2);
     Triangle_2 triInt;
@@ -100,7 +100,7 @@ std::vector<Point_2> SupportsCalc::doIntersect(const Triangle_2 &t1, const Trian
     return {};
 }
 
-bool SupportsCalc::doesOverhang(const Face &face1, const Face &face2)
+bool SupportsCalc::doesOverhang(const Face &face1, const Face &face2) const
 {
     std::vector<Point_3> face1Verts = getVertsOfFace(sm, face1), face2Verts = getVertsOfFace(sm, face2);
 
@@ -145,7 +145,7 @@ bool SupportsCalc::doesOverhang(const Face &face1, const Face &face2)
     return true;
 }
 
-void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse)
+void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const
 {
     if (face.size() <= 1)
         return;
@@ -164,11 +164,36 @@ void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool rev
     }
 }
 
-void addSupportForRay(const Mesh& support, const Ray_3& query, const BVH& meshBVH)
+void SupportsCalc::addSupportForRay(Mesh& support, const Ray_3& query) const
 {
+    std::optional<Point_3> inter = meshBVH.intersectBVH(query);
+    Point_3 source = query.source();
+    Point_3 actualInt;
+    if (inter)
+    {
+        actualInt = *inter;
+    } else
+    {
+        actualInt = Point_3(source.x(), source.y(), 0);
+    }
+
+    std::vector<Vertex> upperFace = {support.add_vertex(Point_3(source.x() + supportsGridXOffset/2.0, source.y() + supportsGridYOffset/2.0, source.z())),
+                                     support.add_vertex(Point_3(source.x() + supportsGridXOffset/2.0, source.y() - supportsGridYOffset/2.0, source.z())),
+                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset/2.0, source.y() - supportsGridYOffset/2.0, source.z())),
+                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset/2.0, source.y() + supportsGridYOffset/2.0, source.z()))};
+    
+    std::vector<Vertex> lowerFace = {support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset/2.0, actualInt.y() + supportsGridYOffset/2.0, actualInt.z())),
+                                     support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset/2.0, actualInt.y() - supportsGridYOffset/2.0, actualInt.z())),
+                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset/2.0, actualInt.y() - supportsGridYOffset/2.0, actualInt.z())),
+                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset/2.0, actualInt.y() + supportsGridYOffset/2.0, actualInt.z()))};
+    
+    addFace(support, upperFace, true);
+    addFace(support, lowerFace, false);
+
+    formPrism(support, upperFace, lowerFace);
 }
 
-std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f)
+std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f) const
 {
     std::vector<Ray_3> queries;
     std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
@@ -176,9 +201,9 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f)
     Triangle_3 faceTri(faceVerts[0], faceVerts[1], faceVerts[2]);
 
     CGAL::Bbox_3 bbox = faceTri.bbox();
-    for (double x = bbox.xmin(); x < bbox.xmax(); x += supportsGridXOffset)
+    for (double x = bbox.xmin() + supportsGridXOffset/2.0; x < bbox.xmax(); x += supportsGridXOffset)
     {
-        for (double y = bbox.ymin(); y < bbox.ymax(); y += supportsGridYOffset)
+        for (double y = bbox.ymin() + supportsGridYOffset/2.0; y < bbox.ymax(); y += supportsGridYOffset)
         {
             Point_3 sampleCenter(x, y, getPlaneZ(faceTri.supporting_plane(), x, y));
             if (faceHps[0].contains(sampleCenter) && faceHps[1].contains(sampleCenter) && faceHps[2].contains(sampleCenter))
@@ -192,7 +217,7 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f)
     return queries;
 }
 
-Mesh SupportsCalc::supports(const Face &f)
+Mesh SupportsCalc::supports(const Face &f) const
 {
     Mesh support;
 
@@ -200,21 +225,13 @@ Mesh SupportsCalc::supports(const Face &f)
     
     for (Ray_3 query : queries)
     {
-        std::optional<Point_3> inter = meshBVH.intersectBVH(query);
-        Point_3 actualInt;
-        if (inter)
-        {
-            actualInt = *inter;
-            support.add_vertex(query.source());
-            support.add_vertex(actualInt);
-        }
-        
+        addSupportForRay(support, query);
     }
     
     return support;
 }
 
-Mesh SupportsCalc::totalSupports(int &numSupported)
+Mesh SupportsCalc::totalSupports(int &numSupported) const
 {
     CGAL::Graphics_scene gs;
     Mesh_Scene_Options mso;
@@ -260,7 +277,7 @@ double SupportsCalc::volume(const Mesh &mesh)
     return fabs(volume);
 }
 
-void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace)
+void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const
 {
     std::vector<std::vector<Vertex>> newFaces;
 
@@ -278,7 +295,7 @@ void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, c
     }
 }
 
-std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f)
+std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f) const
 {
     std::vector<Point_3> verts;
 
@@ -290,7 +307,7 @@ std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f)
     return verts;
 }
 
-std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh& sm, const std::vector<Point_3>& faceVerts)
+std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh& sm, const std::vector<Point_3>& faceVerts) const
 {
     std::vector<Halfplane> faceHalfplanes;
 
@@ -304,13 +321,13 @@ std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh& sm, const std
     return faceHalfplanes;
 }
 
-Halfplane SupportsCalc::getHalfplaneSupportingFace(const Mesh& sm, const Face& f, const std::vector<Point_3>& faceVerts)
+Halfplane SupportsCalc::getHalfplaneSupportingFace(const Mesh& sm, const Face& f, const std::vector<Point_3>& faceVerts) const
 {
     Plane_3 plane(faceVerts[0], faceVerts[1], faceVerts[2]);
     return Halfplane(plane, faceVerts[0] + CGAL::Polygon_mesh_processing::compute_face_normal(f, sm));
 }
 
-std::vector<Point_2> SupportsCalc::flatten(const std::vector<Point_3> &pts)
+std::vector<Point_2> SupportsCalc::flatten(const std::vector<Point_3> &pts) const
 {
     std::vector<Point_2> flat;
 
