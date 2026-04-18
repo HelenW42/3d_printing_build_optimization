@@ -38,7 +38,7 @@ public:
                                                              (meshBVH.bbox().ymax() - meshBVH.bbox().ymin()))/200;
     };
     // rotates the mesh by theta from the x-axis and phi from the y-axis
-    void rotate(double theta, double phi);
+    static void rotate(Mesh& sm, double theta, double phi);
 
     // translates the mesh by
     static void translate(Mesh& sm, double x, double y, double z);

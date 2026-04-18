@@ -14,11 +14,11 @@ int main(int argc, char* argv[]){
     }
 
     std::string stlFile(argv[1]);
-    if (stlFile.substr(stlFile.size() - 4) != ".STL" && stlFile.substr(stlFile.size() - 4) != ".stl")
-    {
-        std::cerr << "Must input a .STL file, was given " << stlFile.substr(stlFile.size() - 4) << std::endl;
-        return EXIT_FAILURE;
-    }
+    // if (stlFile.substr(stlFile.size() - 4) != ".STL" && stlFile.substr(stlFile.size() - 4) != ".stl")
+    // {
+    //     std::cerr << "Must input a .STL file, was given " << stlFile.substr(stlFile.size() - 4) << std::endl;
+    //     return EXIT_FAILURE;
+    // }
 
     Mesh sm;
     std::cerr << "Reading STL file" << std::endl;
@@ -40,6 +40,7 @@ int main(int argc, char* argv[]){
         }
     }
 
+    SupportsCalc::rotate(sm, M_PI/2, 0);
     SupportsCalc::tare(sm);
     SupportsCalc sc(sm);
     

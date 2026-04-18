@@ -9,8 +9,7 @@
 #include <CGAL/Polygon_2.h>
 #include <optional>
 
-#include "HalfplaneIntersection.h"
-
+#include "Halfplane.h"
 #define TOL 0.0000001
 
 typedef CGAL::Simple_cartesian<double> Kernel;
@@ -43,11 +42,6 @@ public:
      * Whether a halfplane intersects the node
      */
     bool intersects(const Halfplane& hp) const;
-    
-    /**
-     * Whether a list of halfplanes intersects the node
-     */
-    bool intersects(const std::vector<Halfplane>& hps) const;
     
     bool intersects(const Ray_3& r) const;
 

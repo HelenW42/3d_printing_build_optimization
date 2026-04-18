@@ -3000,6 +3000,5 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /usr/include/qt6/QtCore/qcoreapplication.h \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.h \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Presentation.h \
  /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/draw_polygon_2.h

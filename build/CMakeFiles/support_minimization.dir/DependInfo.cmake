@@ -9,7 +9,6 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.cpp" "CMakeFiles/support_minimization.dir/BVH.cpp.o" "gcc" "CMakeFiles/support_minimization.dir/BVH.cpp.o.d"
-  "/home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.cpp" "CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o" "gcc" "CMakeFiles/support_minimization.dir/HalfplaneIntersection.cpp.o.d"
   "/home/helen-s-wilson/School/Comp_Geo/Project/src/Presentation.cpp" "CMakeFiles/support_minimization.dir/Presentation.cpp.o" "gcc" "CMakeFiles/support_minimization.dir/Presentation.cpp.o.d"
   "/home/helen-s-wilson/School/Comp_Geo/Project/src/SupportsCalc.cpp" "CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o" "gcc" "CMakeFiles/support_minimization.dir/SupportsCalc.cpp.o.d"
   "/home/helen-s-wilson/School/Comp_Geo/Project/src/main.cpp" "CMakeFiles/support_minimization.dir/main.cpp.o" "gcc" "CMakeFiles/support_minimization.dir/main.cpp.o.d"

@@ -2980,5 +2980,4 @@ CMakeFiles/support_minimization.dir/BVH.cpp.o: \
  /usr/include/qt6/QtGui/QSurfaceFormat \
  /usr/include/qt6/QtCore/QCoreApplication \
  /usr/include/qt6/QtCore/qcoreapplication.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.h \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h

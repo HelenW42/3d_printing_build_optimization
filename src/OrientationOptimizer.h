@@ -6,10 +6,10 @@
 
 class OrientationOptimizer
 {
-
+    OrientationOptimizer(const Mesh& sm) : supportsCalc(sm) {};
 private:
-    Mesh shape;
-    BVH facesBVH;
+    SupportsCalc supportsCalc;
+    Mesh convexHull;
 };
 
 #endif

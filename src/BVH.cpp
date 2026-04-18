@@ -75,31 +75,11 @@ bool BVHNode::intersects(const Halfplane &hp) const
     return hp.contains(bbox);
 }
 
-bool BVHNode::intersects(const std::vector<Halfplane> &hps) const
-{
-    if (firstChild || secondChild)
-    {
-        for (Halfplane hp : hps)
-        {
-            if (!intersects(hp))
-                return false;
-        }
-        return true;
-    }
-    std::cout << "Constructing query halfplane intersection" << std::endl;
-    HalfplaneIntersection intersectTest(hps);
-    std::cout << "Finished constructing query halfplane intersection" << std::endl;
-    std::cout << "Constructing data halfplane intersection" << std::endl;
-    HalfplaneIntersection nodeIntersection(getTriangleHalfplanes(data));
-    std::cout << "Finished constructing data halfplane intersection" << std::endl;
-
-    return nodeIntersection.intersects(intersectTest);
-}
-
 bool BVHNode::intersects(const Ray_3& r) const
 {
     if (!firstChild && !secondChild)
     {
+        if (data.is_degenerate()) return false;
         return CGAL::do_intersect(r, data);
     }
     return CGAL::do_intersect(r, bbox);

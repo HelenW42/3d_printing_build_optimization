@@ -3001,5 +3001,4 @@ CMakeFiles/support_minimization.dir/Presentation.cpp.o: \
  /usr/include/boost/dynamic_bitset/detail/lowest_bit.hpp \
  /usr/include/boost/functional/hash/hash.hpp \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h \
- /home/helen-s-wilson/School/Comp_Geo/Project/src/HalfplaneIntersection.h
+ /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h

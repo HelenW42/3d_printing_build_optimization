@@ -2,8 +2,23 @@
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
-void SupportsCalc::rotate(double theta, double phi)
+void rotateX(Point_3& p, double theta)
 {
+    p = Point_3(p.x(), p.y()*cos(theta) - p.z()*sin(theta), p.y()*sin(theta) + p.z()*cos(theta));
+}
+
+void rotateY(Point_3& p, double phi)
+{
+    p = Point_3(p.x()*cos(phi) + p.z()*sin(phi), p.y(), p.x()*(-sin(phi)) + p.z()*cos(phi));
+}
+
+void SupportsCalc::rotate(Mesh& sm, double theta, double phi)
+{
+    for (Vertex v : sm.vertices())
+    {
+        rotateX(sm.point(v), theta);
+        rotateY(sm.point(v), phi);
+    }
 }
 
 void SupportsCalc::translate(Mesh& sm, double x, double y, double z)
@@ -14,7 +29,6 @@ void SupportsCalc::translate(Mesh& sm, double x, double y, double z)
 
 void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
 {
-    Transform translation(CGAL::TRANSLATION, vec);
     for (Vertex v : sm.vertices())
     {
         sm.point(v) += vec;
