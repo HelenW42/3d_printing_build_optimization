@@ -36,7 +36,7 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
     {
         if (sm.is_empty())
             return;
-
+        
         this->colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
         { return true; };
 
@@ -50,6 +50,7 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
             // #81909d
             return CGAL::IO::Color(0x7E, 0x8B, 0x9E);
         };
+        this->ignore_all_vertices(false);
     }
 };
 
@@ -65,6 +66,7 @@ struct Printbed_Scene_Options : public Mesh_Scene_Options
             // #5d6d7b
             return CGAL::IO::Color(0x5d, 0x6d, 0x7b);
         };
+        this->ignore_all_vertices(true);
     }
 };
 
@@ -76,7 +78,8 @@ struct Supports_Scene_Options : public Mesh_Scene_Options
         { return true; };
         this->vertex_color = [](const Mesh &sm, typename Mesh::Vertex_index fi) -> CGAL::IO::Color
         {
-            return CGAL::IO::Color(0, 0x99, 0);
+            // #7affd5
+            return CGAL::IO::Color(0x7a, 0xff, 0xd5);
         };
         this->colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
         { return true; };

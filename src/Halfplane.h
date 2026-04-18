@@ -48,7 +48,6 @@ public:
 
     Plane_3 plane;
     Oriented_side side;
-
 };
 
 #endif

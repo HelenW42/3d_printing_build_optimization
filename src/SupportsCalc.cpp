@@ -1,4 +1,5 @@
 #include "SupportsCalc.h"
+#include "Presentation.h"
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
@@ -11,6 +12,19 @@ void rotateY(Point_3& p, double phi)
 {
     p = Point_3(p.x()*cos(phi) + p.z()*sin(phi), p.y(), p.x()*(-sin(phi)) + p.z()*cos(phi));
 }
+
+void SupportsCalc::scale(Mesh& sm, double scalingFactor)
+{
+    for (Vertex v : sm.vertices())
+    {
+        Point_3 p = sm.point(v);
+        Vector_3 pointVec(p.x(), p.y(), p.z());
+        Vector_3 scaledVec = scalingFactor*pointVec;
+        Vector_3 offset = scaledVec - pointVec;
+        sm.point(v) += offset;
+    }
+}
+
 
 void SupportsCalc::rotate(Mesh& sm, double theta, double phi)
 {
@@ -136,13 +150,18 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f) const
     std::vector<Halfplane> faceHps = getFaceHalfplanes(sm, faceVerts);
     Triangle_3 faceTri(faceVerts[0], faceVerts[1], faceVerts[2]);
 
+    Triangle_2 flatFace(Point_2(faceVerts[0].x(), faceVerts[0].y()),
+                        Point_2(faceVerts[1].x(), faceVerts[1].y()),
+                        Point_2(faceVerts[2].x(), faceVerts[2].y()));
+
     CGAL::Bbox_3 bbox = faceTri.bbox();
     for (double x = bbox.xmin() + supportsGridXOffset/2.0; x < bbox.xmax(); x += supportsGridXOffset)
     {
         for (double y = bbox.ymin() + supportsGridYOffset/2.0; y < bbox.ymax(); y += supportsGridYOffset)
         {
             Point_3 sampleCenter(x, y, getPlaneZ(faceTri.supporting_plane(), x, y));
-            if (faceHps[0].contains(sampleCenter) && faceHps[1].contains(sampleCenter) && faceHps[2].contains(sampleCenter))
+            Point_2 sampleCenter2(x, y);
+            if (flatFace.bounded_side(sampleCenter2) == CGAL::ON_BOUNDED_SIDE)
             {
                 sampleCenter += Vector_3(0, 0, -0.001);
                 queries.emplace_back(sampleCenter, Vector_3(0, 0, -1));
@@ -169,28 +188,17 @@ Mesh SupportsCalc::supports(const Face &f) const
 
 Mesh SupportsCalc::totalSupports(int &numSupported) const
 {
-    CGAL::Graphics_scene gs;
-    Mesh_Scene_Options mso;
-    mso.ignore_all_edges(true);
-    CGAL::add_to_graphics_scene(sm, gs, mso);
     
     Mesh supportsMesh;
     for (Face f : sm.faces())
     {
         if (needsSupport(sm, f))
         {
+            std::cout << f << std::endl;
             numSupported++;
             supportsMesh.join(supports(f));
         }
     }
-    
-    mso.ignore_all_edges(false);
-    
-    mso.colored_vertex = [](const Mesh &, typename Mesh::Vertex_index fi) -> bool { return true; };
-    mso.vertex_color = [](const Mesh &sm, typename Mesh::Vertex_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0, 0xFF, 0); };
-    
-    CGAL::add_to_graphics_scene(supportsMesh, gs, mso);
-    // CGAL::draw_graphics_scene(gs);
 
     return supportsMesh;
 }

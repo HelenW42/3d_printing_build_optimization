@@ -40,7 +40,8 @@ int main(int argc, char* argv[]){
         }
     }
 
-    SupportsCalc::rotate(sm, M_PI/2, 0);
+    SupportsCalc::scale(sm, 1000);
+    SupportsCalc::rotate(sm, M_PI/4, M_PI/2);
     SupportsCalc::tare(sm);
     SupportsCalc sc(sm);
     
