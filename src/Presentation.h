@@ -44,12 +44,10 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
         {
             if (SupportsCalc::needsSupport(sm, fi))
             {
-                // for (Face f : sm.faces())
-                // {
-                //     if (SupportsCalc::doesOverhang(sm, fi, f)) return CGAL::IO::Color(0xFF, 0xFF, 0xFF);
-                // }
-                return CGAL::IO::Color(0xFF, 0x74, 0x44);
+                // #4dd0e1
+                return CGAL::IO::Color(0x4d, 0xd0, 0xe1);
             }
+            // #81909d
             return CGAL::IO::Color(0x7E, 0x8B, 0x9E);
         };
     }
@@ -64,7 +62,8 @@ struct Printbed_Scene_Options : public Mesh_Scene_Options
 
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
-            return CGAL::IO::Color(0x22, 0x28, 0x31);
+            // #5d6d7b
+            return CGAL::IO::Color(0x5d, 0x6d, 0x7b);
         };
     }
 };
@@ -84,7 +83,8 @@ struct Supports_Scene_Options : public Mesh_Scene_Options
 
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
-            return CGAL::IO::Color(0x99, 0x99, 0x99);
+            // #83c0f3
+            return CGAL::IO::Color(0x83, 0xc0, 0xf3);
         };
     }
 };
