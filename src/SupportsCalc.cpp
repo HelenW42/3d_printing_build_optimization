@@ -25,7 +25,6 @@ void SupportsCalc::scale(Mesh& sm, double scalingFactor)
     }
 }
 
-
 void SupportsCalc::rotate(Mesh& sm, double theta, double phi)
 {
     for (Vertex v : sm.vertices())
@@ -66,6 +65,11 @@ double SupportsCalc::faceAngle(const Mesh& sm, const Face &f)
 {
     Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
     return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
+}
+
+Vector_3 faceNormal(const Mesh& sm, const Face &f)
+{
+    return CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
 }
 
 bool SupportsCalc::onPrintBed(const Mesh& sm, const Face &f)
@@ -163,10 +167,17 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f) const
             Point_2 sampleCenter2(x, y);
             if (flatFace.bounded_side(sampleCenter2) == CGAL::ON_BOUNDED_SIDE)
             {
-                sampleCenter += Vector_3(0, 0, -0.001);
                 queries.emplace_back(sampleCenter, Vector_3(0, 0, -1));
             }
         }
+    }
+
+    if (queries.empty())
+    {
+        Point_3 faceCenter((faceVerts[0].x() + faceVerts[1].x() + faceVerts[2].x())/3, 
+                           (faceVerts[0].y() + faceVerts[1].y() + faceVerts[2].y())/3, 
+                           (faceVerts[0].z() + faceVerts[1].z() + faceVerts[2].z())/3);
+        queries.emplace_back(faceCenter, Vector_3(0, 0, -1));
     }
 
     return queries;
@@ -194,7 +205,6 @@ Mesh SupportsCalc::totalSupports(int &numSupported) const
     {
         if (needsSupport(sm, f))
         {
-            std::cout << f << std::endl;
             numSupported++;
             supportsMesh.join(supports(f));
         }

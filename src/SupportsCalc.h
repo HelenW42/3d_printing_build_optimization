@@ -52,6 +52,8 @@ public:
     // calculates the angle of the face from the vertical
     static double faceAngle(const Mesh& sm, const Face &f);
 
+    static Vector_3 faceNormal(const Mesh& sm, const Face &f);
+
     // calculates the volume of a surface mesh
     static double volume(const Mesh& mesh);
 
