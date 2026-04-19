@@ -80,7 +80,7 @@ bool BVHNode::intersects(const Ray_3& r) const
     if (!firstChild && !secondChild)
     {
         if (data.is_degenerate()) return false;
-        return CGAL::do_intersect(r, data);
+        return CGAL::do_intersect(r, data) && data.supporting_plane().oriented_side(r.source()) != CGAL::ON_ORIENTED_BOUNDARY;
     }
     return CGAL::do_intersect(r, bbox);
 }
