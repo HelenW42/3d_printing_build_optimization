@@ -13,6 +13,16 @@ void rotateY(Point_3 &p, double phi)
     p = Point_3(p.x() * cos(phi) + p.z() * sin(phi), p.y(), p.x() * (-sin(phi)) + p.z() * cos(phi));
 }
 
+void rotateX(Vector_3 &p, double theta)
+{
+    p = Vector_3(p.x(), p.y() * cos(theta) - p.z() * sin(theta), p.y() * sin(theta) + p.z() * cos(theta));
+}
+
+void rotateY(Vector_3 &p, double phi)
+{
+    p = Vector_3(p.x() * cos(phi) + p.z() * sin(phi), p.y(), p.x() * (-sin(phi)) + p.z() * cos(phi));
+}
+
 void SupportsCalc::scale(Mesh &sm, double scalingFactor)
 {
     for (Vertex v : sm.vertices())
@@ -119,7 +129,6 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face &f) const
 {
     std::vector<Ray_3> queries;
     std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
-    std::vector<Halfplane> faceHps = getFaceHalfplanes(sm, faceVerts);
     Triangle_3 faceTri(faceVerts[0], faceVerts[1], faceVerts[2]);
 
     Triangle_2 flatFace(Point_2(faceVerts[0].x(), faceVerts[0].y()),
@@ -132,8 +141,8 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face &f) const
         for (double y = bbox.ymin() + supportsGridYOffset / 2.0; y < bbox.ymax(); y += supportsGridYOffset)
         {
             Point_3 sampleCenter(x, y, getPlaneZ(faceTri.supporting_plane(), x, y));
-            Point_2 sampleCenter2(x, y);
-            if (flatFace.bounded_side(sampleCenter2) == CGAL::ON_BOUNDED_SIDE)
+            Point_2 sampleCenter2D(x, y);
+            if (flatFace.bounded_side(sampleCenter2D) == CGAL::ON_BOUNDED_SIDE)
             {
                 queries.emplace_back(sampleCenter, Vector_3(0, 0, -1));
             }
@@ -229,37 +238,17 @@ std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f)
     return verts;
 }
 
-std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh &sm, const std::vector<Point_3> &faceVerts) const
-{
-    std::vector<Halfplane> faceHalfplanes;
-
-    for (int i = 0; i < faceVerts.size(); i++)
-    {
-        Plane_3 plane(faceVerts[i], faceVerts[(i + 1) % faceVerts.size()],
-                      Point_3(faceVerts[i].x(), faceVerts[i].y(), 0));
-        faceHalfplanes.emplace_back(plane, faceVerts[(i + 2) % faceVerts.size()]);
-    }
-
-    return faceHalfplanes;
-}
-
-Halfplane SupportsCalc::getHalfplaneSupportingFace(const Mesh &sm, const Face &f, const std::vector<Point_3> &faceVerts) const
-{
-    Plane_3 plane(faceVerts[0], faceVerts[1], faceVerts[2]);
-    return Halfplane(plane, faceVerts[0] + CGAL::Polygon_mesh_processing::compute_face_normal(f, sm));
-}
 
 double SupportsCalc::faceAngle(const Face& f) const
 {
-    Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
-    return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
+    return CGAL::approximate_angle(faceNormal(f), Vector_3(0, 0, 1));
 }
 
 Vector_3 SupportsCalc::faceNormal(const Face& f) const
 {
     std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
     Vector_3 norm = CGAL::cross_product(faceVerts[2] - faceVerts[1], faceVerts[0] - faceVerts[1]);
-    return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
+    return norm;
 }
 
 bool SupportsCalc::onPrintBed(const Face& f) const
@@ -283,4 +272,40 @@ bool SupportsCalc::needsSupport(const Face &f) const
         return true;
 
     return true;
+}
+
+Point_3 SupportsCalc::transform(const Point_3& p) const
+{
+    Point_3 transformed = p;
+    rotateX(transformed, angleFromX);
+    rotateY(transformed, angleFromY);
+    transformed -= offsetToXYPlane;
+    return transformed;
+}
+
+Point_3 SupportsCalc::inverseTransform(const Point_3& transformed) const
+{
+    Point_3 p = transformed;
+    rotateX(p, -angleFromX);
+    rotateY(p, -angleFromY);
+    p += offsetToXYPlane;
+    return p;
+}
+
+Vector_3 SupportsCalc::transform(const Vector_3& p) const
+{
+    Vector_3 transformed = p;
+    rotateX(transformed, angleFromX);
+    rotateY(transformed, angleFromY);
+    transformed -= offsetToXYPlane;
+    return transformed;
+}
+
+Vector_3 SupportsCalc::inverseTransform(const Vector_3& transformed) const
+{
+    Vector_3 p = transformed;
+    rotateX(p, -angleFromX);
+    rotateY(p, -angleFromY);
+    p += offsetToXYPlane;
+    return p;
 }

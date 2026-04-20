@@ -34,9 +34,10 @@ class SupportsCalc
 public:
     SupportsCalc(const Mesh &_sm) : sm(_sm), meshBVH(sm)
     {
-        supportsGridXOffset = supportsGridYOffset = std::min((meshBVH.bbox().xmax() - meshBVH.bbox().xmin()),
-                                                             (meshBVH.bbox().ymax() - meshBVH.bbox().ymin())) /
-                                                    200;
+        supportsGridXOffset = supportsGridYOffset = std::min((meshBVH.bbox().xmax() - meshBVH.bbox().xmin()), (meshBVH.bbox().ymax() - meshBVH.bbox().ymin())) / 200;
+        angleFromX = 0;
+        angleFromY = 0;
+        offsetToXYPlane = Vector_3(0, 0, 0);
     };
 
     // rotates the mesh by theta from the x-axis and phi from the y-axis
@@ -79,8 +80,11 @@ private:
     std::vector<Point_3> getVertsOfFace(const Mesh &mesh, const Face &f) const;
     void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const;
     std::vector<Ray_3> getFaceQueries(const Face &f) const;
-    std::vector<Halfplane> getFaceHalfplanes(const Mesh &mesh, const std::vector<Point_3> &faceVerts) const;
-    Halfplane getHalfplaneSupportingFace(const Mesh &mesh, const Face &f, const std::vector<Point_3> &faceVerts) const;
+    Point_3 transform(const Point_3& p) const;
+    Point_3 inverseTransform(const Point_3& p) const;
+    Vector_3 transform(const Vector_3& p) const;
+    Vector_3 inverseTransform(const Vector_3& transformed) const;
+
 
     inline double sign(double x) const
     {
