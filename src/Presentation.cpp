@@ -47,3 +47,35 @@ void Presentation::addPrintBed(Graphics_scene &gs, const Mesh &shape)
 
     CGAL::add_to_graphics_scene(printBed, gs, printbed_gso);
 }
+
+double Presentation::faceAngle(const Mesh &sm, const Face &f)
+{
+    Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
+    return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
+}
+bool Presentation::onPrintBed(const Mesh &sm, const Face &f)
+{
+    for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+    {
+        if (sm.point(v).z() > tol)
+            return false;
+    }
+    return true;
+}
+
+/**
+ * Returns true if the given face makes an angle greater than 45 degrees with
+ * the horizontal and is not on the print bed.
+ */
+bool Presentation::needsSupport(const Mesh &sm, const Face &f)
+{
+    if (onPrintBed(sm, f))
+        return false;
+    double angle = faceAngle(sm, f);
+    if (angle < 135)
+        return false;
+    if (fabs(angle - 180) > tol)
+        return true;
+
+    return true;
+}

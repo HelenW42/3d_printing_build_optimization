@@ -32,39 +32,41 @@ class BVH;
 class SupportsCalc
 {
 public:
-    SupportsCalc(const Mesh& _sm) : sm(_sm), meshBVH(sm)
+    SupportsCalc(const Mesh &_sm) : sm(_sm), meshBVH(sm)
     {
         supportsGridXOffset = supportsGridYOffset = std::min((meshBVH.bbox().xmax() - meshBVH.bbox().xmin()),
-                                                             (meshBVH.bbox().ymax() - meshBVH.bbox().ymin()))/200;
+                                                             (meshBVH.bbox().ymax() - meshBVH.bbox().ymin())) /
+                                                    200;
     };
+
     // rotates the mesh by theta from the x-axis and phi from the y-axis
-    static void rotate(Mesh& sm, double theta, double phi);
-    
-    static void scale(Mesh& sm, double scalingFactor);
+    static void rotate(Mesh &sm, double theta, double phi);
+
+    static void scale(Mesh &sm, double scalingFactor);
 
     // translates the mesh by
-    static void translate(Mesh& sm, double x, double y, double z);
-    static void translate(Mesh& sm, const Vector_3 &vec);
+    static void translate(Mesh &sm, double x, double y, double z);
+    static void translate(Mesh &sm, const Vector_3 &vec);
 
     // shifts the mesh so that the lowest vertex is touching the print bed
-    static void tare(Mesh& sm);
+    static void tare(Mesh &sm);
 
     // calculates the angle of the face from the vertical
-    static double faceAngle(const Mesh& sm, const Face &f);
+    double faceAngle(const Face& f) const;
 
-    static Vector_3 faceNormal(const Mesh& sm, const Face &f);
+    Vector_3 faceNormal(const Face& f) const;
 
     // calculates the volume of a surface mesh
-    static double volume(const Mesh& mesh);
+    static double volume(const Mesh &mesh);
 
     // determines whether the face is resting on the print bed
-    static bool onPrintBed(const Mesh& sm, const Face &f);
+    bool onPrintBed(const Face& f) const;
 
     // adds a triangulated face to sm from the list of vertices
     void addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const;
 
     // determines whether the face needs supports
-    static bool needsSupport(const Mesh& sm, const Face &f);
+    bool needsSupport(const Face &f) const;
 
     // calculates the supports required for a particular face
     Mesh supports(const Face &f) const;
@@ -73,17 +75,19 @@ public:
     Mesh totalSupports(int &numSupported) const;
 
 private:
-    void addSupportForRay(Mesh& support, const Ray_3& query) const;
+    void addSupportForRay(Mesh &support, const Ray_3 &query) const;
     std::vector<Point_3> getVertsOfFace(const Mesh &mesh, const Face &f) const;
     void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const;
-    std::vector<Ray_3> getFaceQueries(const Face& f) const;
-    std::vector<Halfplane> getFaceHalfplanes(const Mesh& mesh, const std::vector<Point_3>& faceVerts) const;
-    Halfplane getHalfplaneSupportingFace(const Mesh& mesh, const Face& f, const std::vector<Point_3>& faceVerts) const;
+    std::vector<Ray_3> getFaceQueries(const Face &f) const;
+    std::vector<Halfplane> getFaceHalfplanes(const Mesh &mesh, const std::vector<Point_3> &faceVerts) const;
+    Halfplane getHalfplaneSupportingFace(const Mesh &mesh, const Face &f, const std::vector<Point_3> &faceVerts) const;
 
     inline double sign(double x) const
     {
-        if (x > 0) return 1;
-        if (x < 0) return -1;
+        if (x > 0)
+            return 1;
+        if (x < 0)
+            return -1;
         return 0;
     }
 
@@ -93,6 +97,10 @@ private:
     BVH meshBVH;
     double supportsGridXOffset;
     double supportsGridYOffset;
+    // Orientation data
+    double angleFromX;
+    double angleFromY;
+    Vector_3 offsetToXYPlane;
 };
 
 #endif

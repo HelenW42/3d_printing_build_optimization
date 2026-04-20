@@ -4,9 +4,10 @@
 #include <fstream>
 #include <string>
 
-void drawbbox(CGAL::Graphics_scene& scene, const CGAL::Bbox_3& bbox);
+void drawbbox(CGAL::Graphics_scene &scene, const CGAL::Bbox_3 &bbox);
 
-int main(int argc, char* argv[]){
+int main(int argc, char *argv[])
+{
     if (argc < 2 || argc > 5)
     {
         std::cerr << "Incorrect number of command line arguments!" << std::endl;
@@ -34,17 +35,20 @@ int main(int argc, char* argv[]){
     {
         for (int i = 2; i < argc; i++)
         {
-            if (std::string(argv[i]) == "--show_print_bed") showPrintBed = true;
-            if (std::string(argv[i]) == "--show_supports") showSupports = true;
-            if (std::string(argv[i]) == "--show_mesh") showMesh = true;
+            if (std::string(argv[i]) == "--show_print_bed")
+                showPrintBed = true;
+            if (std::string(argv[i]) == "--show_supports")
+                showSupports = true;
+            if (std::string(argv[i]) == "--show_mesh")
+                showMesh = true;
         }
     }
 
     SupportsCalc::scale(sm, 1000);
-    SupportsCalc::rotate(sm, M_PI/2, 0);
+    SupportsCalc::rotate(sm, M_PI / 2, 0);
     SupportsCalc::tare(sm);
     SupportsCalc sc(sm);
-    
+
     CGAL::Graphics_scene gs;
     int numSupported = 0;
     Mesh supports = sc.totalSupports(numSupported);
@@ -55,9 +59,9 @@ int main(int argc, char* argv[]){
     std::cout << "Mesh size: " << sm.number_of_faces() << std::endl;
     std::cout << "Number of faces supported: " << numSupported << std::endl;
     std::cout << "Percentage supported: " << (float)numSupported / sm.number_of_faces() << std::endl;
-    
-    std::cout << "Mesh volume to support volume ratio: " << supportVolume/meshVolume << std::endl;
-    std::cout << "Average support volume per supported face: " << ((numSupported) ? supportVolume/numSupported : 0) << std::endl;
+
+    std::cout << "Mesh volume to support volume ratio: " << supportVolume / meshVolume << std::endl;
+    std::cout << "Average support volume per supported face: " << ((numSupported) ? supportVolume / numSupported : 0) << std::endl;
 
     Presentation::present(sm, supports, gs, showPrintBed, showSupports, showMesh);
 }

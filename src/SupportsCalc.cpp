@@ -3,29 +3,29 @@
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
-void rotateX(Point_3& p, double theta)
+void rotateX(Point_3 &p, double theta)
 {
-    p = Point_3(p.x(), p.y()*cos(theta) - p.z()*sin(theta), p.y()*sin(theta) + p.z()*cos(theta));
+    p = Point_3(p.x(), p.y() * cos(theta) - p.z() * sin(theta), p.y() * sin(theta) + p.z() * cos(theta));
 }
 
-void rotateY(Point_3& p, double phi)
+void rotateY(Point_3 &p, double phi)
 {
-    p = Point_3(p.x()*cos(phi) + p.z()*sin(phi), p.y(), p.x()*(-sin(phi)) + p.z()*cos(phi));
+    p = Point_3(p.x() * cos(phi) + p.z() * sin(phi), p.y(), p.x() * (-sin(phi)) + p.z() * cos(phi));
 }
 
-void SupportsCalc::scale(Mesh& sm, double scalingFactor)
+void SupportsCalc::scale(Mesh &sm, double scalingFactor)
 {
     for (Vertex v : sm.vertices())
     {
         Point_3 p = sm.point(v);
         Vector_3 pointVec(p.x(), p.y(), p.z());
-        Vector_3 scaledVec = scalingFactor*pointVec;
+        Vector_3 scaledVec = scalingFactor * pointVec;
         Vector_3 offset = scaledVec - pointVec;
         sm.point(v) += offset;
     }
 }
 
-void SupportsCalc::rotate(Mesh& sm, double theta, double phi)
+void SupportsCalc::rotate(Mesh &sm, double theta, double phi)
 {
     for (Vertex v : sm.vertices())
     {
@@ -34,13 +34,13 @@ void SupportsCalc::rotate(Mesh& sm, double theta, double phi)
     }
 }
 
-void SupportsCalc::translate(Mesh& sm, double x, double y, double z)
+void SupportsCalc::translate(Mesh &sm, double x, double y, double z)
 {
     Vector_3 translation(x, y, z);
     translate(sm, translation);
 }
 
-void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
+void SupportsCalc::translate(Mesh &sm, const Vector_3 &vec)
 {
     for (Vertex v : sm.vertices())
     {
@@ -48,7 +48,7 @@ void SupportsCalc::translate(Mesh& sm, const Vector_3 &vec)
     }
 }
 
-void SupportsCalc::tare(Mesh& sm)
+void SupportsCalc::tare(Mesh &sm)
 {
     double lowestZ = INFINITY;
 
@@ -61,42 +61,9 @@ void SupportsCalc::tare(Mesh& sm)
     translate(sm, 0, 0, -lowestZ);
 }
 
-double SupportsCalc::faceAngle(const Mesh& sm, const Face &f)
-{
-    Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
-    return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
-}
-
-Vector_3 faceNormal(const Mesh& sm, const Face &f)
+Vector_3 faceNormal(const Mesh &sm, const Face &f)
 {
     return CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
-}
-
-bool SupportsCalc::onPrintBed(const Mesh& sm, const Face &f)
-{
-    for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
-    {
-        if (sm.point(v).z() > tol)
-            return false;
-    }
-    return true;
-}
-
-/**
- * Returns true if the given face makes an angle greater than 45 degrees with
- * the horizontal and is not on the print bed.
- */
-bool SupportsCalc::needsSupport(const Mesh& sm, const Face &f)
-{
-    if (onPrintBed(sm, f))
-        return false;
-    double angle = faceAngle(sm, f);
-    if (angle < 135)
-        return false;
-    if (fabs(angle - 180) > tol)
-        return true;
-
-    return true;
 }
 
 void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const
@@ -118,7 +85,7 @@ void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool rev
     }
 }
 
-void SupportsCalc::addSupportForRay(Mesh& support, const Ray_3& query) const
+void SupportsCalc::addSupportForRay(Mesh &support, const Ray_3 &query) const
 {
     std::optional<Point_3> inter = meshBVH.intersectBVH(query);
     Point_3 source = query.source();
@@ -126,28 +93,29 @@ void SupportsCalc::addSupportForRay(Mesh& support, const Ray_3& query) const
     if (inter)
     {
         actualInt = *inter;
-    } else
+    }
+    else
     {
         actualInt = Point_3(source.x(), source.y(), 0);
     }
 
-    std::vector<Vertex> upperFace = {support.add_vertex(Point_3(source.x() + supportsGridXOffset/2.0, source.y() + supportsGridYOffset/2.0, source.z())),
-                                     support.add_vertex(Point_3(source.x() + supportsGridXOffset/2.0, source.y() - supportsGridYOffset/2.0, source.z())),
-                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset/2.0, source.y() - supportsGridYOffset/2.0, source.z())),
-                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset/2.0, source.y() + supportsGridYOffset/2.0, source.z()))};
-    
-    std::vector<Vertex> lowerFace = {support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset/2.0, actualInt.y() + supportsGridYOffset/2.0, actualInt.z())),
-                                     support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset/2.0, actualInt.y() - supportsGridYOffset/2.0, actualInt.z())),
-                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset/2.0, actualInt.y() - supportsGridYOffset/2.0, actualInt.z())),
-                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset/2.0, actualInt.y() + supportsGridYOffset/2.0, actualInt.z()))};
-    
+    std::vector<Vertex> upperFace = {support.add_vertex(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z())),
+                                     support.add_vertex(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z())),
+                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z())),
+                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z()))};
+
+    std::vector<Vertex> lowerFace = {support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z())),
+                                     support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z())),
+                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z())),
+                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z()))};
+
     addFace(support, upperFace, true);
     addFace(support, lowerFace, false);
 
     formPrism(support, upperFace, lowerFace);
 }
 
-std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f) const
+std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face &f) const
 {
     std::vector<Ray_3> queries;
     std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
@@ -159,9 +127,9 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f) const
                         Point_2(faceVerts[2].x(), faceVerts[2].y()));
 
     CGAL::Bbox_3 bbox = faceTri.bbox();
-    for (double x = bbox.xmin() + supportsGridXOffset/2.0; x < bbox.xmax(); x += supportsGridXOffset)
+    for (double x = bbox.xmin() + supportsGridXOffset / 2.0; x < bbox.xmax(); x += supportsGridXOffset)
     {
-        for (double y = bbox.ymin() + supportsGridYOffset/2.0; y < bbox.ymax(); y += supportsGridYOffset)
+        for (double y = bbox.ymin() + supportsGridYOffset / 2.0; y < bbox.ymax(); y += supportsGridYOffset)
         {
             Point_3 sampleCenter(x, y, getPlaneZ(faceTri.supporting_plane(), x, y));
             Point_2 sampleCenter2(x, y);
@@ -174,9 +142,9 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face& f) const
 
     if (queries.empty())
     {
-        Point_3 faceCenter((faceVerts[0].x() + faceVerts[1].x() + faceVerts[2].x())/3, 
-                           (faceVerts[0].y() + faceVerts[1].y() + faceVerts[2].y())/3, 
-                           (faceVerts[0].z() + faceVerts[1].z() + faceVerts[2].z())/3);
+        Point_3 faceCenter((faceVerts[0].x() + faceVerts[1].x() + faceVerts[2].x()) / 3,
+                           (faceVerts[0].y() + faceVerts[1].y() + faceVerts[2].y()) / 3,
+                           (faceVerts[0].z() + faceVerts[1].z() + faceVerts[2].z()) / 3);
         queries.emplace_back(faceCenter, Vector_3(0, 0, -1));
     }
 
@@ -188,22 +156,22 @@ Mesh SupportsCalc::supports(const Face &f) const
     Mesh support;
 
     std::vector<Ray_3> queries = getFaceQueries(f);
-    
+
     for (Ray_3 query : queries)
     {
         addSupportForRay(support, query);
     }
-    
+
     return support;
 }
 
 Mesh SupportsCalc::totalSupports(int &numSupported) const
 {
-    
+
     Mesh supportsMesh;
     for (Face f : sm.faces())
     {
-        if (needsSupport(sm, f))
+        if (needsSupport(f))
         {
             numSupported++;
             supportsMesh.join(supports(f));
@@ -261,7 +229,7 @@ std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f)
     return verts;
 }
 
-std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh& sm, const std::vector<Point_3>& faceVerts) const
+std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh &sm, const std::vector<Point_3> &faceVerts) const
 {
     std::vector<Halfplane> faceHalfplanes;
 
@@ -275,8 +243,44 @@ std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh& sm, const std
     return faceHalfplanes;
 }
 
-Halfplane SupportsCalc::getHalfplaneSupportingFace(const Mesh& sm, const Face& f, const std::vector<Point_3>& faceVerts) const
+Halfplane SupportsCalc::getHalfplaneSupportingFace(const Mesh &sm, const Face &f, const std::vector<Point_3> &faceVerts) const
 {
     Plane_3 plane(faceVerts[0], faceVerts[1], faceVerts[2]);
     return Halfplane(plane, faceVerts[0] + CGAL::Polygon_mesh_processing::compute_face_normal(f, sm));
+}
+
+double SupportsCalc::faceAngle(const Face& f) const
+{
+    Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
+    return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
+}
+
+Vector_3 SupportsCalc::faceNormal(const Face& f) const
+{
+    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
+    Vector_3 norm = CGAL::cross_product(faceVerts[2] - faceVerts[1], faceVerts[0] - faceVerts[1]);
+    return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
+}
+
+bool SupportsCalc::onPrintBed(const Face& f) const
+{
+    for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+    {
+        if (sm.point(v).z() > tol)
+            return false;
+    }
+    return true;
+}
+
+bool SupportsCalc::needsSupport(const Face &f) const
+{
+    if (onPrintBed(f))
+        return false;
+    double angle = faceAngle(f);
+    if (angle < 135)
+        return false;
+    if (fabs(angle - 180) > tol)
+        return true;
+
+    return true;
 }

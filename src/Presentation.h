@@ -25,6 +25,9 @@ typedef CGAL::Graphics_scene Graphics_scene;
 class Presentation
 {
 public:
+    static double faceAngle(const Mesh &sm, const Face &f);
+    static bool onPrintBed(const Mesh &sm, const Face &f);
+    static bool needsSupport(const Mesh &sm, const Face &f);
     void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh);
     void static addPrintBed(Graphics_scene &gs, const Mesh &shape);
     void static addSupports(const Mesh &supports, Graphics_scene &gs);
@@ -42,7 +45,7 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
 
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
-            if (SupportsCalc::needsSupport(sm, fi))
+            if (Presentation::needsSupport(sm, fi))
             {
                 // #4dd0e1
                 return CGAL::IO::Color(0x4d, 0xd0, 0xe1);

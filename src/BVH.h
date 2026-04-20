@@ -31,22 +31,27 @@ public:
     /**
      * Construct an intermediate node
      */
-    BVHNode(BVHNode* child1, BVHNode* child2);
+    BVHNode(BVHNode *child1, BVHNode *child2);
     /**
      * Construct a leaf node
      */
-    BVHNode(const Triangle_3& _data);
+    BVHNode(const Triangle_3 &_data);
 
-    ~BVHNode() { delete firstChild; delete secondChild; }
+    ~BVHNode()
+    {
+        delete firstChild;
+        delete secondChild;
+    }
     /**
      * Whether a halfplane intersects the node
      */
-    bool intersects(const Halfplane& hp) const;
-    
-    bool intersects(const Ray_3& r) const;
+    bool intersects(const Halfplane &hp) const;
 
-    std::optional<Point_3> intersection(const Ray_3& r) const;
+    bool intersects(const Ray_3 &r) const;
+
+    std::optional<Point_3> intersection(const Ray_3 &r) const;
     friend class BVH;
+
 private:
     /**
      * Helper to calculate and assign the radius and center as the
@@ -58,40 +63,42 @@ private:
 
     // REPRESENTATION
     CGAL::Bbox_3 bbox;
-    BVHNode* firstChild;
-    BVHNode* secondChild;
+    BVHNode *firstChild;
+    BVHNode *secondChild;
     Triangle_3 data;
+
 private:
-    std::vector<Halfplane> getTriangleHalfplanes(const Triangle_3& tri) const;
+    std::vector<Halfplane> getTriangleHalfplanes(const Triangle_3 &tri) const;
 };
 
-class BVH {
+class BVH
+{
 public:
     BVH();
     /**
      * Constructs the BVH of the faces in sm with spheres as the bounding volume
      */
-    BVH(const Mesh& sm);
+    BVH(const Mesh &sm);
     ~BVH() { delete root; }
-    int size() const {return _size;}
+    int size() const { return _size; }
     /**
      * finds the highest triangle intersecting the halfplanes
      */
-    std::optional<Point_3> intersectBVH(const Ray_3& query) const;
+    std::optional<Point_3> intersectBVH(const Ray_3 &query) const;
 
     CGAL::Bbox_3 bbox() const { return root->bbox; };
 
-    private:
-    std::optional<Point_3> doIntersect(BVHNode* curr, const Ray_3& query) const;
-    Triangle_2 flattenTri(const Triangle_3& tri) const;
-    Triangle_3 getFaceTriangle(const Mesh& sm, const Face& f) const;
+private:
+    std::optional<Point_3> doIntersect(BVHNode *curr, const Ray_3 &query) const;
+    Triangle_2 flattenTri(const Triangle_3 &tri) const;
+    Triangle_3 getFaceTriangle(const Mesh &sm, const Face &f) const;
     Point_2 pointInOverlap(const Triangle_3 &t1, const Triangle_3 &t2) const;
-    bool overlap(const Triangle_3& t1, const Triangle_3 &t2) const;
-    Point_3 midpoint(const Point_3& p1, const Point_3& p2) const;
+    bool overlap(const Triangle_3 &t1, const Triangle_3 &t2) const;
+    Point_3 midpoint(const Point_3 &p1, const Point_3 &p2) const;
     Point_3 closer(const Point_3 &t1, const Point_3 t2, const Ray_3 &r) const;
-    BVHNode* constructTree(const std::vector<Triangle_3>& tris);
+    BVHNode *constructTree(const std::vector<Triangle_3> &tris);
     // REPRESENTATION
-    BVHNode* root;
+    BVHNode *root;
     size_t _size;
 };
 
