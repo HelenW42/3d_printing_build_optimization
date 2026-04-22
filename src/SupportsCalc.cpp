@@ -3,22 +3,22 @@
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
-void rotateX(Point_3 &p, double theta)
+void SupportsCalc::rotateX(Point_3 &p, double theta)
 {
     p = Point_3(p.x(), p.y() * cos(theta) - p.z() * sin(theta), p.y() * sin(theta) + p.z() * cos(theta));
 }
 
-void rotateY(Point_3 &p, double phi)
+void SupportsCalc::rotateY(Point_3 &p, double phi)
 {
     p = Point_3(p.x() * cos(phi) + p.z() * sin(phi), p.y(), p.x() * (-sin(phi)) + p.z() * cos(phi));
 }
 
-void rotateX(Vector_3 &p, double theta)
+void SupportsCalc::rotateX(Vector_3 &p, double theta)
 {
     p = Vector_3(p.x(), p.y() * cos(theta) - p.z() * sin(theta), p.y() * sin(theta) + p.z() * cos(theta));
 }
 
-void rotateY(Vector_3 &p, double phi)
+void SupportsCalc::rotateY(Vector_3 &p, double phi)
 {
     p = Vector_3(p.x() * cos(phi) + p.z() * sin(phi), p.y(), p.x() * (-sin(phi)) + p.z() * cos(phi));
 }
@@ -71,11 +71,13 @@ void SupportsCalc::tare(Mesh &sm)
     translate(sm, 0, 0, -lowestZ);
 }
 
+// rotated frame
 Vector_3 faceNormal(const Mesh &sm, const Face &f)
 {
     return CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
 }
 
+// world frame
 void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const
 {
     if (face.size() <= 1)
@@ -95,29 +97,31 @@ void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool rev
     }
 }
 
+// world frame -> rotated frame
 void SupportsCalc::addSupportForRay(Mesh &support, const Ray_3 &query) const
 {
     std::optional<Point_3> inter = meshBVH.intersectBVH(query);
-    Point_3 source = query.source();
+    Point_3 source = transform(query.source());
     Point_3 actualInt;
     if (inter)
     {
         actualInt = *inter;
+        actualInt = transform(actualInt);
     }
     else
     {
         actualInt = Point_3(source.x(), source.y(), 0);
     }
 
-    std::vector<Vertex> upperFace = {support.add_vertex(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z())),
-                                     support.add_vertex(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z())),
-                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z())),
-                                     support.add_vertex(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z()))};
+    std::vector<Vertex> upperFace = {support.add_vertex(inverseTransform(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z())))};
 
-    std::vector<Vertex> lowerFace = {support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z())),
-                                     support.add_vertex(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z())),
-                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z())),
-                                     support.add_vertex(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z()))};
+    std::vector<Vertex> lowerFace = {support.add_vertex(inverseTransform(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z())))};
 
     addFace(support, upperFace, true);
     addFace(support, lowerFace, false);
@@ -125,6 +129,7 @@ void SupportsCalc::addSupportForRay(Mesh &support, const Ray_3 &query) const
     formPrism(support, upperFace, lowerFace);
 }
 
+// rotated frame -> world frame
 std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face &f) const
 {
     std::vector<Ray_3> queries;
@@ -136,6 +141,8 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face &f) const
                         Point_2(faceVerts[2].x(), faceVerts[2].y()));
 
     CGAL::Bbox_3 bbox = faceTri.bbox();
+
+    Vector_3 rayDir = inverseTransform(Vector_3(0, 0, -1));
     for (double x = bbox.xmin() + supportsGridXOffset / 2.0; x < bbox.xmax(); x += supportsGridXOffset)
     {
         for (double y = bbox.ymin() + supportsGridYOffset / 2.0; y < bbox.ymax(); y += supportsGridYOffset)
@@ -144,22 +151,25 @@ std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face &f) const
             Point_2 sampleCenter2D(x, y);
             if (flatFace.bounded_side(sampleCenter2D) == CGAL::ON_BOUNDED_SIDE)
             {
-                queries.emplace_back(sampleCenter, Vector_3(0, 0, -1));
+                sampleCenter = inverseTransform(sampleCenter);
+                queries.emplace_back(sampleCenter, rayDir);
             }
         }
     }
 
-    if (queries.empty())
-    {
-        Point_3 faceCenter((faceVerts[0].x() + faceVerts[1].x() + faceVerts[2].x()) / 3,
-                           (faceVerts[0].y() + faceVerts[1].y() + faceVerts[2].y()) / 3,
-                           (faceVerts[0].z() + faceVerts[1].z() + faceVerts[2].z()) / 3);
-        queries.emplace_back(faceCenter, Vector_3(0, 0, -1));
-    }
+    // if (queries.empty())
+    // {
+    //     Point_3 faceCenter((faceVerts[0].x() + faceVerts[1].x() + faceVerts[2].x()) / 3,
+    //                        (faceVerts[0].y() + faceVerts[1].y() + faceVerts[2].y()) / 3,
+    //                        (faceVerts[0].z() + faceVerts[1].z() + faceVerts[2].z()) / 3);
+    //     faceCenter = inverseTransform(faceCenter);
+    //     queries.emplace_back(faceCenter, rayDir);
+    // }
 
     return queries;
 }
 
+// world frame
 Mesh SupportsCalc::supports(const Face &f) const
 {
     Mesh support;
@@ -174,6 +184,7 @@ Mesh SupportsCalc::supports(const Face &f) const
     return support;
 }
 
+// world frame
 Mesh SupportsCalc::totalSupports(int &numSupported) const
 {
 
@@ -190,6 +201,7 @@ Mesh SupportsCalc::totalSupports(int &numSupported) const
     return supportsMesh;
 }
 
+// world frame
 double SupportsCalc::volume(const Mesh &mesh)
 {
     double volume = 0;
@@ -208,6 +220,7 @@ double SupportsCalc::volume(const Mesh &mesh)
     return fabs(volume);
 }
 
+// world frame
 void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const
 {
     std::vector<std::vector<Vertex>> newFaces;
@@ -226,24 +239,26 @@ void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, c
     }
 }
 
+// gives points in rotated frame
 std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f) const
 {
     std::vector<Point_3> verts;
 
     for (Vertex vert : sm.vertices_around_face(sm.halfedge(f)))
     {
-        verts.push_back(sm.point(vert));
+        verts.push_back(transform(sm.point(vert)));
     }
 
     return verts;
 }
 
-
+// rotated frame
 double SupportsCalc::faceAngle(const Face& f) const
 {
     return CGAL::approximate_angle(faceNormal(f), Vector_3(0, 0, 1));
 }
 
+// rotated frame
 Vector_3 SupportsCalc::faceNormal(const Face& f) const
 {
     std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
@@ -251,6 +266,7 @@ Vector_3 SupportsCalc::faceNormal(const Face& f) const
     return norm;
 }
 
+// rotated frame
 bool SupportsCalc::onPrintBed(const Face& f) const
 {
     for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
@@ -261,6 +277,7 @@ bool SupportsCalc::onPrintBed(const Face& f) const
     return true;
 }
 
+// rotated frame
 bool SupportsCalc::needsSupport(const Face &f) const
 {
     if (onPrintBed(f))
@@ -274,6 +291,7 @@ bool SupportsCalc::needsSupport(const Face &f) const
     return true;
 }
 
+// NA
 Point_3 SupportsCalc::transform(const Point_3& p) const
 {
     Point_3 transformed = p;

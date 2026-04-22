@@ -35,10 +35,18 @@ public:
     SupportsCalc(const Mesh &_sm) : sm(_sm), meshBVH(sm)
     {
         supportsGridXOffset = supportsGridYOffset = std::min((meshBVH.bbox().xmax() - meshBVH.bbox().xmin()), (meshBVH.bbox().ymax() - meshBVH.bbox().ymin())) / 200;
-        angleFromX = 0;
+        angleFromX = 0;//M_PI/2;
         angleFromY = 0;
         offsetToXYPlane = Vector_3(0, 0, 0);
     };
+
+    static void rotateX(Point_3 &p, double theta);
+
+    static void rotateY(Point_3 &p, double phi);
+
+    static void rotateX(Vector_3 &p, double theta);
+
+    static void rotateY(Vector_3 &p, double phi);
 
     // rotates the mesh by theta from the x-axis and phi from the y-axis
     static void rotate(Mesh &sm, double theta, double phi);
@@ -75,6 +83,7 @@ public:
     // calculates the total supports required by the entire structure
     Mesh totalSupports(int &numSupported) const;
 
+    void setOrientation(double _angleFromX, double _angleFromY, const Vector_3& _offsetToXYPlane) { angleFromX = _angleFromX; angleFromY = _angleFromY; offsetToXYPlane = _offsetToXYPlane; };
 private:
     void addSupportForRay(Mesh &support, const Ray_3 &query) const;
     std::vector<Point_3> getVertsOfFace(const Mesh &mesh, const Face &f) const;
