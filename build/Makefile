@@ -216,6 +216,30 @@ CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/CGAL_Qt6_moc_and_resources.dir/build.make CMakeFiles/CGAL_Qt6_moc_and_resources.dir/CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s
 .PHONY : CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.cpp.s
 
+OrientationOptimizer.o: OrientationOptimizer.cpp.o
+.PHONY : OrientationOptimizer.o
+
+# target to build an object file
+OrientationOptimizer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/OrientationOptimizer.cpp.o
+.PHONY : OrientationOptimizer.cpp.o
+
+OrientationOptimizer.i: OrientationOptimizer.cpp.i
+.PHONY : OrientationOptimizer.i
+
+# target to preprocess a source file
+OrientationOptimizer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/OrientationOptimizer.cpp.i
+.PHONY : OrientationOptimizer.cpp.i
+
+OrientationOptimizer.s: OrientationOptimizer.cpp.s
+.PHONY : OrientationOptimizer.s
+
+# target to generate assembly for a file
+OrientationOptimizer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/support_minimization.dir/build.make CMakeFiles/support_minimization.dir/OrientationOptimizer.cpp.s
+.PHONY : OrientationOptimizer.cpp.s
+
 Presentation.o: Presentation.cpp.o
 .PHONY : Presentation.o
 
@@ -402,6 +426,9 @@ help:
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.o"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.i"
 	@echo "... CGAL_Qt6_moc_and_resources_autogen/mocs_compilation.s"
+	@echo "... OrientationOptimizer.o"
+	@echo "... OrientationOptimizer.i"
+	@echo "... OrientationOptimizer.s"
 	@echo "... Presentation.o"
 	@echo "... Presentation.i"
 	@echo "... Presentation.s"

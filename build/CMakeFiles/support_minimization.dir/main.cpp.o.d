@@ -3001,4 +3001,36 @@ CMakeFiles/support_minimization.dir/main.cpp.o: \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Halfplane.h \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/BVH.h \
  /home/helen-s-wilson/School/Comp_Geo/Project/src/Presentation.h \
- /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/draw_polygon_2.h
+ /home/helen-s-wilson/CGAL-6.1.1/Polygon/include/CGAL/draw_polygon_2.h \
+ /home/helen-s-wilson/School/Comp_Geo/Project/src/OrientationOptimizer.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_3/include/CGAL/convex_hull_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Convex_hull_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/convex_hull_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/license/Convex_hull_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/convex_hull_traits_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/distance_predicates_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_akl_toussaint.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_akl_toussaint_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/convexity_check_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/convexity_check_2_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_selected_extreme_points_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_selected_extreme_points_2_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_graham_andrew.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_graham_andrew_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/IO/Tee_for_output_iterator.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/ch_bykat.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_2/include/CGAL/Convex_hull_2/ch_bykat_impl.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_3/include/CGAL/Convex_hull_traits_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Installation/include/CGAL/Polyhedron_3_fwd.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Projection_traits_xy_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Projection_traits_xz_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Kernel_23/include/CGAL/Projection_traits_yz_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_3/include/CGAL/Convex_hull_face_base_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_3/include/CGAL/Convex_hull_vertex_base_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_3/include/CGAL/Convex_hull_3/internal/Indexed_triangle_set.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/generators.h \
+ /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/boost/graph/graph_traits_Triangulation_data_structure_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/TDS_2/include/CGAL/boost/graph/properties_Triangulation_data_structure_2.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/internal/Has_member_id.h \
+ /home/helen-s-wilson/CGAL-6.1.1/Convex_hull_3/include/CGAL/convexity_check_3.h \
+ /home/helen-s-wilson/CGAL-6.1.1/BGL/include/CGAL/boost/graph/property_maps.h
