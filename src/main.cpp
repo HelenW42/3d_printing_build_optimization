@@ -8,7 +8,7 @@ void drawbbox(CGAL::Graphics_scene &scene, const CGAL::Bbox_3 &bbox);
 
 int main(int argc, char *argv[])
 {
-    if (argc < 2 || argc > 5)
+    if (argc < 2 || argc > 6)
     {
         std::cerr << "Incorrect number of command line arguments!" << std::endl;
         return EXIT_FAILURE;
@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
     }
     std::cerr << "Finished reading STL file" << std::endl;
 
-    bool showPrintBed = false, showSupports = false, showMesh = false;
+    bool showPrintBed = false, showSupports = false, showMesh = false, ignoreSupportFaces = false;
     if (argc >= 3)
     {
         for (int i = 2; i < argc; i++)
@@ -41,6 +41,8 @@ int main(int argc, char *argv[])
                 showSupports = true;
             if (std::string(argv[i]) == "--show_mesh")
                 showMesh = true;
+            if (std::string(argv[i]) == "--ignore_support_faces")
+                ignoreSupportFaces = true;
         }
     }
 

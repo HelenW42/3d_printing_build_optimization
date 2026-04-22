@@ -28,9 +28,9 @@ public:
     static double faceAngle(const Mesh &sm, const Face &f);
     static bool onPrintBed(const Mesh &sm, const Face &f);
     static bool needsSupport(const Mesh &sm, const Face &f);
-    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh);
+    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh, bool ignoreSupportFaces);
     void static addPrintBed(Graphics_scene &gs, const Mesh &shape);
-    void static addSupports(const Mesh &supports, Graphics_scene &gs);
+    void static addSupports(const Mesh &supports, Graphics_scene &gs, bool ignoreSupportFaces);
 };
 
 struct Colored_faces_given_angle : public Mesh_Scene_Options
@@ -53,7 +53,7 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
             // #81909d
             return CGAL::IO::Color(0x7E, 0x8B, 0x9E);
         };
-        this->ignore_all_vertices(false);
+        this->ignore_all_vertices(true);
     }
 };
 

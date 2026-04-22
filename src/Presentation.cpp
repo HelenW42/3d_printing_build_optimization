@@ -1,23 +1,24 @@
 #include "Presentation.h"
 
-void Presentation::present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh)
+void Presentation::present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh, bool ignoreSupportFaces)
 {
     Colored_faces_given_angle gso_mesh(shape);
     gso_mesh.ignore_all_edges(true);
 
     if (showMesh) CGAL::add_to_graphics_scene(shape, gs, gso_mesh);
     
-    if (showSupports) addSupports(supports, gs);
+    if (showSupports) addSupports(supports, gs, ignoreSupportFaces);
 
     if (showPrintBed) addPrintBed(gs, shape);
 
     CGAL::draw_graphics_scene(gs);
 }
 
-void Presentation::addSupports(const Mesh &supports, Graphics_scene &gs)
+void Presentation::addSupports(const Mesh &supports, Graphics_scene &gs, bool ignoreSupportFaces)
 {
     Supports_Scene_Options supports_gso;
     supports_gso.ignore_all_edges(true);
+    supports_gso.ignore_all_faces(ignoreSupportFaces);
     CGAL::add_to_graphics_scene(supports, gs, supports_gso);
 }
 
