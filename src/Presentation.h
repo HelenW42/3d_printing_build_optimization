@@ -25,10 +25,13 @@ typedef CGAL::Graphics_scene Graphics_scene;
 class Presentation
 {
 public:
+    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh, bool ignoreSupportFaces);
+    friend struct Colored_faces_given_angle;
+private:
     static double faceAngle(const Mesh &sm, const Face &f);
     static bool onPrintBed(const Mesh &sm, const Face &f);
     static bool needsSupport(const Mesh &sm, const Face &f);
-    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh, bool ignoreSupportFaces);
+    // add to graphics scene
     void static addPrintBed(Graphics_scene &gs, const Mesh &shape);
     void static addSupports(const Mesh &supports, Graphics_scene &gs, bool ignoreSupportFaces);
 };

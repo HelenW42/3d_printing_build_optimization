@@ -100,6 +100,7 @@ private:
     // REPRESENTATION
     BVHNode *root;
     size_t _size;
+    CGAL::Graphics_scene gs;
 };
 
 #endif

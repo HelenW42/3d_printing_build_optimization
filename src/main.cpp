@@ -15,7 +15,9 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
+    // read file
     std::string stlFile(argv[1]);
+    // TODO: allow .ply (dragon + buddha are .ply)
     // if (stlFile.substr(stlFile.size() - 4) != ".STL" && stlFile.substr(stlFile.size() - 4) != ".stl")
     // {
     //     std::cerr << "Must input a .STL file, was given " << stlFile.substr(stlFile.size() - 4) << std::endl;
@@ -47,9 +49,9 @@ int main(int argc, char *argv[])
         }
     }
 
-    SupportsCalc::scale(sm, 1000);
-    // SupportsCalc::rotate(sm, M_PI/2, 0);
-    // SupportsCalc::tare(sm);
+    // SupportsCalc::scale(sm, 1000);
+    // SupportsCalc::rotate(sm, 0, 0);
+    SupportsCalc::tare(sm);
     // SupportsCalc sc(sm);
 
     OrientationOptimizer op(sm);

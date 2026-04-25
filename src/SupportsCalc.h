@@ -32,13 +32,12 @@ class BVH;
 class SupportsCalc
 {
 public:
-    SupportsCalc(const Mesh &_sm) : sm(_sm), meshBVH(sm)
+    SupportsCalc(const Mesh &_sm) : sm(_sm), meshBVH(sm), faceBasis(CGAL::Identity_transformation()), originTranslation(0, 0, 0)
     {
         supportsGridXOffset = supportsGridYOffset = std::min((meshBVH.bbox().xmax() - meshBVH.bbox().xmin()), (meshBVH.bbox().ymax() - meshBVH.bbox().ymin())) / 200;
-        angleFromX = 0;//M_PI/2;
-        angleFromY = 0;
-        offsetToXYPlane = Vector_3(0, 0, 0);
     };
+
+    static Transform constructChangeOfBasisFromStandard(const std::vector<Vector_3> &newBasis);
 
     static void rotateX(Point_3 &p, double theta);
 
@@ -53,6 +52,8 @@ public:
 
     static void scale(Mesh &sm, double scalingFactor);
 
+    static void transform(Mesh &sm, const Transform &t);
+
     // translates the mesh by
     static void translate(Mesh &sm, double x, double y, double z);
     static void translate(Mesh &sm, const Vector_3 &vec);
@@ -61,15 +62,15 @@ public:
     static void tare(Mesh &sm);
 
     // calculates the angle of the face from the vertical
-    double faceAngle(const Face& f) const;
+    double faceAngle(const Face &f) const;
 
-    Vector_3 faceNormal(const Face& f) const;
+    Vector_3 faceNormal(const Face &f) const;
 
     // calculates the volume of a surface mesh
     static double volume(const Mesh &mesh);
 
     // determines whether the face is resting on the print bed
-    bool onPrintBed(const Face& f) const;
+    bool onPrintBed(const Face &f) const;
 
     // adds a triangulated face to sm from the list of vertices
     void addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const;
@@ -83,17 +84,22 @@ public:
     // calculates the total supports required by the entire structure
     Mesh totalSupports(int &numSupported) const;
 
-    void setOrientation(double _angleFromX, double _angleFromY, const Vector_3& _offsetToXYPlane) { angleFromX = _angleFromX; angleFromY = _angleFromY; offsetToXYPlane = _offsetToXYPlane; };
+    void changeBasis(const Vector_3 &b1, const Vector_3 &b2, const Vector_3 &b3, const Vector_3 &o)
+    {
+        faceBasis = constructChangeOfBasisFromStandard({b1, b2, b3});
+        originTranslation = o;
+    };
+    static inline double getPlaneZ(const Plane_3 &p, double x, double y) { return (p.a() * x + p.b() * y + p.d()) / (-p.c()); }
+
 private:
     void addSupportForRay(Mesh &support, const Ray_3 &query) const;
     std::vector<Point_3> getVertsOfFace(const Mesh &mesh, const Face &f) const;
     void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const;
     std::vector<Ray_3> getFaceQueries(const Face &f) const;
-    Point_3 transform(const Point_3& p) const;
-    Point_3 inverseTransform(const Point_3& p) const;
-    Vector_3 transform(const Vector_3& p) const;
-    Vector_3 inverseTransform(const Vector_3& transformed) const;
-
+    Point_3 transform(const Point_3 &p) const;
+    Point_3 inverseTransform(const Point_3 &p) const;
+    Vector_3 transform(const Vector_3 &p) const;
+    Vector_3 inverseTransform(const Vector_3 &transformed) const;
 
     inline double sign(double x) const
     {
@@ -104,16 +110,13 @@ private:
         return 0;
     }
 
-    inline double getPlaneZ(const Plane_3 &p, double x, double y) const { return (p.a() * x + p.b() * y + p.d()) / (-p.c()); }
-
     Mesh sm;
     BVH meshBVH;
     double supportsGridXOffset;
     double supportsGridYOffset;
     // Orientation data
-    double angleFromX;
-    double angleFromY;
-    Vector_3 offsetToXYPlane;
+    Transform faceBasis;
+    Vector_3 originTranslation;
 };
 
 #endif

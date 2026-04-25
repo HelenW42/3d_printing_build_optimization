@@ -2,6 +2,9 @@
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
+/**
+ * for bvh debugging
+ */
 void drawbbox(CGAL::Graphics_scene &scene, const CGAL::Bbox_3 &bbox)
 {
     // Extract bounds
@@ -75,6 +78,9 @@ bool BVHNode::intersects(const Halfplane &hp) const
     return hp.contains(bbox);
 }
 
+/**
+ * returns true if the node intersects the ray r
+ */
 bool BVHNode::intersects(const Ray_3 &r) const
 {
     if (!firstChild && !secondChild)
@@ -88,6 +94,9 @@ bool BVHNode::intersects(const Ray_3 &r) const
     return CGAL::do_intersect(r, bbox);
 }
 
+/**
+ * computes the intersection of the node with the ray, if the
+ */
 std::optional<Point_3> BVHNode::intersection(const Ray_3 &r) const
 {
     if (!firstChild && !secondChild)
@@ -103,6 +112,11 @@ std::optional<Point_3> BVHNode::intersection(const Ray_3 &r) const
     return std::optional<Point_3>();
 }
 
+/**
+ * compute/set the bounding box of the node
+ * -> bounding box of child bounding boxes if intermediate
+ * -> bounding box of triangle data if child
+ */
 void BVHNode::setBB()
 {
     if (firstChild && secondChild)
@@ -130,12 +144,18 @@ void BVHNode::setBB()
     }
 }
 
+/**
+ * default constructor
+ */
 BVH::BVH()
 {
     root = nullptr;
     _size = 0;
 }
 
+/**
+ * constructs BVH from surface mesh
+ */
 BVH::BVH(const Mesh &sm)
 {
     // Mesh_Scene_Options mso;

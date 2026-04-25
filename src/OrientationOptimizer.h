@@ -9,19 +9,23 @@
 class OrientationOptimizer
 {
 public:
-    OrientationOptimizer(const Mesh &_sm) : sm(_sm), supportsCalculator(sm)
+    OrientationOptimizer(const Mesh &_sm) : sm(_sm), supportsCalculator(_sm)
     {
         CGAL::convex_hull_3(sm, convexHull);
-        minVolume = INFINITY;
+        std::cout << "# faces on the CH: " << convexHull.num_faces() << std::endl;
     };
+    // finds the minimum-support volume orientation
     void optimize();
-    double supportVolumeForOrientation(double angleFromX, double angleFromY, const Vector_3& offset);
+    // finds the volume for a particular orientation
+    double supportVolumeForOrientation(const Vector_3& newXAxis, const Vector_3& newYAxis, const Vector_3& newZAxis, const Vector_3& originOffset);
 
 private:
-    Mesh sm;
+    // REPRESENTATION
     SupportsCalc supportsCalculator;
     Mesh convexHull;
-    double minVolume;
+    Mesh sm;
+    Face curr;
+    Graphics_scene gs;
 };
 
 #endif

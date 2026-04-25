@@ -1,5 +1,7 @@
 #include "OrientationOptimizer.h"
 
+// computes the centroid of the face
+// face must be a triangle
 Point_3 faceCenter(const Mesh& sm, const Face& f)
 {
     double faceX = 0;
@@ -24,15 +26,18 @@ Point_3 faceCenter(const Mesh& sm, const Face& f)
     return Point_3(faceX, faceY, faceZ);
 }
 
+// finds the minimum orientation
 void OrientationOptimizer::optimize()
 {
     double minVolume = INFINITY;
-    double optimalAngleX = 0;
-    double optimalAngleY = 0;
+    // TODO: find change of basis
+    
     Vector_3 optimalOffset(0,0,0);
+    std::ofstream out_data("data/orientation_support_volume.csv");
     int i = 0;
     for (Face f : convexHull.faces())
     {
+        curr = f;
         i++;
         double percentDone = (((double)i)/convexHull.num_faces())*100;
         std::cout << "\rProgress: [";
@@ -47,27 +52,61 @@ void OrientationOptimizer::optimize()
         }
         std::cout << "]" << std::flush;
         Vector_3 faceNormal = CGAL::Polygon_mesh_processing::compute_face_normal(f, convexHull);
-        Vector_3 projToXZ(0, faceNormal.y(), faceNormal.z());
-        Vector_3 projToYZ(faceNormal.x(), 0, faceNormal.z());
-        double angleFromX = CGAL::approximate_angle(projToXZ, Vector_3(1, 0, 0));
-        double angleFromY = CGAL::approximate_angle(projToYZ, Vector_3(0, 1, 0));
-        Point_3 fCenter = faceCenter(convexHull, f);
-        SupportsCalc::rotateX(fCenter, angleFromX);
-        SupportsCalc::rotateY(fCenter, angleFromY);
-        Vector_3 offset(0, 0, -fCenter.z());
-        double currVolume = supportVolumeForOrientation(angleFromX, angleFromY, offset);
+
+        
+        Point_3 center = faceCenter(convexHull, f);
+        Plane_3 facePlane(center, faceNormal);
+        
+        // Point_3 tmp = center + Vector_3(1,0,0);
+        // tmp = Point_3(tmp.x(), tmp.y(), SupportsCalc::getPlaneZ(facePlane, tmp.x(), tmp.y()));
+        // double angleFromX = CGAL::approximate_angle(xAxis, Vector_3(1,0,0))*M_PI/180;
+        // // xAxis /= sqrt(CGAL::squared_length(xAxis));
+        // tmp = center + Vector_3(0,1,0);
+        // tmp = Point_3(tmp.x(), tmp.y(), SupportsCalc::getPlaneZ(facePlane, tmp.x(), tmp.y()));
+        // // yAxis /= sqrt(CGAL::squared_length(yAxis));
+        
+        // double angleFromY = CGAL::approximate_angle(yAxis, Vector_3(0,1,0))*M_PI/180;
+        Vector_3 offset = center - Point_3(0,0,0);
+        offset = -offset;
+        
+        Vector_3 yAxis = facePlane.base1();
+        yAxis /= sqrt(CGAL::squared_length(yAxis));
+        
+        Vector_3 xAxis = facePlane.base2();
+        xAxis /= sqrt(CGAL::squared_length(xAxis));
+
+        // gs.add_segment(center, center + xAxis*10);
+        // gs.add_segment(center, center + yAxis*10);
+        // gs.add_segment(center, center + faceNormal*10);
+        // Mesh_Scene_Options mso;
+        // mso.colored_face =[f](const Mesh &, typename Mesh::Face_index fi) -> bool
+        // { return fi == f; };
+
+        // mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
+        // {
+        //     return CGAL::IO::Color(0x4d, 0xd0, 0xe1);
+        // };
+        // mso.ignore_all_edges(true);
+        // CGAL::add_to_graphics_scene(convexHull, gs, mso);
+        // CGAL::draw_graphics_scene(gs);
+        // gs.clear();
+        
+        double currVolume = supportVolumeForOrientation(xAxis, yAxis, -faceNormal, offset);
         if (currVolume < minVolume)
         {
-            optimalAngleX = angleFromX;
-            optimalAngleY = angleFromY;
-            optimalOffset = offset;
+            // optimalAngleX = angleFromX;
+            // optimalAngleY = angleFromY;
+            // optimalOffset = offset;
         }
+        std::string cont;
+        std::cin >> cont;
+        if (cont != "c") return;
     }
     std::cout << std::endl;
-    SupportsCalc::rotate(sm, optimalAngleX, optimalAngleY);
+    // SupportsCalc::rotate(sm, optimalAngleX, optimalAngleY);
     SupportsCalc::tare(sm);
 
-    CGAL::Graphics_scene gs;
+    gs.clear();
     int numSupported = 0;
     SupportsCalc sc(sm);
     Mesh supports = sc.totalSupports(numSupported);
@@ -85,9 +124,33 @@ void OrientationOptimizer::optimize()
     Presentation::present(sm, supports, gs, true, true, true, false);
 }
 
-double OrientationOptimizer::supportVolumeForOrientation(double angleFromX, double angleFromY, const Vector_3& offset)
+double OrientationOptimizer::supportVolumeForOrientation(const Vector_3& newXAxis, const Vector_3& newYAxis, const Vector_3& newZAxis, const Vector_3& originOffset)
 {
-    supportsCalculator.setOrientation(angleFromX, angleFromY, offset);
+    supportsCalculator.changeBasis(newXAxis, newYAxis, newZAxis, originOffset);
+
+    Transform t = SupportsCalc::constructChangeOfBasisFromStandard({newXAxis, newYAxis, newZAxis});
+    SupportsCalc::translate(sm, originOffset);
+    SupportsCalc::transform(sm, t.inverse());
+    // SupportsCalc sc(sm);
+    Mesh supports;
+
+    // for (Vertex vert : convexHull.vertices_around_face(convexHull.halfedge(curr)))
+    // {
+    //     supports.add_vertex(t.inverse()(convexHull.point(vert)+ originOffset));
+    // }
+
+    // Presentation::present(sm, supports, gs, true, true, true, false);
+
     int numSupported;
-    return SupportsCalc::volume(supportsCalculator.totalSupports(numSupported));
+    supports = supportsCalculator.totalSupports(numSupported);
+
+    gs.clear();
+    SupportsCalc::transform(sm, t);
+    SupportsCalc::translate(sm, -originOffset);
+    SupportsCalc::transform(supports, t);
+    SupportsCalc::translate(supports, -originOffset);
+
+    Presentation::present(sm, supports, gs, true, true, true, false);
+    gs.clear();
+    return SupportsCalc::volume(supports);
 }
