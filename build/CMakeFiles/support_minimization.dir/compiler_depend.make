@@ -4643,6 +4643,7 @@ CMakeFiles/support_minimization.dir/OrientationOptimizer.cpp.o: /home/helen-s-wi
   /usr/include/boost/math/tools/assert.hpp \
   /usr/include/boost/math/tools/atomic.hpp \
   /usr/include/boost/math/tools/big_constant.hpp \
+  /usr/include/boost/math/tools/color_maps.hpp \
   /usr/include/boost/math/tools/complex.hpp \
   /usr/include/boost/math/tools/config.hpp \
   /usr/include/boost/math/tools/convert_from_string.hpp \
@@ -21220,6 +21221,8 @@ CMakeFiles/support_minimization.dir/OrientationOptimizer.cpp.o:
 /usr/lib64/libX11.so.6:
 
 /usr/include/boost/math/tools/detail/polynomial_horner3_20.hpp:
+
+/usr/include/boost/math/tools/color_maps.hpp:
 
 /usr/include/boost/math/tools/detail/rational_horner3_20.hpp:
 

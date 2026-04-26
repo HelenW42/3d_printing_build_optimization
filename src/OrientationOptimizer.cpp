@@ -1,8 +1,9 @@
 #include "OrientationOptimizer.h"
+#include <boost/math/tools/color_maps.hpp>
 
 // computes the centroid of the face
 // face must be a triangle
-Point_3 faceCenter(const Mesh& sm, const Face& f)
+Point_3 faceCenter(const Mesh &sm, const Face &f)
 {
     double faceX = 0;
     double faceY = 0;
@@ -22,76 +23,93 @@ Point_3 faceCenter(const Mesh& sm, const Face& f)
     }
     faceX /= faceVerts.size();
     faceY /= faceVerts.size();
-    faceZ /= faceVerts.size();    
+    faceZ /= faceVerts.size();
     return Point_3(faceX, faceY, faceZ);
+}
+
+// get theta (angle from z axis) of vector p
+double getSphericalTheta(const Vector_3 &v)
+{
+    if (v.z() > 0)
+        return atan2(sqrt(v.x() * v.x() + v.y() * v.y()), v.z());
+    if (v.z() < 0)
+        return atan2(sqrt(v.x() * v.x() + v.y() * v.y()), v.z()) + M_PI;
+    if (fabs(sqrt(v.x() * v.x() + v.y() * v.y())) > 0)
+        return M_PI / 2;
+    return 0;
+}
+
+double getSphericalPhi(const Vector_3 &v)
+{
+    if (v.x() > 0)
+        return atan2(v.y(), v.x());
+    else if (v.x() < 0 && v.y() >= 0)
+        return atan2(v.y(), v.x()) + M_PI;
+    else if (v.x() < 0 && v.y() < 0)
+        return atan2(v.y(), v.x()) - M_PI;
+    else if (v.y() > 0)
+        return M_PI / 2;
+    else
+        return -M_PI / 2;
+}
+
+CGAL::IO::Color volumeToColor(double volume, double minVol, double maxVol)
+{
+    double normedVolume = (volume - minVol)/(maxVol - minVol);
+
+    std::function<std::array<double, 3>(double)> colorMap = boost::math::tools::plasma<double>;
+    std::array<uint8_t, 4UL> color = boost::math::tools::to_8bit_rgba(colorMap(normedVolume));
+    return CGAL::IO::Color(color[0], color[1], color[2]);
 }
 
 // finds the minimum orientation
 void OrientationOptimizer::optimize()
 {
     double minVolume = INFINITY;
-    Vector_3 optimalXAxis = Vector_3(1,0,0);
-    Vector_3 optimalYAxis = Vector_3(0,1,0);
-    Vector_3 optimalZAxis = Vector_3(0,0,1);
-    Vector_3 optimalOffset(0,0,0);
-    std::ofstream out_data("data/orientation_support_volume.csv");
+    Vector_3 optimalXAxis = Vector_3(1, 0, 0);
+    Vector_3 optimalYAxis = Vector_3(0, 1, 0);
+    Vector_3 optimalZAxis = Vector_3(0, 0, 1);
+    Vector_3 optimalOffset(0, 0, 0);
+
+    // for data collection
+    std::ofstream out_data("dataplot/orientation_support_volume.csv");
+    std::unordered_map<Face, double> faceToVolume;
+    double maxVolume = 0;
+
     int i = 0;
     for (Face f : convexHull.faces())
     {
         curr = f;
+
+        // progress bar
         i++;
-        double percentDone = (((double)i)/convexHull.num_faces())*100;
+        double percentDone = (((double)i) / convexHull.num_faces()) * 100;
         std::cout << "\rProgress: [";
         int j = 0;
-        for (; j < percentDone; j+=2)
+        for (; j < percentDone; j += 2)
         {
             std::cout << "X";
         }
-        for (; j < 100; j+=2)
+        for (; j < 100; j += 2)
         {
             std::cout << " ";
         }
         std::cout << "]" << std::flush;
+
         Vector_3 faceNormal = CGAL::Polygon_mesh_processing::compute_face_normal(f, convexHull);
 
-        
         Point_3 center = faceCenter(convexHull, f);
         Plane_3 facePlane(center, faceNormal);
-        
-        // Point_3 tmp = center + Vector_3(1,0,0);
-        // tmp = Point_3(tmp.x(), tmp.y(), SupportsCalc::getPlaneZ(facePlane, tmp.x(), tmp.y()));
-        // double angleFromX = CGAL::approximate_angle(xAxis, Vector_3(1,0,0))*M_PI/180;
-        // // xAxis /= sqrt(CGAL::squared_length(xAxis));
-        // tmp = center + Vector_3(0,1,0);
-        // tmp = Point_3(tmp.x(), tmp.y(), SupportsCalc::getPlaneZ(facePlane, tmp.x(), tmp.y()));
-        // // yAxis /= sqrt(CGAL::squared_length(yAxis));
-        
-        // double angleFromY = CGAL::approximate_angle(yAxis, Vector_3(0,1,0))*M_PI/180;
-        Vector_3 offset = center - Point_3(0,0,0);
+
+        Vector_3 offset = center - Point_3(0, 0, 0);
         offset = -offset;
-        
+
         Vector_3 yAxis = facePlane.base1();
-        yAxis /= sqrt(CGAL::squared_length(yAxis));
-        
         Vector_3 xAxis = facePlane.base2();
+
+        yAxis /= sqrt(CGAL::squared_length(yAxis));
         xAxis /= sqrt(CGAL::squared_length(xAxis));
 
-        // gs.add_segment(center, center + xAxis*10);
-        // gs.add_segment(center, center + yAxis*10);
-        // gs.add_segment(center, center + faceNormal*10);
-        // Mesh_Scene_Options mso;
-        // mso.colored_face =[f](const Mesh &, typename Mesh::Face_index fi) -> bool
-        // { return fi == f; };
-
-        // mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
-        // {
-        //     return CGAL::IO::Color(0x4d, 0xd0, 0xe1);
-        // };
-        // mso.ignore_all_edges(true);
-        // CGAL::add_to_graphics_scene(convexHull, gs, mso);
-        // CGAL::draw_graphics_scene(gs);
-        // gs.clear();
-        
         double currVolume = supportVolumeForOrientation(xAxis, yAxis, -faceNormal, offset);
         if (currVolume < minVolume)
         {
@@ -101,21 +119,30 @@ void OrientationOptimizer::optimize()
             optimalZAxis = -faceNormal;
             optimalOffset = offset;
         }
-        out_data << currVolume << "\t";
-        out_data << acos(faceNormal.z()) <<"\t";
-        out_data << SupportsCalc::sign(faceNormal.y())*acos(sqrt(faceNormal.x()*faceNormal.x() + faceNormal.y()*faceNormal.y())) << std::endl;
-        // std::string cont;
-        // std::cin >> cont;
-        // if (cont != "c") return;
-    }
-    std::cout << std::endl;
-    // SupportsCalc::rotate(sm, optimalAngleX, optimalAngleY);
-    Transform t = SupportsCalc::constructChangeOfBasisFromStandard({optimalXAxis, optimalYAxis, optimalZAxis});
-    SupportsCalc::transform(sm, t);
-    SupportsCalc::translate(sm, optimalOffset);
-    SupportsCalc::tare(sm);
 
-    // gs.clear();
+        // data collection/presentation
+        out_data << currVolume << ", " << getSphericalTheta(faceNormal) << ", " << getSphericalPhi(faceNormal) << std::endl;
+        if (currVolume > maxVolume) maxVolume = currVolume;
+        faceToVolume[f] = currVolume;
+    }
+
+    Mesh_Scene_Options mso;
+    mso.ignore_all_edges(true);
+    mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool { return true; };
+    mso.face_color = [faceToVolume, minVolume, maxVolume](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
+    {
+        return volumeToColor(faceToVolume.at(fi), minVolume, maxVolume);
+    };
+
+    CGAL::draw(convexHull, mso);
+
+    std::cout << std::endl;
+    Transform t = SupportsCalc::constructChangeOfBasisFromStandard({optimalXAxis, optimalYAxis, optimalZAxis});
+
+    SupportsCalc::translate(sm, optimalOffset);
+    SupportsCalc::transform(sm, t);
+    // SupportsCalc::tare(sm);
+
     int numSupported = 0;
     SupportsCalc sc(sm);
     Mesh supports = sc.totalSupports(numSupported);
@@ -133,37 +160,16 @@ void OrientationOptimizer::optimize()
     Presentation::present(sm, supports, gs, true, true, true, false);
 }
 
-double OrientationOptimizer::supportVolumeForOrientation(const Vector_3& newXAxis, const Vector_3& newYAxis, const Vector_3& newZAxis, const Vector_3& originOffset)
+double OrientationOptimizer::supportVolumeForOrientation(const Vector_3 &newXAxis, const Vector_3 &newYAxis, const Vector_3 &newZAxis, const Vector_3 &originOffset)
 {
     supportsCalculator.changeBasis(newXAxis, newYAxis, newZAxis, originOffset);
 
     Transform t = SupportsCalc::constructChangeOfBasisFromStandard({newXAxis, newYAxis, newZAxis});
-    // SupportsCalc::translate(sm, originOffset);
-    // SupportsCalc::transform(sm, t.inverse());
-    // SupportsCalc sc(sm);
     Mesh supports;
-
-    // for (Vertex vert : convexHull.vertices_around_face(convexHull.halfedge(curr)))
-    // {
-    //     supports.add_vertex(t.inverse()(convexHull.point(vert)+ originOffset));
-    // }
-
-    // Presentation::present(sm, supports, gs, true, true, true, false);
 
     int numSupported;
     supports = supportsCalculator.totalSupports(numSupported);
-    // supports = sc.totalSupports(numSupported);
-
-    // gs.clear();
-    // SupportsCalc::transform(sm, t);h
-
-    // SupportsCalc::translate(sm, -originOffset);
-    // SupportsCalc::transform(supports, t);
-    // SupportsCalc::translate(supports, -originOffset);
-
-    // Presentation::present(sm, supports, gs, true, true, true, false);
     double volume = SupportsCalc::volume(supports);
-    // std::cout << volume << std::endl;
     gs.clear();
     return volume;
 }

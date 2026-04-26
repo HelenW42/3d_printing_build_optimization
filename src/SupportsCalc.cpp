@@ -391,7 +391,7 @@ Point_3 SupportsCalc::transform(const Point_3 &_p) const
     return faceBasis.inverse()(_p + originTranslation);
 }
 
-// transform from face to standard frame
+// transform from face to standard framerotated frame
 Point_3 SupportsCalc::inverseTransform(const Point_3 &transformed) const
 {
     return faceBasis(transformed) - originTranslation;
