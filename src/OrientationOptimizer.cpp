@@ -30,8 +30,9 @@ Point_3 faceCenter(const Mesh& sm, const Face& f)
 void OrientationOptimizer::optimize()
 {
     double minVolume = INFINITY;
-    // TODO: find change of basis
-    
+    Vector_3 optimalXAxis = Vector_3(1,0,0);
+    Vector_3 optimalYAxis = Vector_3(0,1,0);
+    Vector_3 optimalZAxis = Vector_3(0,0,1);
     Vector_3 optimalOffset(0,0,0);
     std::ofstream out_data("data/orientation_support_volume.csv");
     int i = 0;
@@ -94,19 +95,27 @@ void OrientationOptimizer::optimize()
         double currVolume = supportVolumeForOrientation(xAxis, yAxis, -faceNormal, offset);
         if (currVolume < minVolume)
         {
-            // optimalAngleX = angleFromX;
-            // optimalAngleY = angleFromY;
-            // optimalOffset = offset;
+            minVolume = currVolume;
+            optimalXAxis = xAxis;
+            optimalYAxis = yAxis;
+            optimalZAxis = -faceNormal;
+            optimalOffset = offset;
         }
-        std::string cont;
-        std::cin >> cont;
-        if (cont != "c") return;
+        out_data << currVolume << "\t";
+        out_data << acos(faceNormal.z()) <<"\t";
+        out_data << SupportsCalc::sign(faceNormal.y())*acos(sqrt(faceNormal.x()*faceNormal.x() + faceNormal.y()*faceNormal.y())) << std::endl;
+        // std::string cont;
+        // std::cin >> cont;
+        // if (cont != "c") return;
     }
     std::cout << std::endl;
     // SupportsCalc::rotate(sm, optimalAngleX, optimalAngleY);
+    Transform t = SupportsCalc::constructChangeOfBasisFromStandard({optimalXAxis, optimalYAxis, optimalZAxis});
+    SupportsCalc::transform(sm, t);
+    SupportsCalc::translate(sm, optimalOffset);
     SupportsCalc::tare(sm);
 
-    gs.clear();
+    // gs.clear();
     int numSupported = 0;
     SupportsCalc sc(sm);
     Mesh supports = sc.totalSupports(numSupported);
@@ -129,8 +138,8 @@ double OrientationOptimizer::supportVolumeForOrientation(const Vector_3& newXAxi
     supportsCalculator.changeBasis(newXAxis, newYAxis, newZAxis, originOffset);
 
     Transform t = SupportsCalc::constructChangeOfBasisFromStandard({newXAxis, newYAxis, newZAxis});
-    SupportsCalc::translate(sm, originOffset);
-    SupportsCalc::transform(sm, t.inverse());
+    // SupportsCalc::translate(sm, originOffset);
+    // SupportsCalc::transform(sm, t.inverse());
     // SupportsCalc sc(sm);
     Mesh supports;
 
@@ -143,14 +152,18 @@ double OrientationOptimizer::supportVolumeForOrientation(const Vector_3& newXAxi
 
     int numSupported;
     supports = supportsCalculator.totalSupports(numSupported);
+    // supports = sc.totalSupports(numSupported);
 
-    gs.clear();
-    SupportsCalc::transform(sm, t);
-    SupportsCalc::translate(sm, -originOffset);
-    SupportsCalc::transform(supports, t);
-    SupportsCalc::translate(supports, -originOffset);
+    // gs.clear();
+    // SupportsCalc::transform(sm, t);h
 
-    Presentation::present(sm, supports, gs, true, true, true, false);
+    // SupportsCalc::translate(sm, -originOffset);
+    // SupportsCalc::transform(supports, t);
+    // SupportsCalc::translate(supports, -originOffset);
+
+    // Presentation::present(sm, supports, gs, true, true, true, false);
+    double volume = SupportsCalc::volume(supports);
+    // std::cout << volume << std::endl;
     gs.clear();
-    return SupportsCalc::volume(supports);
+    return volume;
 }

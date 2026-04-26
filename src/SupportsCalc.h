@@ -38,21 +38,28 @@ public:
     };
 
     static Transform constructChangeOfBasisFromStandard(const std::vector<Vector_3> &newBasis);
-
+    
     static void rotateX(Point_3 &p, double theta);
-
+    
     static void rotateY(Point_3 &p, double phi);
-
+    
     static void rotateX(Vector_3 &p, double theta);
-
+    
     static void rotateY(Vector_3 &p, double phi);
-
+    
     // rotates the mesh by theta from the x-axis and phi from the y-axis
     static void rotate(Mesh &sm, double theta, double phi);
-
+    
     static void scale(Mesh &sm, double scalingFactor);
-
+    
     static void transform(Mesh &sm, const Transform &t);
+    
+    static inline double sign(double x)
+    {
+        if (x >= 0)
+            return 1;
+        return -1;
+    }
 
     // translates the mesh by
     static void translate(Mesh &sm, double x, double y, double z);
@@ -97,18 +104,11 @@ private:
     void formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const;
     std::vector<Ray_3> getFaceQueries(const Face &f) const;
     Point_3 transform(const Point_3 &p) const;
+    Point_3 faceCenter(const Face& f) const;
     Point_3 inverseTransform(const Point_3 &p) const;
     Vector_3 transform(const Vector_3 &p) const;
     Vector_3 inverseTransform(const Vector_3 &transformed) const;
 
-    inline double sign(double x) const
-    {
-        if (x > 0)
-            return 1;
-        if (x < 0)
-            return -1;
-        return 0;
-    }
 
     Mesh sm;
     BVH meshBVH;
