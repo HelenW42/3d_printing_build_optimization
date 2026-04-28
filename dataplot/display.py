@@ -7,7 +7,7 @@ from scipy.interpolate import griddata
 fig = plt.figure(figsize=plt.figaspect(0.5))
 # ax = fig.add_subplot(1, 2, 1, projection='3d')
 # note this: you can skip rows!
-my_data = np.genfromtxt('parsed.csv', delimiter=',')
+my_data = np.genfromtxt('bunny_low_parsed.csv', delimiter=',')
 X = my_data[:,0]
 Y = my_data[:,1]
 Z = my_data[:,2]
