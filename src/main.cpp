@@ -9,7 +9,7 @@ void drawbbox(CGAL::Graphics_scene &scene, const CGAL::Bbox_3 &bbox);
 
 int main(int argc, char *argv[])
 {
-    if (argc < 2 || argc > 6)
+    if (argc < 3 || argc > 7)
     {
         std::cerr << "Incorrect number of command line arguments!" << std::endl;
         return EXIT_FAILURE;
@@ -23,6 +23,8 @@ int main(int argc, char *argv[])
     //     std::cerr << "Must input a .STL file, was given " << stlFile.substr(stlFile.size() - 4) << std::endl;
     //     return EXIT_FAILURE;
     // }
+
+    std::string data_title(argv[2]);
 
     Mesh sm;
     std::cerr << "Reading STL file" << std::endl;
@@ -54,6 +56,6 @@ int main(int argc, char *argv[])
     SupportsCalc::tare(sm);
     // SupportsCalc sc(sm);
 
-    OrientationOptimizer op(sm);
+    OrientationOptimizer op(sm, data_title);
     op.optimize();
 }

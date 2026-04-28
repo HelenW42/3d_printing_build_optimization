@@ -1,6 +1,18 @@
 #include "OrientationOptimizer.h"
 #include <boost/math/tools/color_maps.hpp>
 
+std::vector<Point_3> verts(const Mesh& sm, const Face& f)
+{
+    std::vector<Point_3> faceVerts;
+
+    for (Vertex vert : sm.vertices_around_face(sm.halfedge(f)))
+    {
+        faceVerts.push_back(sm.point(vert));
+    }
+
+    return faceVerts;
+}
+
 // computes the centroid of the face
 // face must be a triangle
 Point_3 faceCenter(const Mesh &sm, const Face &f)
@@ -8,12 +20,7 @@ Point_3 faceCenter(const Mesh &sm, const Face &f)
     double faceX = 0;
     double faceY = 0;
     double faceZ = 0;
-    std::vector<Point_3> faceVerts;
-
-    for (Vertex vert : sm.vertices_around_face(sm.halfedge(f)))
-    {
-        faceVerts.push_back(sm.point(vert));
-    }
+    std::vector<Point_3> faceVerts = verts(sm ,f);
 
     for (Point_3 p : faceVerts)
     {
@@ -53,15 +60,6 @@ double getSphericalPhi(const Vector_3 &v)
         return -M_PI / 2;
 }
 
-CGAL::IO::Color volumeToColor(double volume, double minVol, double maxVol)
-{
-    double normedVolume = (volume - minVol)/(maxVol - minVol);
-
-    std::function<std::array<double, 3>(double)> colorMap = boost::math::tools::plasma<double>;
-    std::array<uint8_t, 4UL> color = boost::math::tools::to_8bit_rgba(colorMap(normedVolume));
-    return CGAL::IO::Color(color[0], color[1], color[2]);
-}
-
 // finds the minimum orientation
 void OrientationOptimizer::optimize()
 {
@@ -72,8 +70,8 @@ void OrientationOptimizer::optimize()
     Vector_3 optimalOffset(0, 0, 0);
 
     // for data collection
-    std::ofstream out_data("dataplot/orientation_support_volume.csv");
-    std::unordered_map<Face, double> faceToVolume;
+    std::ofstream out_data("dataplot/" + input_file + "orientation_support_volume.csv");
+    std::ofstream convexhull_volume("dataplot/" + input_file + "convexhull_data.csv");
     double maxVolume = 0;
 
     int i = 0;
@@ -123,24 +121,18 @@ void OrientationOptimizer::optimize()
         // data collection/presentation
         out_data << currVolume << ", " << getSphericalTheta(faceNormal) << ", " << getSphericalPhi(faceNormal) << std::endl;
         if (currVolume > maxVolume) maxVolume = currVolume;
-        faceToVolume[f] = currVolume;
+        std::vector<Point_3> faceVerts = verts(convexHull, f);
+        convexhull_volume << faceVerts[0].x() << " " << faceVerts[0].y() << " " << faceVerts[0].z() << " ";
+        convexhull_volume << faceVerts[1].x() << " " << faceVerts[1].y() << " " << faceVerts[1].z() << " ";
+        convexhull_volume << faceVerts[2].x() << " " << faceVerts[2].y() << " " << faceVerts[2].z() << " ";
+        convexhull_volume << currVolume << std::endl;
     }
-
-    Mesh_Scene_Options mso;
-    mso.ignore_all_edges(true);
-    mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool { return true; };
-    mso.face_color = [faceToVolume, minVolume, maxVolume](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
-    {
-        return volumeToColor(faceToVolume.at(fi), minVolume, maxVolume);
-    };
-
-    CGAL::draw(convexHull, mso);
 
     std::cout << std::endl;
     Transform t = SupportsCalc::constructChangeOfBasisFromStandard({optimalXAxis, optimalYAxis, optimalZAxis});
 
     SupportsCalc::translate(sm, optimalOffset);
-    SupportsCalc::transform(sm, t);
+    SupportsCalc::transform(sm, t.inverse());
     // SupportsCalc::tare(sm);
 
     int numSupported = 0;
