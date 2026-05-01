@@ -66,19 +66,6 @@ BVHNode::BVHNode(const Triangle_3 &_data)
 }
 
 /**
- * returns true if the node intersects the halfplane
- */
-bool BVHNode::intersects(const Halfplane &hp) const
-{
-    if (firstChild == nullptr && secondChild == nullptr)
-    {
-        return hp.contains(data[0]) || hp.contains(data[1]) || hp.contains(data[2]);
-    }
-
-    return hp.contains(bbox);
-}
-
-/**
  * returns true if the node intersects the ray r
  */
 bool BVHNode::intersects(const Ray_3 &r) const
@@ -167,47 +154,50 @@ BVH::BVH(const Mesh &sm)
     // mesh = sm;
     // CGAL::add_to_graphics_scene(sm, gs);
 
-    std::list<Face> facesToAdd;
+    // std::list<Face> facesToAdd;
 
-    std::unordered_set<Face> visitedFaces;
-    std::unordered_set<Vertex> visitedVerts;
+    // std::unordered_set<Face> visitedFaces;
+    // std::unordered_set<Vertex> visitedVerts;
 
-    visitedFaces.insert(Mesh::null_face());
-    visitedVerts.insert(Mesh::null_vertex());
+    // visitedFaces.insert(Mesh::null_face());
+    // visitedVerts.insert(Mesh::null_vertex());
 
     std::vector<Triangle_3> tris;
 
     _size = 0;
 
-    facesToAdd.push_back(*sm.faces_begin());
+    // facesToAdd.push_back(*sm.faces_begin());
 
-    while (!facesToAdd.empty())
+    // while (!facesToAdd.empty())
+    // {
+    //     Face curr = facesToAdd.front();
+    //     facesToAdd.pop_front();
+    //     if (visitedFaces.count(curr))
+    //         continue;
+
+    //     visitedFaces.insert(curr);
+    //     tris.push_back(getFaceTriangle(sm, curr));
+
+    //     for (Vertex v : sm.vertices_around_face(sm.halfedge(curr)))
+    //     {
+    //         if (visitedVerts.count(v))
+    //             continue;
+    //         visitedVerts.insert(v);
+    //         for (Face f : sm.faces_around_target(sm.halfedge(v)))
+    //         {
+    //             if (visitedFaces.count(f))
+    //                 continue;
+    //             visitedFaces.insert(curr);
+    //             facesToAdd.push_back(f);
+    //         }
+    //     }
+    // }
+    for (Face f : sm.faces())
     {
-        Face curr = facesToAdd.front();
-        facesToAdd.pop_front();
-        if (visitedFaces.count(curr))
-            continue;
-
-        visitedFaces.insert(curr);
-        tris.push_back(getFaceTriangle(sm, curr));
-
-        for (Vertex v : sm.vertices_around_face(sm.halfedge(curr)))
-        {
-            if (visitedVerts.count(v))
-                continue;
-            visitedVerts.insert(v);
-            for (Face f : sm.faces_around_target(sm.halfedge(v)))
-            {
-                if (visitedFaces.count(f))
-                    continue;
-                visitedFaces.insert(curr);
-                facesToAdd.push_back(f);
-            }
-        }
+        tris.push_back(getFaceTriangle(sm, f));
     }
 
     root = constructTree(tris);
-    // drawbbox(gs, root->bbox);
 
     std::cerr << sm.number_of_faces() << std::endl;
     std::cerr << _size << std::endl;
@@ -279,7 +269,6 @@ BVHNode *BVH::constructTree(const std::vector<Triangle_3> &tris)
             negTris.push_back(onBoundary[i]);
     }
     _size++;
-    // CGAL::draw_graphics_scene(gs);
     return new BVHNode(constructTree(posTris), constructTree(negTris));
 }
 
@@ -384,18 +373,4 @@ Point_3 BVH::closer(const Point_3 &t1, const Point_3 t2, const Ray_3 &r) const
         return t1;
     }
     return t2;
-}
-
-std::vector<Halfplane> BVHNode::getTriangleHalfplanes(const Triangle_3 &tri) const
-{
-    std::vector<Halfplane> hps;
-
-    for (int i = 0; i < 3; i++)
-    {
-        Plane_3 plane(tri.vertex(i), tri.vertex(i + 1),
-                      Point_3(tri.vertex(i).x(), tri.vertex(i).y(), 0));
-        hps.emplace_back(plane, tri.vertex(i + 2));
-    }
-
-    return hps;
 }

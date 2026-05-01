@@ -9,7 +9,6 @@
 #include <CGAL/Polygon_2.h>
 #include <optional>
 
-#include "Halfplane.h"
 #define TOL 0.0000001
 
 typedef CGAL::Simple_cartesian<double> Kernel;
@@ -18,6 +17,7 @@ typedef CGAL::Point_3<Kernel> Point_3;
 typedef CGAL::Ray_3<Kernel> Ray_3;
 typedef CGAL::Polygon_2<Kernel> Polygon_2;
 typedef Kernel::Plane_3 Plane_3;
+typedef Kernel::Vector_3 Vector_3;
 typedef Kernel::Triangle_2 Triangle_2;
 typedef Kernel::Triangle_3 Triangle_3;
 typedef Kernel::Circle_3 Circle_3;
@@ -42,11 +42,6 @@ public:
         delete firstChild;
         delete secondChild;
     }
-    /**
-     * Whether a halfplane intersects the node
-     */
-    bool intersects(const Halfplane &hp) const;
-
     bool intersects(const Ray_3 &r) const;
 
     std::optional<Point_3> intersection(const Ray_3 &r) const;
@@ -66,9 +61,6 @@ private:
     BVHNode *firstChild;
     BVHNode *secondChild;
     Triangle_3 data;
-
-private:
-    std::vector<Halfplane> getTriangleHalfplanes(const Triangle_3 &tri) const;
 };
 
 class BVH
@@ -81,9 +73,6 @@ public:
     BVH(const Mesh &sm);
     ~BVH() { delete root; }
     int size() const { return _size; }
-    /**
-     * finds the highest triangle intersecting the halfplanes
-     */
     std::optional<Point_3> intersectBVH(const Ray_3 &query) const;
 
     CGAL::Bbox_3 bbox() const { return root->bbox; };

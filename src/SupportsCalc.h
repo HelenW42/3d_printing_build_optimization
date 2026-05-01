@@ -8,7 +8,6 @@
 #include <CGAL/Surface_mesh.h>
 #include <CGAL/draw_surface_mesh.h>
 
-#include "Halfplane.h"
 #include "BVH.h"
 
 typedef CGAL::Simple_cartesian<double> Kernel;
