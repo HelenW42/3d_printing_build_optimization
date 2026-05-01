@@ -1,6 +1,0 @@
-/home/helen-s-wilson/School/Comp_Geo/Project/dataplot/build/CMakeFiles/CGAL_Qt6_moc_and_resources.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/dataplot/build/CMakeFiles/ch.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/dataplot/build/CMakeFiles/edit_cache.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/dataplot/build/CMakeFiles/rebuild_cache.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/dataplot/build/CMakeFiles/CGAL_Qt6_moc_and_resources_autogen_timestamp_deps.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/dataplot/build/CMakeFiles/CGAL_Qt6_moc_and_resources_autogen.dir

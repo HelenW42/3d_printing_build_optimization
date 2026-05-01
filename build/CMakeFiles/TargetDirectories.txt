@@ -1,6 +1,0 @@
-/home/helen-s-wilson/School/Comp_Geo/Project/build/CMakeFiles/CGAL_Qt6_moc_and_resources.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/build/CMakeFiles/support_minimization.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/build/CMakeFiles/edit_cache.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/build/CMakeFiles/rebuild_cache.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/build/CMakeFiles/CGAL_Qt6_moc_and_resources_autogen_timestamp_deps.dir
-/home/helen-s-wilson/School/Comp_Geo/Project/build/CMakeFiles/CGAL_Qt6_moc_and_resources_autogen.dir
