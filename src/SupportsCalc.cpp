@@ -1,26 +1,86 @@
 #include "SupportsCalc.h"
+#include "Presentation.h"
 
 typedef CGAL::Graphics_scene_options<Mesh, typename Mesh::Vertex_index, typename Mesh::Edge_index, typename Mesh::Face_index> Mesh_Scene_Options;
 
-void SupportsCalc::rotate(Mesh &sm, double theta, double phi)
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+// STATIC MEMBER FUNCTIONS
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// rotate the point theta rad about the x axis
+void SupportsCalc::rotateX(Point_3 &p, double theta)
 {
+    p = Point_3(p.x(), p.y() * cos(theta) - p.z() * sin(theta), p.y() * sin(theta) + p.z() * cos(theta));
 }
 
+// rotate the point phi rad about the y axis
+void SupportsCalc::rotateY(Point_3 &p, double phi)
+{
+    p = Point_3(p.x() * cos(phi) + p.z() * sin(phi), p.y(), p.x() * (-sin(phi)) + p.z() * cos(phi));
+}
+
+// rotate the vector theta rad about the x axis
+void SupportsCalc::rotateX(Vector_3 &p, double theta)
+{
+    p = Vector_3(p.x(), p.y() * cos(theta) - p.z() * sin(theta), p.y() * sin(theta) + p.z() * cos(theta));
+}
+
+// rotate the point phi rad about the y axis
+void SupportsCalc::rotateY(Vector_3 &p, double phi)
+{
+    p = Vector_3(p.x() * cos(phi) + p.z() * sin(phi), p.y(), p.x() * (-sin(phi)) + p.z() * cos(phi));
+}
+
+Transform SupportsCalc::constructChangeOfBasisFromStandard(const std::vector<Vector_3> &newBasis)
+{
+    assert(newBasis.size() == 3);
+    return Transform(newBasis[0].x(), newBasis[1].x(), newBasis[2].x(),
+                     newBasis[0].y(), newBasis[1].y(), newBasis[2].y(),
+                     newBasis[0].z(), newBasis[1].z(), newBasis[2].z());
+}
+
+// scale the mesh by a factor
+void SupportsCalc::scale(Mesh &sm, double scalingFactor)
+{
+    for (Vertex v : sm.vertices())
+    {
+        Point_3 p = sm.point(v);
+        Vector_3 pointVec(p.x(), p.y(), p.z());
+        Vector_3 scaledVec = scalingFactor * pointVec;
+        Vector_3 offset = scaledVec - pointVec;
+        sm.point(v) += offset;
+    }
+}
+
+// rotate the mesh theta rad about the x axis
+// and phi rad about the y axis
+void SupportsCalc::rotate(Mesh &sm, double theta, double phi)
+{
+    for (Vertex v : sm.vertices())
+    {
+        rotateX(sm.point(v), theta);
+        rotateY(sm.point(v), phi);
+    }
+}
+
+// translate the mesh by vector v = (x,y,z)
 void SupportsCalc::translate(Mesh &sm, double x, double y, double z)
 {
     Vector_3 translation(x, y, z);
     translate(sm, translation);
 }
 
+// translate the mesh by vec
 void SupportsCalc::translate(Mesh &sm, const Vector_3 &vec)
 {
-    Transform translation(CGAL::TRANSLATION, vec);
     for (Vertex v : sm.vertices())
     {
         sm.point(v) += vec;
     }
 }
 
+// translate the mesh such that the lowest
+// point lies on the print bed
 void SupportsCalc::tare(Mesh &sm)
 {
     double lowestZ = INFINITY;
@@ -31,121 +91,32 @@ void SupportsCalc::tare(Mesh &sm)
             lowestZ = sm.point(v).z();
     }
 
-    SupportsCalc::translate(sm, 0, 0, -lowestZ);
+    translate(sm, 0, 0, -lowestZ);
 }
 
-double SupportsCalc::faceAngle(const Face &f, const Mesh &sm)
+void SupportsCalc::transform(Mesh &sm, const Transform &t)
 {
-    Vector_3 norm = CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
-    return CGAL::approximate_angle(norm, Vector_3(0, 0, 1));
-}
-
-bool SupportsCalc::onPrintBed(const Face &f, const Mesh &sm)
-{
-    for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+    for (Vertex v : sm.vertices())
     {
-        if (sm.point(v).z() > tol)
-            return false;
+        sm.point(v) = t(sm.point(v));
     }
-    return true;
 }
 
-/**
- * Returns true if the given face makes an angle greater than 45 degrees with
- * the horizontal and is not on the print bed.
- */
-bool SupportsCalc::needsSupport(const Face &f, const Mesh &sm)
+// computes the face normal
+// world frame
+Vector_3 faceNormal(const Mesh &sm, const Face &f)
 {
-    if (onPrintBed(f, sm))
-        return false;
-    double angle = faceAngle(f, sm);
-    if (angle < 135)
-        return false;
-    if (fabs(angle - 180) > tol)
-        return true;
-
-    return true;
+    return CGAL::Polygon_mesh_processing::compute_face_normal(f, sm);
 }
 
-bool intersect(const Triangle_2 &t1, const Triangle_2 &t2)
-{
-    CGAL::Object obj = CGAL::intersection(t1, t2);
-    Triangle_2 triInt;
-    std::vector<Point_2> pointsInt;
-    if (CGAL::assign(triInt, obj))
-        return true;
-    if (CGAL::assign(pointsInt, obj))
-        return true;
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
+// NON-STATIC MEMBER FUNCTIONS
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    return false;
-}
-
-std::vector<Point_2> SupportsCalc::doIntersect(const Triangle_2 &t1, const Triangle_2 &t2)
-{
-    CGAL::Object obj = CGAL::intersection(t1, t2);
-    Triangle_2 triInt;
-    std::vector<Point_2> pointsInt;
-    if (CGAL::assign(triInt, obj))
-    {
-        for (int i = 0; i < 3; i++)
-        {
-            pointsInt.push_back(triInt[i]);
-            return pointsInt;
-        }
-    }
-    if (CGAL::assign(pointsInt, obj))
-        return pointsInt;
-
-    assert(false);
-    return {};
-}
-
-bool SupportsCalc::doesOverhang(const Mesh &sm, const Face &face1, const Face &face2)
-{
-    std::vector<Point_3> face1Verts = getVertsOfFace(sm, face1), face2Verts = getVertsOfFace(sm, face2);
-
-    assert(face1Verts.size() == face2Verts.size());
-    std::vector<Point_2> flatFace1 = flatten(face1Verts), flatFace2 = flatten(face2Verts);
-
-    if (!intersect(Triangle_2(flatFace1[0], flatFace1[1], flatFace1[2]), Triangle_2(flatFace2[0], flatFace2[1], flatFace2[2])))
-        return false;
-
-    Point_3 high = *std::max_element(face1Verts.begin(), face1Verts.end(), [](auto a, auto b)
-                                     { return a.z() < b.z(); });
-    Point_3 low = *std::min_element(face2Verts.begin(), face2Verts.end(), [](auto a, auto b)
-                                    { return a.z() < b.z(); });
-    Plane_3 plane1(high, Vector_3(0, 0, CGAL::Polygon_mesh_processing::compute_face_normal(face1, sm).z()));
-    Plane_3 plane2(low, Vector_3(0, 0, CGAL::Polygon_mesh_processing::compute_face_normal(face2, sm).z()));
-
-    Mesh_Scene_Options mso;
-    mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
-    { return true; };
-    mso.face_color = [face1, face2](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
-    {
-        if (fi == face1)
-            return CGAL::IO::Color(0xFF, 0, 0);
-        if (fi == face2)
-            return CGAL::IO::Color(0, 0xFF, 0);
-        return CGAL::IO::Color(0x99, 0x99, 0x99);
-    };
-    mso.ignore_all_edges(true);
-    // CGAL::draw(sm, mso);
-
-    assert(CGAL::Polygon_mesh_processing::compute_face_normal(face1, sm).z() <= 0);
-
-    for (int i = 0; i < face1Verts.size(); i++)
-    {
-        if (!plane1.has_on_positive_side(face2Verts[i]))
-            return false;
-        if (!plane2.has_on_positive_side(face1Verts[i]))
-            return false;
-    }
-
-    std::cout << "succeeded" << face1 << " " << face2 << std::endl;
-    return true;
-}
-
-void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face, bool reverse)
+// adds the face to the mesh
+// face must be a triangle
+// world frame
+void SupportsCalc::addFace(Mesh &mesh, const std::vector<Vertex> &face, bool reverse) const
 {
     if (face.size() <= 1)
         return;
@@ -154,103 +125,157 @@ void SupportsCalc::addFace(Mesh &sm, const std::vector<Vertex> &face, bool rever
     {
         for (int i = 1; i < face.size() - 1; i++)
         {
-            sm.add_face(face[0], face[i + 1], face[i]);
+            mesh.add_face(face[0], face[i + 1], face[i]);
         }
         return;
     }
     for (int i = 1; i < face.size() - 1; i++)
     {
-        sm.add_face(face[0], face[i], face[i + 1]);
+        mesh.add_face(face[0], face[i], face[i + 1]);
     }
 }
 
-Mesh SupportsCalc::supports(const Face &f, const Mesh &sm, const BVH& meshBVH)
+// computes the support column for the ray
+// world frame -> rotated frame (? TODO: figure out if this should happen in the rotated frame or world frame)
+void SupportsCalc::addSupportForRay(Mesh &support, const Ray_3 &query) const
+{
+    std::optional<Point_3> inter = meshBVH.intersectBVH(query);
+    Point_3 source = transform(query.source());
+    Point_3 actualInt;
+    if (inter)
+    {
+        actualInt = *inter;
+        actualInt = transform(actualInt);
+    }
+    else
+    {
+        actualInt = Point_3(source.x(), source.y(), 0);
+    }
+
+    std::vector<Vertex> upperFace = {support.add_vertex(inverseTransform(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(source.x() + supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() - supportsGridYOffset / 2.0, source.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(source.x() - supportsGridXOffset / 2.0, source.y() + supportsGridYOffset / 2.0, source.z())))};
+
+    std::vector<Vertex> lowerFace = {support.add_vertex(inverseTransform(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(actualInt.x() + supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() - supportsGridYOffset / 2.0, actualInt.z()))),
+                                     support.add_vertex(inverseTransform(Point_3(actualInt.x() - supportsGridXOffset / 2.0, actualInt.y() + supportsGridYOffset / 2.0, actualInt.z())))};
+
+    addFace(support, upperFace, true);
+    addFace(support, lowerFace, false);
+
+    formPrism(support, upperFace, lowerFace);
+}
+
+// get triangle face samples
+// rotated frame -> world frame (BVH in standard)
+std::vector<Ray_3> SupportsCalc::getFaceQueries(const Face &f) const
+{
+    // in rotated reference frame
+    std::vector<Ray_3> queries;
+    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
+    Triangle_3 faceTri(faceVerts[0], faceVerts[1], faceVerts[2]);
+
+    Triangle_2 flatFace(Point_2(faceVerts[0].x(), faceVerts[0].y()),
+                        Point_2(faceVerts[1].x(), faceVerts[1].y()),
+                        Point_2(faceVerts[2].x(), faceVerts[2].y()));
+
+    CGAL::Bbox_3 bbox = faceTri.bbox();
+
+    for (double x = bbox.xmin() + supportsGridXOffset / 2.0; x < bbox.xmax(); x += supportsGridXOffset)
+    {
+        for (double y = bbox.ymin() + supportsGridYOffset / 2.0; y < bbox.ymax(); y += supportsGridYOffset)
+        {
+            Point_3 sampleCenter(x, y, getPlaneZ(faceTri.supporting_plane(), x, y));
+            Point_2 sampleCenter2D(x, y);
+            if (flatFace.bounded_side(sampleCenter2D) == CGAL::ON_BOUNDED_SIDE)
+            {
+                Vector_3 rayDir = inverseTransform(Point_3(x, y, 0) - sampleCenter);
+                sampleCenter = inverseTransform(sampleCenter);
+                queries.emplace_back(sampleCenter, rayDir);
+            }
+        }
+    }
+
+    // if (queries.empty())
+    // {
+    //     Point_3 faceCenter((faceVerts[0].x() + faceVerts[1].x() + faceVerts[2].x()) / 3,
+    //                        (faceVerts[0].y() + faceVerts[1].y() + faceVerts[2].y()) / 3,
+    //                        (faceVerts[0].z() + faceVerts[1].z() + faceVerts[2].z()) / 3);
+    //     faceCenter = inverseTransform(faceCenter);
+    //     queries.emplace_back(faceCenter, rayDir);
+    // }
+
+    return queries;
+}
+
+// calculate supports for face
+// rotated frame (? BVH in standard, but supports in face)
+Mesh SupportsCalc::supports(const Face &f) const
 {
     Mesh support;
 
-    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
-    std::vector<Halfplane> query = getFaceHalfplanes(sm, faceVerts);
-    Halfplane faceHP = getHalfplaneSupportingFace(sm, f, faceVerts);
+    std::vector<Ray_3> queries = getFaceQueries(f);
 
-    std::optional<Triangle_3> intersection = meshBVH.intersectBVH(query, faceHP);
-    if (!intersection) return support;
-    Triangle_3 top;
-    if (intersection) top = *intersection;
-    std::cout << "Intersects something: " << intersection.has_value() << std::endl;
-    std::cout << top << std::endl;
-    
-    CGAL::Graphics_scene gs;
-    Mesh_Scene_Options mso;
-    mso.ignore_all_edges(true);
-    mso.colored_face = [f](const Mesh &, typename Mesh::Face_index fi) -> bool { return fi == f; };
-    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0xFF, 0, 0); };
-
-    CGAL::add_to_graphics_scene(sm, gs, mso);
-
-    Mesh::Face_index supportF = support.add_face(support.add_vertex(top[0]), support.add_vertex(top[1]), support.add_vertex(top[2]));
-    mso.ignore_all_edges(false);
-
-    mso.colored_face = [supportF](const Mesh &, typename Mesh::Face_index fi) -> bool { return true; };
-    mso.face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color { return CGAL::IO::Color(0, 0xFF, 0); };
-
-    CGAL::add_to_graphics_scene(support, gs, mso);
-
-    CGAL::draw_graphics_scene(gs);
-
-
-    // Calculate supports for faces overhanging the bed
-
-    std::vector<Vertex> supportedFace, bedFace;
-    for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+    for (Ray_3 query : queries)
     {
-        supportedFace.push_back(support.add_vertex(sm.point(v)));
-        Point_3 onBed(sm.point(v).x(), sm.point(v).y(), 0);
-        bedFace.push_back(support.add_vertex(onBed));
+        addSupportForRay(support, query);
     }
-
-    support.add_face(CGAL::Iterator_range(supportedFace.rbegin(), supportedFace.rend()));
-    support.add_face(CGAL::Iterator_range(bedFace.begin(), bedFace.end()));
-
-    formPrism(support, supportedFace, bedFace);
 
     return support;
 }
 
-Mesh SupportsCalc::totalSupports(const Mesh &sm, const BVH& meshBVH, int &numSupported)
+// total supports for mesh
+// world frame
+Mesh SupportsCalc::totalSupports(int &numSupported) const
 {
     Mesh supportsMesh;
+    Mesh_Scene_Options mso;
+    mso.ignore_all_edges(true);
+    mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
+    { return true; };
+
+    mso.face_color = [this](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
+    {
+        if (this->needsSupport(fi))
+        {
+            // #4dd0e1
+            return CGAL::IO::Color(0x4d, 0xd0, 0xe1);
+        }
+        // #81909d
+        return CGAL::IO::Color(0x7E, 0x8B, 0x9E);
+    };
+
+    // CGAL::Graphics_scene gs;
+    // gs.add_segment(transform(Point_3(0, 0, 0)), transform(Point_3(10, 0, 0)));
+    // gs.add_segment(transform(Point_3(0, 0, 0)), transform(Point_3(0, 10, 0)));
+    // gs.add_segment(transform(Point_3(0, 0, 0)), transform(Point_3(0, 0, 10)));
+    // CGAL::add_to_graphics_scene(sm, gs, mso);
+    // CGAL::draw_graphics_scene(gs);_needs_support_viewer
+
     for (Face f : sm.faces())
     {
-        if (needsSupport(f, sm))
+        if (needsSupport(f))
         {
-            Mesh_Scene_Options mso;
-            mso.colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
-            { return true; };
-            mso.face_color = [f](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
-            {
-                if (fi == f)
-                    return CGAL::IO::Color(0, 0xFF, 0);
-                return CGAL::IO::Color(0x99, 0x99, 0x99);
-            };
-            mso.ignore_all_edges(true);
-            // CGAL::draw(sm, mso);
             numSupported++;
-            supportsMesh.join(supports(f, sm, meshBVH));
+            supportsMesh.join(supports(f));
         }
     }
 
     return supportsMesh;
 }
 
-double SupportsCalc::volume(const Mesh &sm)
+// calculate volume of mesh
+double SupportsCalc::volume(const Mesh &mesh)
 {
     double volume = 0;
-    for (Face f : sm.faces())
+    for (Face f : mesh.faces())
     {
         std::vector<Vector_3> points;
-        for (Vertex v : sm.vertices_around_face(sm.halfedge(f)))
+        for (Vertex v : mesh.vertices_around_face(mesh.halfedge(f)))
         {
-            points.push_back(Vector_3(sm.point(v).x(), sm.point(v).y(), sm.point(v).z()));
+            points.push_back(Vector_3(mesh.point(v).x(), mesh.point(v).y(), mesh.point(v).z()));
         }
         assert(points.size() == 3);
 
@@ -260,7 +285,9 @@ double SupportsCalc::volume(const Mesh &sm)
     return fabs(volume);
 }
 
-void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace)
+// generate prism for support columns
+// world frame
+void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, const std::vector<Vertex> &lowerFace) const
 {
     std::vector<std::vector<Vertex>> newFaces;
 
@@ -278,46 +305,106 @@ void SupportsCalc::formPrism(Mesh &mesh, const std::vector<Vertex> &upperFace, c
     }
 }
 
-std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f)
+// gives points in rotated frame
+std::vector<Point_3> SupportsCalc::getVertsOfFace(const Mesh &sm, const Face &f) const
 {
     std::vector<Point_3> verts;
 
     for (Vertex vert : sm.vertices_around_face(sm.halfedge(f)))
     {
-        verts.push_back(sm.point(vert));
+        verts.push_back(transform(sm.point(vert)));
     }
 
     return verts;
 }
 
-std::vector<Halfplane> SupportsCalc::getFaceHalfplanes(const Mesh& sm, const std::vector<Point_3>& faceVerts)
+Point_3 SupportsCalc::faceCenter(const Face &f) const
 {
-    std::vector<Halfplane> faceHalfplanes;
+    double faceX = 0;
+    double faceY = 0;
+    double faceZ = 0;
+    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);\
 
-    for (int i = 0; i < faceVerts.size(); i++)
+    for (Point_3 p : faceVerts)
     {
-        Plane_3 plane(faceVerts[i], faceVerts[(i + 1) % faceVerts.size()],
-                      Point_3(faceVerts[i].x(), faceVerts[i].y(), 0));
-        faceHalfplanes.emplace_back(plane, faceVerts[(i + 2) % faceVerts.size()]);
+        faceX += p.x();
+        faceY += p.y();
+        faceZ += p.z();
     }
 
-    return faceHalfplanes;
+    faceX /= faceVerts.size();
+    faceY /= faceVerts.size();
+    faceZ /= faceVerts.size();
+    return Point_3(faceX, faceY, faceZ);
 }
 
-Halfplane SupportsCalc::getHalfplaneSupportingFace(const Mesh& sm, const Face& f, const std::vector<Point_3>& faceVerts)
+// gets angle from pos. z axis of face normal
+// rotated frame
+double SupportsCalc::faceAngle(const Face &f) const
 {
-    Plane_3 plane(faceVerts[0], faceVerts[1], faceVerts[2]);
-    return Halfplane(plane, faceVerts[0] + CGAL::Polygon_mesh_processing::compute_face_normal(f, sm));
+    Point_3 center = faceCenter(f);
+    return CGAL::approximate_angle(faceNormal(f), center - Point_3(center.x(), center.y(), 0));
 }
 
-std::vector<Point_2> SupportsCalc::flatten(const std::vector<Point_3> &pts)
+// compute face normal in rotated frame
+// rotated frame
+Vector_3 SupportsCalc::faceNormal(const Face &f) const
 {
-    std::vector<Point_2> flat;
+    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
+    assert(faceVerts.size() == 3);
+    Vector_3 cross = CGAL::cross_product(faceVerts[1] - faceVerts[0], faceVerts[2] - faceVerts[0]);
 
-    for (Point_3 p : pts)
+    return cross / CGAL::squared_length(cross);
+}
+
+// calculates whether the face is on the print bed
+// rotated frame
+bool SupportsCalc::onPrintBed(const Face &f) const
+{
+    std::vector<Point_3> faceVerts = getVertsOfFace(sm, f);
+    for (Point_3 p : faceVerts)
     {
-        flat.emplace_back(p.x(), p.y());
+        if (p.z() > tol)
+            return false;
     }
+    return true;
+}
 
-    return flat;
+// calculates whether face needs support
+// rotated frame
+bool SupportsCalc::needsSupport(const Face &f) const
+{
+    if (onPrintBed(f))
+        return false;
+    double angle = faceAngle(f);
+    if (angle < 135)
+        return false;
+    if (fabs(angle - 180) > tol)
+        return true;
+
+    return true;
+}
+
+// transform from standard to face frame
+Point_3 SupportsCalc::transform(const Point_3 &_p) const
+{
+    return faceBasis.inverse()(_p + originTranslation);
+}
+
+// transform from face to standard framerotated frame
+Point_3 SupportsCalc::inverseTransform(const Point_3 &transformed) const
+{
+    return faceBasis(transformed) - originTranslation;
+}
+
+// transform from standard to face frame
+Vector_3 SupportsCalc::transform(const Vector_3 &_p) const
+{
+    return faceBasis.inverse()(_p);
+}
+
+// transform from face to standard frame
+Vector_3 SupportsCalc::inverseTransform(const Vector_3 &transformed) const
+{
+    return faceBasis(transformed);
 }

@@ -25,9 +25,15 @@ typedef CGAL::Graphics_scene Graphics_scene;
 class Presentation
 {
 public:
-    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh);
+    void static present(const Mesh &shape, const Mesh &supports, Graphics_scene &gs, bool showPrintBed, bool showSupports, bool showMesh, bool ignoreSupportFaces);
+    friend struct Colored_faces_given_angle;
+private:
+    static double faceAngle(const Mesh &sm, const Face &f);
+    static bool onPrintBed(const Mesh &sm, const Face &f);
+    static bool needsSupport(const Mesh &sm, const Face &f);
+    // add to graphics scene
     void static addPrintBed(Graphics_scene &gs, const Mesh &shape);
-    void static addSupports(const Mesh &supports, Graphics_scene &gs);
+    void static addSupports(const Mesh &supports, Graphics_scene &gs, bool ignoreSupportFaces);
 };
 
 struct Colored_faces_given_angle : public Mesh_Scene_Options
@@ -36,22 +42,21 @@ struct Colored_faces_given_angle : public Mesh_Scene_Options
     {
         if (sm.is_empty())
             return;
-
+        
         this->colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
         { return true; };
 
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
-            if (SupportsCalc::needsSupport(fi, sm))
+            if (Presentation::needsSupport(sm, fi))
             {
-                // for (Face f : sm.faces())
-                // {
-                //     if (SupportsCalc::doesOverhang(sm, fi, f)) return CGAL::IO::Color(0xFF, 0xFF, 0xFF);
-                // }
-                return CGAL::IO::Color(0xFF, 0x74, 0x44);
+                // #4dd0e1
+                return CGAL::IO::Color(0x4d, 0xd0, 0xe1);
             }
+            // #81909d
             return CGAL::IO::Color(0x7E, 0x8B, 0x9E);
         };
+        this->ignore_all_vertices(true);
     }
 };
 
@@ -64,8 +69,10 @@ struct Printbed_Scene_Options : public Mesh_Scene_Options
 
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
-            return CGAL::IO::Color(0x22, 0x28, 0x31);
+            // #5d6d7b
+            return CGAL::IO::Color(0x5d, 0x6d, 0x7b);
         };
+        this->ignore_all_vertices(true);
     }
 };
 
@@ -73,12 +80,20 @@ struct Supports_Scene_Options : public Mesh_Scene_Options
 {
     Supports_Scene_Options()
     {
+        this->colored_vertex = [](const Mesh &, typename Mesh::Vertex_index) -> bool
+        { return true; };
+        this->vertex_color = [](const Mesh &sm, typename Mesh::Vertex_index fi) -> CGAL::IO::Color
+        {
+            // #7affd5
+            return CGAL::IO::Color(0x7a, 0xff, 0xd5);
+        };
         this->colored_face = [](const Mesh &, typename Mesh::Face_index) -> bool
         { return true; };
 
         this->face_color = [](const Mesh &sm, typename Mesh::Face_index fi) -> CGAL::IO::Color
         {
-            return CGAL::IO::Color(0x99, 0x99, 0x99);
+            // #83c0f3
+            return CGAL::IO::Color(0x83, 0xc0, 0xf3);
         };
     }
 };
