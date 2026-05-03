@@ -1,4 +1,5 @@
-build/
-data/
-dataplot/
-docs/
+build
+data
+dataplot
+docs
+.vscode
