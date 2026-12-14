@@ -1,5 +1,11 @@
 build
 data
 dataplot
-docs
+docs/*.png
+docs/Proposal.pdf
+docs/*.jpg
+docs/*.bib
+docs/*.txt
+docs/*.typ
 .vscode
+.gitignore
